@@ -51,6 +51,7 @@
   .pill.game{background:var(--orange-l);color:var(--orange)}
   .pill.market{background:var(--purple-l);color:var(--purple)}
   .pill.tools{background:var(--red-l);color:var(--red)}
+  .pill.industry{background:var(--purple-l);color:var(--purple)}
   .upd{font-size:10.5px;color:var(--muted)}
   .card h2{font-size:16px;margin:0 0 7px;letter-spacing:-.1px}
   .card p{margin:0;color:var(--muted);font-size:12.5px;flex:1}
@@ -76,7 +77,7 @@
     <div class="eyebrow">cc22ai / published pages</div>
     <h1>数据与看板索引</h1>
     <p class="lede">我发布在 GitHub Pages 上的交互看板、数据追踪与研究页面。点开即可查看，无需登录。</p>
-    <div class="stats"><span><b>7</b> 个在线页面</span><span><b>5</b> 个主题分类</span><span>最后更新 <b>2026-12-16</b></span></div>
+    <div class="stats"><span><b>20</b> 个在线页面</span><span><b>6</b> 个主题分类</span><span>其中 <b>13</b> 个行业追踪独立面板</span><span>最后更新 <b>2026-12-16</b></span></div>
   </div>
 </header>
 
@@ -89,6 +90,7 @@
     <button class="chip" data-f="game">游戏</button>
     <button class="chip" data-f="market">公司 / 市场</button>
     <button class="chip" data-f="tools">工具 / 生活</button>
+    <button class="chip" data-f="industry">行业追踪 (13)</button>
   </div>
 
   <div class="grid" id="grid">
@@ -146,6 +148,109 @@
       <p>24 小时 AI / 科技新闻雷达，由 GitHub Actions 定时更新，附可交互的实时网页界面。</p>
       <div class="tags"><span class="tag">AI 新闻</span><span class="tag">GitHub Actions</span><span class="tag">自动更新</span></div>
       <div class="foot"><span class="url">cc22ai.github.io/ai-news-radar/</span><span class="go">打开 →</span></div>
+    </a>
+    <a class="card" data-cat="industry" href="https://cc22ai.github.io/industry/software/" target="_blank" rel="noopener">
+      <div class="top"><span class="pill industry">行业追踪</span><span class="upd">2026-10</span></div>
+      <h2>工信部软件业</h2>
+      <p>软件业运行全追踪：业务收入累计同比、利润与出口、四大分领域收入、细分领域同比、收入结构与分地区增速。最新 +8.1%。</p>
+      <div class="tags"><span class="tag">软件业</span><span class="tag">利润 / 出口</span><span class="tag">分地区</span><span class="tag">6 张图</span></div>
+      <div class="foot"><span class="url">cc22ai.github.io/industry/software/</span><span class="go">打开 →</span></div>
+    </a>
+
+    <a class="card" data-cat="industry" href="https://cc22ai.github.io/industry/internet/" target="_blank" rel="noopener">
+      <div class="top"><span class="pill industry">行业追踪</span><span class="upd">2026-10</span></div>
+      <h2>工信部互联网企业</h2>
+      <p>互联网和相关服务业重点企业业务收入累计同比，与软件业同图对照。最新 +8.8%。</p>
+      <div class="tags"><span class="tag">互联网服务</span><span class="tag">收入累计同比</span><span class="tag">工信部</span></div>
+      <div class="foot"><span class="url">cc22ai.github.io/industry/internet/</span><span class="go">打开 →</span></div>
+    </a>
+
+    <a class="card" data-cat="industry" href="https://cc22ai.github.io/industry/telecom/" target="_blank" rel="noopener">
+      <div class="top"><span class="pill industry">行业追踪</span><span class="upd">2026-10</span></div>
+      <h2>电信业务量收</h2>
+      <p>电信业务累计收入（亿元）与收入、业务总量累计同比双轴对照。最新收入同比 −2.6%，总量同比 +7.2%。</p>
+      <div class="tags"><span class="tag">电信业务</span><span class="tag">收入</span><span class="tag">业务总量</span></div>
+      <div class="foot"><span class="url">cc22ai.github.io/industry/telecom/</span><span class="go">打开 →</span></div>
+    </a>
+
+    <a class="card" data-cat="industry" href="https://cc22ai.github.io/industry/computing-power/" target="_blank" rel="noopener">
+      <div class="top"><span class="pill industry">行业追踪</span><span class="upd">2026Q3</span></div>
+      <h2>智能算力规模</h2>
+      <p>官方 FP16 口径算力规模截面值（最新 2,592 EFLOPS），并附 FP32 / IDC 估算的口径对照，避免跨口径误读增速。</p>
+      <div class="tags"><span class="tag">算力</span><span class="tag">FP16</span><span class="tag">口径对照</span></div>
+      <div class="foot"><span class="url">cc22ai.github.io/industry/computing-power/</span><span class="go">打开 →</span></div>
+    </a>
+
+    <a class="card" data-cat="industry" href="https://cc22ai.github.io/industry/ramp-ai/" target="_blank" rel="noopener">
+      <div class="top"><span class="pill industry">行业追踪</span><span class="upd">2026-11</span></div>
+      <h2>Ramp AI Index</h2>
+      <p>企业 AI 采用率（全体 / 中小企业 / 大企业）与人均 AI 支出中位数。最新采用率 +57.8%。</p>
+      <div class="tags"><span class="tag">AI 采用率</span><span class="tag">人均支出</span><span class="tag">SMB / Enterprise</span></div>
+      <div class="foot"><span class="url">cc22ai.github.io/industry/ramp-ai/</span><span class="go">打开 →</span></div>
+    </a>
+
+    <a class="card" data-cat="industry" href="https://cc22ai.github.io/industry/game-market/" target="_blank" rel="noopener">
+      <div class="top"><span class="pill industry">行业追踪</span><span class="upd">2026-10</span></div>
+      <h2>伽马游戏市场 · 月度追踪</h2>
+      <p>中国游戏市场月度实际销售收入与当月同比（最新 300.2 亿元 / −4.3%）。页内附完整游戏市场报告入口。</p>
+      <div class="tags"><span class="tag">游戏市场</span><span class="tag">月度收入</span><span class="tag">CNG</span></div>
+      <div class="foot"><span class="url">cc22ai.github.io/industry/game-market/</span><span class="go">打开 →</span></div>
+    </a>
+
+    <a class="card" data-cat="industry" href="https://cc22ai.github.io/industry/retail-sales/" target="_blank" rel="noopener">
+      <div class="top"><span class="pill industry">行业追踪</span><span class="upd">2026-11</span></div>
+      <h2>社零 · 月度追踪</h2>
+      <p>社会消费品零售总额累计同比与当月同比（最新 +1.0%）。页内附完整社零 &amp; 线上零售面板入口。</p>
+      <div class="tags"><span class="tag">社零</span><span class="tag">累计同比</span><span class="tag">当月同比</span></div>
+      <div class="foot"><span class="url">cc22ai.github.io/industry/retail-sales/</span><span class="go">打开 →</span></div>
+    </a>
+
+    <a class="card" data-cat="industry" href="https://cc22ai.github.io/industry/samr-ad-heads/" target="_blank" rel="noopener">
+      <div class="top"><span class="pill industry">行业追踪</span><span class="upd">2026Q3</span></div>
+      <h2>总局广告头部企业</h2>
+      <p>市场监管总局抽样调查的头部企事业单位广告收入，累计总收入与互联网发布收入。最新累计同比 +8.5%。</p>
+      <div class="tags"><span class="tag">广告</span><span class="tag">抽样调查</span><span class="tag">季度累计</span></div>
+      <div class="foot"><span class="url">cc22ai.github.io/industry/samr-ad-heads/</span><span class="go">打开 →</span></div>
+    </a>
+
+    <a class="card" data-cat="industry" href="https://cc22ai.github.io/industry/samr-ad-index/" target="_blank" rel="noopener">
+      <div class="top"><span class="pill industry">行业追踪</span><span class="upd">2025</span></div>
+      <h2>总局广告业发展指数</h2>
+      <p>全行业广告业务收入年度规模（最新 20,502.1 亿元），并置三源口径对照图，标明不可拼接。</p>
+      <div class="tags"><span class="tag">广告业</span><span class="tag">年度规模</span><span class="tag">三源对照</span></div>
+      <div class="foot"><span class="url">cc22ai.github.io/industry/samr-ad-index/</span><span class="go">打开 →</span></div>
+    </a>
+
+    <a class="card" data-cat="industry" href="https://cc22ai.github.io/industry/iresearch-ad/" target="_blank" rel="noopener">
+      <div class="top"><span class="pill industry">行业追踪</span><span class="upd">2025</span></div>
+      <h2>艾瑞网络广告</h2>
+      <p>艾瑞网络广告市场规模年度序列，与总局、中关村口径并列对照。官方该字段最新期为 null，未做推算。</p>
+      <div class="tags"><span class="tag">网络广告</span><span class="tag">艾瑞</span><span class="tag">最宽口径</span></div>
+      <div class="foot"><span class="url">cc22ai.github.io/industry/iresearch-ad/</span><span class="go">打开 →</span></div>
+    </a>
+
+    <a class="card" data-cat="industry" href="https://cc22ai.github.io/industry/zgc-ad/" target="_blank" rel="noopener">
+      <div class="top"><span class="pill industry">行业追踪</span><span class="upd">2025</span></div>
+      <h2>中关村互联网广告</h2>
+      <p>中关村互动营销实验室互联网广告市场规模（最新 7,257 亿元），附 2024 vs 2025 分行业品类对照。</p>
+      <div class="tags"><span class="tag">互联网广告</span><span class="tag">中关村</span><span class="tag">行业品类</span></div>
+      <div class="foot"><span class="url">cc22ai.github.io/industry/zgc-ad/</span><span class="go">打开 →</span></div>
+    </a>
+
+    <a class="card" data-cat="industry" href="https://cc22ai.github.io/industry/cnnic-netizens/" target="_blank" rel="noopener">
+      <div class="top"><span class="pill industry">行业追踪</span><span class="upd">2025.12</span></div>
+      <h2>CNNIC 网民规模</h2>
+      <p>历次《中国互联网络发展状况统计报告》的网民规模（最新 11.25 亿人）与互联网普及率双轴对照。</p>
+      <div class="tags"><span class="tag">CNNIC</span><span class="tag">网民规模</span><span class="tag">普及率</span></div>
+      <div class="foot"><span class="url">cc22ai.github.io/industry/cnnic-netizens/</span><span class="go">打开 →</span></div>
+    </a>
+
+    <a class="card" data-cat="industry" href="https://cc22ai.github.io/industry/cnnic-hours/" target="_blank" rel="noopener">
+      <div class="top"><span class="pill industry">行业追踪</span><span class="upd">2025.12</span></div>
+      <h2>CNNIC 上网时长</h2>
+      <p>历次报告披露的人均每周上网时长（最新 32.5 小时/周）长周期序列。</p>
+      <div class="tags"><span class="tag">CNNIC</span><span class="tag">上网时长</span><span class="tag">小时/周</span></div>
+      <div class="foot"><span class="url">cc22ai.github.io/industry/cnnic-hours/</span><span class="go">打开 →</span></div>
     </a>
   </div>
   <div class="empty" id="empty">没有匹配的页面，换个关键词试试。</div>
