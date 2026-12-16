@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>cc22ai · Published Pages</title>
+<style>
+  :root{
+    --bg:#f5f6f8; --card:#fff; --ink:#172033; --muted:#697388; --line:#e4e8ef;
+    --blue:#2f6fb5; --blue-l:#eaf2fb; --teal:#2a9d8f; --teal-l:#e7f6f3;
+    --orange:#d9822b; --orange-l:#fdf2e5; --purple:#7b5ea7; --purple-l:#f1ecf8;
+    --red:#d64545; --red-l:#fdebeb; --shadow:0 2px 10px rgba(20,40,80,.05);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#16191f; --card:#20242c; --ink:#eef1f6; --muted:#9aa4b5; --line:#323845;
+      --blue:#7db0ec; --blue-l:#1d3550; --teal:#5dc9b4; --teal-l:#173a36;
+      --orange:#edaa63; --orange-l:#40301d; --purple:#b79ae0; --purple-l:#302747;
+      --red:#ef8b8b; --red-l:#402225; --shadow:0 2px 10px rgba(0,0,0,.22);
+    }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  header{background:var(--card);border-bottom:1px solid var(--line)}
+  .head{max-width:1160px;margin:0 auto;padding:38px 30px 28px}
+  .eyebrow{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);font-weight:700}
+  h1{margin:8px 0 6px;font-size:30px;letter-spacing:-.4px}
+  .lede{color:var(--muted);font-size:14px;margin:0;max-width:70ch}
+  .stats{margin-top:18px;display:flex;gap:18px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+  .stats b{color:var(--ink);font-size:15px;font-weight:650}
+  .wrap{max-width:1160px;margin:0 auto;padding:26px 30px 70px}
+  .toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:22px}
+  #q{flex:1 1 260px;min-width:200px;border:1px solid var(--line);background:var(--card);color:var(--ink);
+    border-radius:9px;padding:10px 14px;font-size:13px;outline:none}
+  #q:focus{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-l)}
+  .chip{border:1px solid var(--line);background:var(--card);color:var(--muted);
+    border-radius:999px;padding:7px 13px;font-size:12px;cursor:pointer;transition:.15s}
+  .chip:hover{border-color:var(--blue);color:var(--blue)}
+  .chip.active{background:var(--blue);border-color:var(--blue);color:#fff}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
+  .card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);
+    border-radius:13px;padding:19px 20px 17px;box-shadow:var(--shadow);transition:.18s;min-height:210px}
+  .card:hover{transform:translateY(-2px);border-color:var(--blue);box-shadow:0 8px 22px rgba(20,40,80,.10)}
+  .top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:11px}
+  .pill{font-size:10.5px;font-weight:650;padding:3px 9px;border-radius:999px;letter-spacing:.02em}
+  .pill.ai{background:var(--blue-l);color:var(--blue)}
+  .pill.macro{background:var(--teal-l);color:var(--teal)}
+  .pill.game{background:var(--orange-l);color:var(--orange)}
+  .pill.market{background:var(--purple-l);color:var(--purple)}
+  .pill.tools{background:var(--red-l);color:var(--red)}
+  .upd{font-size:10.5px;color:var(--muted)}
+  .card h2{font-size:16px;margin:0 0 7px;letter-spacing:-.1px}
+  .card p{margin:0;color:var(--muted);font-size:12.5px;flex:1}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin:13px 0 12px}
+  .tag{font-size:10.5px;color:var(--muted);background:var(--bg);border:1px solid var(--line);
+    border-radius:5px;padding:2px 7px}
+  .foot{display:flex;justify-content:space-between;align-items:center;gap:10px;
+    border-top:1px solid var(--line);padding-top:11px;font-size:11px}
+  .url{color:var(--muted);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:76%}
+  .go{color:var(--blue);font-weight:650;white-space:nowrap}
+  .empty{display:none;color:var(--muted);font-size:13px;padding:24px 4px}
+  footer{border-top:1px solid var(--line);background:var(--card)}
+  .foots{max-width:1160px;margin:0 auto;padding:20px 30px;font-size:11.5px;color:var(--muted);
+    display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  footer a{color:var(--blue)}
+  @media(max-width:640px){.head,.wrap,.foots{padding-left:18px;padding-right:18px}h1{font-size:25px}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="head">
+    <div class="eyebrow">cc22ai / published pages</div>
+    <h1>数据与看板索引</h1>
+    <p class="lede">我发布在 GitHub Pages 上的交互看板、数据追踪与研究页面。点开即可查看，无需登录。</p>
+    <div class="stats"><span><b>7</b> 个在线页面</span><span><b>5</b> 个主题分类</span><span>最后更新 <b>2026-12-16</b></span></div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="toolbar">
+    <input id="q" type="search" placeholder="搜索标题、描述或关键词…" aria-label="搜索页面" autocomplete="off" />
+    <button class="chip active" data-f="all">全部</button>
+    <button class="chip" data-f="ai">AI / 模型</button>
+    <button class="chip" data-f="macro">宏观 / 消费</button>
+    <button class="chip" data-f="game">游戏</button>
+    <button class="chip" data-f="market">公司 / 市场</button>
+    <button class="chip" data-f="tools">工具 / 生活</button>
+  </div>
+
+  <div class="grid" id="grid">
+    <a class="card" data-cat="macro" href="https://cc22ai.github.io/chinaretailsales/" target="_blank" rel="noopener">
+      <div class="top"><span class="pill macro">宏观 / 消费</span><span class="upd">2026-12</span></div>
+      <h2>中国社零 &amp; 线上零售面板</h2>
+      <p>国家统计局月度社零与线上零售全字段看板：6 个指标视图、累计回推单月、NBS 回溯调整对照、簇状柱与隐含同比折线。</p>
+      <div class="tags"><span class="tag">社会消费品零售总额</span><span class="tag">线上零售</span><span class="tag">回溯调整</span><span class="tag">Chart.js</span></div>
+      <div class="foot"><span class="url">cc22ai.github.io/chinaretailsales/</span><span class="go">打开 →</span></div>
+    </a>
+
+    <a class="card" data-cat="ai" href="https://cc22ai.github.io/llm-tracker/" target="_blank" rel="noopener">
+      <div class="top"><span class="pill ai">AI / 模型</span><span class="upd">2026-12</span></div>
+      <h2>LLM Release Tracker</h2>
+      <p>自 2024 年 10 月起的大模型发布追踪，覆盖 12 家厂商：上下文长度、参数规模、开源权重与 API 定价，持续更新。</p>
+      <div class="tags"><span class="tag">LLM</span><span class="tag">模型定价</span><span class="tag">上下文长度</span><span class="tag">开源权重</span></div>
+      <div class="foot"><span class="url">cc22ai.github.io/llm-tracker/</span><span class="go">打开 →</span></div>
+    </a>
+
+    <a class="card" data-cat="ai" href="https://cc22ai.github.io/llm-tracker/openrouter/" target="_blank" rel="noopener">
+      <div class="top"><span class="pill ai">AI / 模型</span><span class="upd">2026-10</span></div>
+      <h2>OpenRouter Token Dashboard</h2>
+      <p>LLM Tracker 的 OpenRouter 子页：聚合 OpenRouter 上的 token 用量、模型与价格数据，用于补齐官方未披露的托管价格。</p>
+      <div class="tags"><span class="tag">OpenRouter</span><span class="tag">Token 用量</span><span class="tag">价格</span><span class="tag">子页面</span></div>
+      <div class="foot"><span class="url">cc22ai.github.io/llm-tracker/openrouter/</span><span class="go">打开 →</span></div>
+    </a>
+
+    <a class="card" data-cat="game" href="https://cc22ai.github.io/game-market-report/" target="_blank" rel="noopener">
+      <div class="top"><span class="pill game">游戏</span><span class="upd">2026-11</span></div>
+      <h2>伽马数据中国游戏市场</h2>
+      <p>2024–2026 年月度与季度中国游戏市场数据报告，内联 ECharts 图表，并附重点游戏贡献归因分析。</p>
+      <div class="tags"><span class="tag">CNG / CGIGC</span><span class="tag">市场规模</span><span class="tag">游戏归因</span><span class="tag">ECharts</span></div>
+      <div class="foot"><span class="url">cc22ai.github.io/game-market-report/</span><span class="go">打开 →</span></div>
+    </a>
+
+    <a class="card" data-cat="market" href="https://cc22ai.github.io/prosus-tencent-tracker/" target="_blank" rel="noopener">
+      <div class="top"><span class="pill market">公司 / 市场</span><span class="upd">2026-12</span></div>
+      <h2>Prosus 减持腾讯 &amp; 回购跟踪</h2>
+      <p>对比 Prosus 减持腾讯的节奏与腾讯自身回购进度，追踪两大资金流的规模与时点变化。</p>
+      <div class="tags"><span class="tag">腾讯 00700</span><span class="tag">Prosus</span><span class="tag">回购</span><span class="tag">港股</span></div>
+      <div class="foot"><span class="url">cc22ai.github.io/prosus-tencent-tracker/</span><span class="go">打开 →</span></div>
+    </a>
+
+    <a class="card" data-cat="tools" href="https://cc22ai.github.io/hk-bus-dashboard/" target="_blank" rel="noopener">
+      <div class="top"><span class="pill tools">工具 / 生活</span><span class="upd">2026-11</span></div>
+      <h2>香港巴士到站看板</h2>
+      <p>四条常用路线的实时到站信息：九巴 934、城巴 18/18X，以及中环往返西营盘／坚尼地城路线。</p>
+      <div class="tags"><span class="tag">香港</span><span class="tag">KMB 934</span><span class="tag">CTB 18/18X</span><span class="tag">实时到站</span></div>
+      <div class="foot"><span class="url">cc22ai.github.io/hk-bus-dashboard/</span><span class="go">打开 →</span></div>
+    </a>
+
+    <a class="card" data-cat="ai" href="https://cc22ai.github.io/ai-news-radar/" target="_blank" rel="noopener">
+      <div class="top"><span class="pill ai">AI / 模型</span><span class="upd">2026-06</span></div>
+      <h2>AI News Radar</h2>
+      <p>24 小时 AI / 科技新闻雷达，由 GitHub Actions 定时更新，附可交互的实时网页界面。</p>
+      <div class="tags"><span class="tag">AI 新闻</span><span class="tag">GitHub Actions</span><span class="tag">自动更新</span></div>
+      <div class="foot"><span class="url">cc22ai.github.io/ai-news-radar/</span><span class="go">打开 →</span></div>
+    </a>
+  </div>
+  <div class="empty" id="empty">没有匹配的页面，换个关键词试试。</div>
+</div>
+
+<footer>
+  <div class="foots"><span>本页仅汇总公开页面链接，内容版权归各页面所有。</span>
+    <span><a href="https://github.com/cc22ai" target="_blank" rel="noopener">github.com/cc22ai</a></span></div>
+</footer>
+
+<script>
+(function(){
+  var q=document.getElementById('q'), chips=[].slice.call(document.querySelectorAll('.chip'));
+  var cards=[].slice.call(document.querySelectorAll('.card'));
+  var empty=document.getElementById('empty'), filter='all';
+  function apply(){
+    var term=q.value.trim().toLowerCase(), n=0;
+    cards.forEach(function(c){
+      var hay=(c.innerText+' '+c.getAttribute('href')).toLowerCase();
+      var okCat=(filter==='all'||c.dataset.cat===filter);
+      var okTerm=(!term||hay.indexOf(term)>=0);
+      var show=okCat&&okTerm;
+      c.style.display=show?'':'none';
+      if(show)n++;
+    });
+    empty.style.display=n?'none':'block';
+  }
+  q.addEventListener('input',apply);
+  chips.forEach(function(b){b.addEventListener('click',function(){
+    filter=b.dataset.f; chips.forEach(function(x){x.classList.toggle('active',x===b);}); apply();
+  });});
+  document.addEventListener('keydown',function(e){
+    if(e.key==='/'&&document.activeElement!==q){e.preventDefault();q.focus();}
+  });
+})();
+</script>
+</body>
+</html>
