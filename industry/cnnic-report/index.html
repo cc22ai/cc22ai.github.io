@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>CNNIC 上网时长 · 行业追踪</title>
+<title>CNNIC-report · 中国互联网络发展状况统计报告</title>
 <script>/**
  * Skipped minification because the original files appears to be already minified.
  * Original file: /npm/chart.js@4.4.1/dist/chart.umd.js
@@ -26,126 +26,727 @@
 //# sourceMappingURL=chart.umd.js.map
 </script>
 <style>
-  :root{--bg:#f4f6fa;--card:#fff;--ink:#172033;--muted:#697388;--line:#e4e8f0;
-    --blue:#2f6fb5;--red:#d64545;--green:#2e9e6b;--shadow:0 2px 9px rgba(20,40,80,.05)}
-  @media (prefers-color-scheme: dark){:root{--bg:#16191f;--card:#20242c;--ink:#eef1f6;--muted:#9aa4b5;
-    --line:#323845;--blue:#7db0ec;--red:#ef8b8b;--green:#5dc9b4;--shadow:0 2px 9px rgba(0,0,0,.25)}}
+  :root{
+    --bg:#f4f6fa; --card:#fff; --ink:#172033; --muted:#6b7486; --line:#e4e8f0;
+    --blue:#2f6fb5; --red:#d64545; --green:#2e9e6b; --orange:#e08b2f; --purple:#7b5ea7; --teal:#2a9d8f;
+  }
   *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--ink);
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.6}
-  a{color:var(--blue);text-decoration:none}
-  a:hover{text-decoration:underline}
-  header{background:var(--card);border-bottom:1px solid var(--line);padding:18px 30px}
-  .nav{font-size:12px;color:var(--muted);margin-bottom:10px}
-  h1{margin:0;font-size:23px;letter-spacing:-.2px}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;}
+  header{background:#fff;border-bottom:1px solid var(--line);padding:20px 32px 16px;position:sticky;top:0;z-index:20;box-shadow:0 1px 3px rgba(20,40,80,.04)}
+  h1{margin:0;font-size:21px;letter-spacing:.2px}
   .sub{color:var(--muted);font-size:12.5px;margin-top:6px}
-  .wrap{max-width:1180px;margin:0 auto;padding:24px 30px 60px}
-  .hero{display:flex;flex-wrap:wrap;gap:22px;align-items:center;background:var(--card);
-    border:1px solid var(--line);border-radius:13px;padding:20px 24px;margin-bottom:20px;box-shadow:var(--shadow)}
-  .hero .val{font-size:33px;font-weight:680;line-height:1.15;min-width:180px}
-  .hero .meta{font-size:12.5px;color:var(--muted);flex:1;min-width:220px}
-  .hero .meta b{color:var(--ink)}
-  .src{font-size:12px;margin-top:5px}
-  .panel{background:var(--card);border:1px solid var(--line);border-radius:12px;
-    padding:18px 20px 16px;box-shadow:var(--shadow);margin-bottom:18px}
-  .panel h2{font-size:15px;margin:0 0 5px}
-  .desc{font-size:12px;color:var(--muted);line-height:1.65;margin-bottom:12px}
-  .chartbox{position:relative;height:360px}
+  .wrap{max-width:1520px;margin:0 auto;padding:20px 32px 60px}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(178px,1fr));gap:12px;margin-bottom:16px}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:14px 16px;box-shadow:0 2px 8px rgba(20,40,80,.03)}
+  .kpi .n{font-size:12px;color:var(--muted)}
+  .kpi .v{font-size:23px;font-weight:650;margin-top:6px;white-space:nowrap}
+  .kpi .d{font-size:11px;color:var(--muted);margin-top:5px;line-height:1.4}
+  .up{color:var(--red)} .down{color:var(--green)}
+  .tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 -8px 16px;padding:10px 8px;position:sticky;top:78px;z-index:18;
+    background:var(--bg);box-shadow:0 10px 16px -14px rgba(20,40,80,.35)}
+  .tabbtn{border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:999px;padding:8px 16px;font-size:12.5px;cursor:pointer}
+  .tabbtn:hover{border-color:var(--blue);color:var(--blue)}
+  .tabbtn.active{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px 16px;box-shadow:0 2px 8px rgba(20,40,80,.03);margin-bottom:18px}
+  .panel h2{font-size:15px;margin:0 0 4px}
+  .desc{font-size:12px;color:var(--muted);line-height:1.6;margin-bottom:12px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+  .chip{border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:999px;padding:6px 13px;font-size:12px;cursor:pointer}
+  .chip:hover{border-color:var(--blue);color:var(--blue)}
+  .chip.active{background:var(--blue);border-color:var(--blue);color:#fff}
+  .sep{width:1px;height:22px;background:var(--line);margin:0 4px}
+  .lbl{font-size:11px;color:var(--muted);margin-right:2px}
+  .chartbox{position:relative;height:380px}
+  .chartbox.sm{height:320px}
+  .chartbox.tall{height:560px}
+  select{border:1px solid var(--line);border-radius:8px;padding:7px 10px;font-size:12.5px;color:var(--ink);background:#fff;margin-right:8px}
   table{width:100%;border-collapse:collapse;font-size:11.5px}
-  th,td{text-align:right;padding:7px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+  th,td{text-align:right;padding:8px 7px;border-bottom:1px solid var(--line);white-space:nowrap}
   th:first-child,td:first-child{text-align:left}
-  th{color:var(--muted);background:rgba(120,130,150,.07);font-weight:600}
-  .tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px;margin-bottom:18px}
-  .foot{font-size:11px;color:var(--muted);line-height:1.75;margin-top:10px}
-  .related{font-size:12px;margin-bottom:16px}
-  .pill{display:inline-block;background:rgba(47,111,181,.10);color:var(--blue);
-    border-radius:999px;padding:3px 10px;margin:0 6px 6px 0;font-size:11px}
-  @media(max-width:640px){header,.wrap{padding-left:16px;padding-right:16px}.chartbox{height:300px}}
+  th{color:var(--muted);font-weight:600;background:#fafbfd}
+  .tablewrap{max-height:560px;overflow:auto;border:1px solid var(--line);border-radius:8px}
+  .tablewrap th{position:sticky;top:0;z-index:1}
+  .foot{margin-top:8px;font-size:11px;color:var(--muted);line-height:1.7}
+  .note{background:#fff9ec;border:1px solid #f0dfb8;color:#7a5b18;border-radius:8px;padding:10px 13px;font-size:12px;line-height:1.6;margin-bottom:16px}
+  .noteblue{background:#eef4fb;border:1px solid #cfe0f3;color:#264a75;border-radius:8px;padding:10px 13px;font-size:12px;line-height:1.6;margin-bottom:16px}
+  .ld{font-size:12px;color:var(--muted);margin:6px 0 2px}
+  a{color:var(--blue);text-decoration:none} a:hover{text-decoration:underline}
+  @media (max-width:900px){.wrap{padding:14px}header{padding:14px 16px}.grid2{grid-template-columns:1fr}.chartbox{height:320px}.chartbox.tall{height:480px}.tabs{top:92px}}
 </style>
 </head>
 <body>
 <header>
-  <div class="nav"><a href="../">← 返回首页</a> &nbsp;·&nbsp; <a href="https://cc22ai.github.io/">cc22ai</a> / 行业追踪</div>
-  <h1>CNNIC 上网时长</h1>
-  <div class="sub" id="subtitle">最新 2025.12 · 每年 2/9 月 · 生成于 2026-12-16T16:18:17+08:00</div>
+  <h1>CNNIC-report · 中国互联网络发展状况统计报告</h1>
+  <div class="sub" id="subtitle">数据截至 2025.12 · 第57次《中国互联网络发展状况统计报告》（2026-02-05 发布） · 来源 CNNIC</div>
 </header>
 <div class="wrap">
-  <div id="staticView"><div class="panel" style="margin-bottom:18px"><h2>CNNIC 上网时长</h2><div class="desc">2025.12 · 每年 2/9 月<br>人均每周上网时长<br>最新：32.5 h/周（2025.12）</div></div>
-<div class="related"><a href="https://www.cnnic.net.cn/" target="_blank" rel="noopener">数据来源 / 原文 ↗</a></div>
-<div class="panel"><h2>静态数据视图（无需脚本）</h2><div class="desc">生成于 2026-12-16T16:18:17+08:00。若交互图表为空白，请以此表为准。</div></div>
-<div class="panel"><h2>CNNIC：人均每周上网时长</h2><div class="desc">历次报告披露的人均每周上网时长（小时/周）。</div><div class="tablewrap"><table><thead><tr><th>期别</th><th>人均每周上网时长</th></tr></thead><tbody>
-<tr><td>2009(年)</td><td>18.7小时/周</td></tr>
-<tr><td>2010(年)</td><td>18.3小时/周</td></tr>
-<tr><td>2011.12</td><td>18.7小时/周</td></tr>
-<tr><td>2012.06</td><td>19.9小时/周</td></tr>
-<tr><td>2012.12</td><td>20.5小时/周</td></tr>
-<tr><td>2013.06</td><td>21.7小时/周</td></tr>
-<tr><td>2013.12</td><td>25小时/周</td></tr>
-<tr><td>2014.06</td><td>25.9小时/周</td></tr>
-<tr><td>2014.12</td><td>26.1小时/周</td></tr>
-<tr><td>2015.06</td><td>25.6小时/周</td></tr>
-<tr><td>2015.12</td><td>26.2小时/周</td></tr>
-<tr><td>2016.12</td><td>26.4小时/周</td></tr>
-<tr><td>2017.06</td><td>26.5小时/周</td></tr>
-<tr><td>2017.12</td><td>27小时/周</td></tr>
-<tr><td>2018.06</td><td>27.7小时/周</td></tr>
-<tr><td>2018.12</td><td>27.6小时/周</td></tr>
-<tr><td>2019.06</td><td>27.9小时/周</td></tr>
-<tr><td>2020.03</td><td>30.8小时/周</td></tr>
-<tr><td>2020.06</td><td>28小时/周</td></tr>
-<tr><td>2020.12</td><td>26.2小时/周</td></tr>
-<tr><td>2021.06</td><td>26.9小时/周</td></tr>
-<tr><td>2021.12</td><td>28.5小时/周</td></tr>
-<tr><td>2022.06</td><td>29.5小时/周</td></tr>
-<tr><td>2022.12</td><td>26.7小时/周</td></tr>
-<tr><td>2023.06</td><td>29.1小时/周</td></tr>
-<tr><td>2023.12</td><td>26.1小时/周</td></tr>
-<tr><td>2024.06</td><td>29小时/周</td></tr>
-<tr><td>2024.12</td><td>28.7小时/周</td></tr>
-<tr><td>2025.12</td><td>32.5小时/周</td></tr>
+  <div id="staticView"><div class="panel" style="margin-bottom:18px"><h2>静态数据视图（无需脚本）</h2><div class="desc">生成于 2026-12-17 · 数据截至 2025.12（第57次《中国互联网络发展状况统计报告》，2026-02-05 发布）。若交互图表为空白，请以此处表格为准。所有数值为 CNNIC 报告直接披露值；"—" 表示当期未披露，不做估算。</div></div>
+<div class="panel" style="margin-bottom:18px"><h2>核心指标（2025.12）</h2><table><thead><tr><th>指标</th><th>数值</th><th>说明</th></tr></thead><tbody>
+<tr><td><b>网民规模</b></td><td>11.25 亿</td><td>较 2024.12 +1,717 万 · 第57次</td></tr>
+<tr><td><b>互联网普及率</b></td><td>80.1%</td><td>较 2024.12 +1.5pct，首破 80%</td></tr>
+<tr><td><b>手机上网比例</b></td><td>99.6%</td><td>手机网民 11.21 亿</td></tr>
+<tr><td><b>人均每周上网时长</b></td><td>32.5 h</td><td>较 2024.12 +3.8 小时，历史新高</td></tr>
+<tr><td><b>月人均使用 APP</b></td><td>29.4 个</td><td>较 2024.12 +1.0 个</td></tr>
+<tr><td><b>生成式 AI 用户</b></td><td>6.02 亿</td><td>普及率 42.8%，较 2024.12 +25.2pct</td></tr>
+<tr><td><b>非网民规模</b></td><td>2.79 亿</td><td>较 2024.12 −2,195 万</td></tr>
+<tr><td><b>农村互联网普及率</b></td><td>69.5%</td><td>城镇 85.1%，城乡差 15.6pct</td></tr>
+</tbody></table></div>
+<div class="panel" style="margin-bottom:18px"><h2>网民规模与互联网普及率（第1~57次）</h2><div class="tablewrap"><table><thead><tr><th>期别</th><th>网民规模(万人)</th><th>网民规模(亿人)</th><th>互联网普及率(%)</th></tr></thead><tbody>
+<tr><td>1997.10</td><td>62</td><td>0</td><td>0.1</td></tr>
+<tr><td>1998.06</td><td>117.5</td><td>0</td><td>0.1</td></tr>
+<tr><td>1999.01</td><td>210</td><td>0</td><td>0.2</td></tr>
+<tr><td>1999.12</td><td>400</td><td>0</td><td>0.3</td></tr>
+<tr><td>2000.01</td><td>890</td><td>0.1</td><td>0.7</td></tr>
+<tr><td>2000.07</td><td>1,690</td><td>0.2</td><td>1.3</td></tr>
+<tr><td>2001.01</td><td>2,250</td><td>0.2</td><td>1.8</td></tr>
+<tr><td>2001.07</td><td>2,650</td><td>0.3</td><td>2.1</td></tr>
+<tr><td>2002.01</td><td>3,370</td><td>0.3</td><td>2.6</td></tr>
+<tr><td>2002.07</td><td>4,580</td><td>0.5</td><td>3.6</td></tr>
+<tr><td>2003.01</td><td>5,910</td><td>0.6</td><td>4.6</td></tr>
+<tr><td>2003.07</td><td>6,800</td><td>0.7</td><td>5.3</td></tr>
+<tr><td>2003.12</td><td>7,950</td><td>0.8</td><td>6.2</td></tr>
+<tr><td>2004.06</td><td>8,700</td><td>0.9</td><td>6.7</td></tr>
+<tr><td>2004.12</td><td>9,400</td><td>0.9</td><td>7.3</td></tr>
+<tr><td>2005.06</td><td>10,300</td><td>1</td><td>8</td></tr>
+<tr><td>2005.12</td><td>11,100</td><td>1.1</td><td>8.5</td></tr>
+<tr><td>2006.06</td><td>12,300</td><td>1.2</td><td>9.4</td></tr>
+<tr><td>2006.12</td><td>13,700</td><td>1.4</td><td>10.5</td></tr>
+<tr><td>2007.06</td><td>16,200</td><td>1.6</td><td>12.3</td></tr>
+<tr><td>2007.12</td><td>21,000</td><td>2.1</td><td>16</td></tr>
+<tr><td>2008.06</td><td>25,300</td><td>2.5</td><td>19.1</td></tr>
+<tr><td>2008.12</td><td>29,800</td><td>3</td><td>22.6</td></tr>
+<tr><td>2009.06</td><td>33,800</td><td>3.4</td><td>25.5</td></tr>
+<tr><td>2009.12</td><td>38,400</td><td>3.8</td><td>28.9</td></tr>
+<tr><td>2010.06</td><td>42,000</td><td>4.2</td><td>31.8</td></tr>
+<tr><td>2010.12</td><td>45,700</td><td>4.6</td><td>34.3</td></tr>
+<tr><td>2011.06</td><td>48,500</td><td>4.8</td><td>36.2</td></tr>
+<tr><td>2011.12</td><td>51,300</td><td>5.1</td><td>38.3</td></tr>
+<tr><td>2012.06</td><td>53,800</td><td>5.4</td><td>39.9</td></tr>
+<tr><td>2012.12</td><td>56,400</td><td>5.6</td><td>42.1</td></tr>
+<tr><td>2013.06</td><td>59,100</td><td>5.9</td><td>44.1</td></tr>
+<tr><td>2013.12</td><td>61,800</td><td>6.2</td><td>45.8</td></tr>
+<tr><td>2014.06</td><td>63,200</td><td>6.3</td><td>46.9</td></tr>
+<tr><td>2014.12</td><td>64,900</td><td>6.5</td><td>47.9</td></tr>
+<tr><td>2015.06</td><td>66,800</td><td>6.7</td><td>48.8</td></tr>
+<tr><td>2015.12</td><td>68,800</td><td>6.9</td><td>50.3</td></tr>
+<tr><td>2016.06</td><td>71,000</td><td>7.1</td><td>51.7</td></tr>
+<tr><td>2016.12</td><td>73,100</td><td>7.3</td><td>53.2</td></tr>
+<tr><td>2017.06</td><td>75,100</td><td>7.5</td><td>54.3</td></tr>
+<tr><td>2017.12</td><td>77,200</td><td>7.7</td><td>55.8</td></tr>
+<tr><td>2018.06</td><td>80,200</td><td>8</td><td>57.7</td></tr>
+<tr><td>2018.12</td><td>82,900</td><td>8.3</td><td>59.6</td></tr>
+<tr><td>2019.06</td><td>85,400</td><td>8.5</td><td>61.2</td></tr>
+<tr><td>2020.03</td><td>90,400</td><td>9</td><td>64.5</td></tr>
+<tr><td>2020.06</td><td>94,000</td><td>9.4</td><td>67</td></tr>
+<tr><td>2020.12</td><td>98,900</td><td>9.9</td><td>70.4</td></tr>
+<tr><td>2021.06</td><td>101,100</td><td>10.1</td><td>71.6</td></tr>
+<tr><td>2021.12</td><td>103,200</td><td>10.3</td><td>73</td></tr>
+<tr><td>2022.06</td><td>105,100</td><td>10.5</td><td>74.4</td></tr>
+<tr><td>2022.12</td><td>106,700</td><td>10.7</td><td>75.6</td></tr>
+<tr><td>2023.06</td><td>107,900</td><td>10.8</td><td>76.4</td></tr>
+<tr><td>2023.12</td><td>109,200</td><td>10.9</td><td>77.5</td></tr>
+<tr><td>2024.06</td><td>109,967</td><td>11</td><td>78</td></tr>
+<tr><td>2024.12</td><td>110,800</td><td>11.1</td><td>78.6</td></tr>
+<tr><td>2025.06</td><td>112,300</td><td>11.2</td><td>79.7</td></tr>
+<tr><td>2025.12</td><td>112,500</td><td>11.2</td><td>80.1</td></tr>
 </tbody></table></div></div>
-<div class="foot">数据来源：工信部、国家统计局、市场监管总局、CNNIC、伽马数据、Ramp、艾瑞、中关村互动营销实验室等公开资料。所有同比均为官方/原始口径；部分序列为累计值，禁止相减得单月值。智能算力 2024 旧口径(FP32)与 2025 起 FP16 口径不可相连或互算同比。以上为数据整理，不构成投资建议。</div></div>
+<div class="panel" style="margin-bottom:18px"><h2>城乡结构</h2><div class="tablewrap"><table><thead><tr><th>期别</th><th>城镇普及率(%)</th><th>农村普及率(%)</th><th>城镇网民(万人)</th><th>农村网民(万人)</th><th>城镇占比(%)</th><th>农村占比(%)</th></tr></thead><tbody>
+<tr><td>2020.12</td><td>79.8</td><td>55.9</td><td>68,000</td><td>30,900</td><td>68.8</td><td>31.2</td></tr>
+<tr><td>2021.12</td><td>81.3</td><td>57.6</td><td>74,800</td><td>28,400</td><td>72.5</td><td>27.5</td></tr>
+<tr><td>2022.12</td><td>83.1</td><td>61.9</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>2023.12</td><td>83.3</td><td>66.5</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>2024.12</td><td>85.3</td><td>67.4</td><td>79,500</td><td>31,300</td><td>71.8</td><td>28.2</td></tr>
+<tr><td>2025.12</td><td>85.1</td><td>69.5</td><td>81,100</td><td>31,400</td><td>72.1</td><td>27.9</td></tr>
+</tbody></table></div></div>
+<div class="panel" style="margin-bottom:18px"><h2>网民性别结构</h2><div class="tablewrap"><table><thead><tr><th>期别</th><th>男(%)</th><th>女(%)</th></tr></thead><tbody>
+<tr><td>2021.12</td><td>51.5</td><td>48.5</td></tr>
+<tr><td>2022.12</td><td>51.4</td><td>48.6</td></tr>
+<tr><td>2023.12</td><td>51.2</td><td>48.8</td></tr>
+<tr><td>2024.12</td><td>51.1</td><td>48.9</td></tr>
+<tr><td>2025.12</td><td>51.2</td><td>48.8</td></tr>
+</tbody></table></div></div>
+<div class="panel" style="margin-bottom:18px"><h2>网民年龄结构（%）</h2><div class="tablewrap"><table><thead><tr><th>期别</th><th>6-10岁</th><th>10-19岁</th><th>20-29岁</th><th>30-39岁</th><th>40-49岁</th><th>50-59岁</th><th>60岁及以上</th></tr></thead><tbody>
+<tr><td>2021.12</td><td>4.3</td><td>13.3</td><td>17.3</td><td>19.9</td><td>18.4</td><td>15.3</td><td>11.5</td></tr>
+<tr><td>2023.12</td><td>3.8</td><td>14.7</td><td>13.7</td><td>19.2</td><td>16</td><td>16.9</td><td>15.6</td></tr>
+<tr><td>2024.12</td><td>3.7</td><td>13</td><td>13.1</td><td>19</td><td>17.1</td><td>20</td><td>14.1</td></tr>
+<tr><td>2025.12</td><td>4.2</td><td>13.9</td><td>12.8</td><td>18.5</td><td>16.1</td><td>19</td><td>15.4</td></tr>
+</tbody></table></div></div>
+<div class="panel" style="margin-bottom:18px"><h2>互联网接入设备使用比例（%）</h2><div class="tablewrap"><table><thead><tr><th>设备</th><th>2024.12</th><th>2025.12</th></tr></thead><tbody>
+<tr><td>手机</td><td>99.7</td><td>99.6</td></tr>
+<tr><td>台式电脑</td><td>36.2</td><td>32.5</td></tr>
+<tr><td>笔记本电脑</td><td>32</td><td>31.2</td></tr>
+<tr><td>平板电脑</td><td>30.8</td><td>31.6</td></tr>
+<tr><td>电视</td><td>25.1</td><td>23.5</td></tr>
+<tr><td>智能家居设备</td><td>22.6</td><td>20.8</td></tr>
+<tr><td>个人可穿戴设备</td><td>23.8</td><td>26.9</td></tr>
+<tr><td>智能网联汽车</td><td>10.7</td><td>—</td></tr>
+<tr><td>个人教育学习设备</td><td>—</td><td>14.8</td></tr>
+<tr><td>智能机器人</td><td>—</td><td>4.4</td></tr>
+</tbody></table></div></div>
+<div class="panel" style="margin-bottom:18px"><h2>非网民规模与结构</h2><div class="tablewrap"><table><thead><tr><th>期别</th><th>非网民规模(亿人)</th><th>60岁及以上占比(%)</th><th>农村占比(%)</th></tr></thead><tbody>
+<tr><td>2022.12</td><td>3.4</td><td>37.4</td><td>55.2</td></tr>
+<tr><td>2023.12</td><td>3.2</td><td>39.8</td><td>51.8</td></tr>
+<tr><td>2024.12</td><td>3</td><td>46.8</td><td>54.4</td></tr>
+<tr><td>2025.12</td><td>2.8</td><td>53.6</td><td>—</td></tr>
+</tbody></table></div></div>
+<div class="panel" style="margin-bottom:18px"><h2>非网民不上网原因（%，多选）</h2><div class="tablewrap"><table><thead><tr><th>期别</th><th>不懂电脑/网络</th><th>不懂拼音等文化程度限制</th><th>没有电脑等上网设备</th><th>年龄太大/太小</th></tr></thead><tbody>
+<tr><td>2021.12</td><td>48.4</td><td>25.7</td><td>17.5</td><td>15.5</td></tr>
+<tr><td>2022.12</td><td>58.2</td><td>26.7</td><td>23.8</td><td>13.6</td></tr>
+<tr><td>2023.12</td><td>51.6</td><td>27.7</td><td>20.8</td><td>16.7</td></tr>
+<tr><td>2024.12</td><td>30.9</td><td>20.9</td><td>13</td><td>10.8</td></tr>
+<tr><td>2025.12</td><td>47.9</td><td>30.2</td><td>19.5</td><td>19.2</td></tr>
+</tbody></table></div></div>
+<div class="panel" style="margin-bottom:18px"><h2>网民数字素养与技能（2025.12，%%）</h2><div class="tablewrap"><table><thead><tr><th>分组</th><th>指标</th><th>占比(%%)</th></tr></thead><tbody>
+<tr><td>总体</td><td>全体网民</td><td>50.9</td></tr>
+<tr><td>年龄</td><td>20-29岁</td><td>80.3</td></tr>
+<tr><td>年龄</td><td>10-19岁</td><td>67.7</td></tr>
+<tr><td>年龄</td><td>60岁及以上</td><td>20.3</td></tr>
+<tr><td>城乡</td><td>城镇网民</td><td>57.8</td></tr>
+<tr><td>城乡</td><td>农村网民</td><td>33.2</td></tr>
+<tr><td>技能</td><td>20-29岁：会用编程语言编写程序</td><td>10.7</td></tr>
+<tr><td>技能</td><td>10-19岁：会用编程语言编写程序</td><td>7.1</td></tr>
+</tbody></table></div></div>
+<div class="panel" style="margin-bottom:18px"><h2>生成式 AI 用户结构（2025.12，%）</h2><div class="desc">用户规模 6.02 亿人，普及率 42.8%。生成式AI用户规模6.02亿（占网民42.8%，普及率按整体人口口径）；仅收录报告直接披露的分组；60岁及以上网民中使用过AI的规模3090万、半年增944万。</div><div class="tablewrap"><table><thead><tr><th>维度</th><th>分组</th><th>占比(%)</th></tr></thead><tbody>
+<tr><td>年龄</td><td>19岁及以下</td><td>26.4</td></tr>
+<tr><td>年龄</td><td>20-29岁</td><td>21.3</td></tr>
+<tr><td>年龄</td><td>30-39岁</td><td>22</td></tr>
+<tr><td>年龄</td><td>40岁及以上</td><td>30.3</td></tr>
+<tr><td>学历</td><td>大专及以上</td><td>38.6</td></tr>
+<tr><td>学历</td><td>初中</td><td>29.9</td></tr>
+<tr><td>职业</td><td>学生</td><td>30.1</td></tr>
+<tr><td>职业</td><td>企业/公司管理人员/一般职员</td><td>16.2</td></tr>
+<tr><td>职业</td><td>个体户/自由职业者</td><td>14.2</td></tr>
+<tr><td>使用目的</td><td>回答问题</td><td>76</td></tr>
+<tr><td>使用目的</td><td>生成处理图片/视频</td><td>47.8</td></tr>
+<tr><td>使用目的</td><td>文本生成</td><td>37.6</td></tr>
+<tr><td>使用目的</td><td>工作总结/会议纪要/PPT</td><td>32.5</td></tr>
+<tr><td>产品类型</td><td>生成式AI APP</td><td>86</td></tr>
+<tr><td>产品类型</td><td>手机厂商内置智能助手</td><td>41.4</td></tr>
+<tr><td>性别</td><td>男</td><td>50.3</td></tr>
+<tr><td>性别</td><td>女</td><td>49.7</td></tr>
+</tbody></table></div></div>
+<div class="panel" style="margin-bottom:18px"><h2>人均每周上网时长（小时/周）</h2><div class="tablewrap"><table><thead><tr><th>期别</th><th>小时/周</th></tr></thead><tbody>
+<tr><td>2009(年)</td><td>18.7</td></tr>
+<tr><td>2010(年)</td><td>18.3</td></tr>
+<tr><td>2011.12</td><td>18.7</td></tr>
+<tr><td>2012.06</td><td>19.9</td></tr>
+<tr><td>2012.12</td><td>20.5</td></tr>
+<tr><td>2013.06</td><td>21.7</td></tr>
+<tr><td>2013.12</td><td>25</td></tr>
+<tr><td>2014.06</td><td>25.9</td></tr>
+<tr><td>2014.12</td><td>26.1</td></tr>
+<tr><td>2015.06</td><td>25.6</td></tr>
+<tr><td>2015.12</td><td>26.2</td></tr>
+<tr><td>2016.12</td><td>26.4</td></tr>
+<tr><td>2017.06</td><td>26.5</td></tr>
+<tr><td>2017.12</td><td>27</td></tr>
+<tr><td>2018.06</td><td>27.7</td></tr>
+<tr><td>2018.12</td><td>27.6</td></tr>
+<tr><td>2019.06</td><td>27.9</td></tr>
+<tr><td>2020.03</td><td>30.8</td></tr>
+<tr><td>2020.06</td><td>28</td></tr>
+<tr><td>2020.12</td><td>26.2</td></tr>
+<tr><td>2021.06</td><td>26.9</td></tr>
+<tr><td>2021.12</td><td>28.5</td></tr>
+<tr><td>2022.06</td><td>29.5</td></tr>
+<tr><td>2022.12</td><td>26.7</td></tr>
+<tr><td>2023.06</td><td>29.1</td></tr>
+<tr><td>2023.12</td><td>26.1</td></tr>
+<tr><td>2024.06</td><td>29</td></tr>
+<tr><td>2024.12</td><td>28.7</td></tr>
+<tr><td>2025.12</td><td>32.5</td></tr>
+</tbody></table></div></div>
+<div class="panel" style="margin-bottom:18px"><h2>垂类使用时长（报告披露口径）</h2><div class="tablewrap"><table><thead><tr><th>指标</th><th>数值</th><th>同比</th><th>备注</th></tr></thead><tbody>
+<tr><td>短视频 总使用时长净增</td><td>94.3 亿小时</td><td>+14.1%</td><td>使用时长净增量最多的应用</td></tr>
+<tr><td>长视频 总使用时长净增</td><td>37.3 亿小时</td><td>—</td><td>报告未单列增速</td></tr>
+<tr><td>AIGC 总使用时长净增</td><td>5.1 亿小时</td><td>+176.7%</td><td>同比增速最高的细分品类</td></tr>
+<tr><td>长视频（用户月均）</td><td>22.9 小时/月</td><td>—</td><td></td></tr>
+<tr><td>AI 原生 APP（月人均）</td><td>143.2 分钟/月</td><td>—</td><td></td></tr>
+<tr><td>AI 应用插件（月人均）</td><td>34.7 分钟/月</td><td>+69.6%</td><td></td></tr>
+<tr><td>手机厂商 AI 助手（月人均）</td><td>5.7 分钟/月</td><td>—</td><td></td></tr>
+<tr><td>月人均使用 APP 数量</td><td>29.4 个</td><td>+1.0 个</td><td></td></tr>
+</tbody></table></div>
+<div class="desc" style="margin-top:10px">各类应用使用时段分布（2025.12）：</div><div class="tablewrap"><table><thead><tr><th>应用类别</th><th style="text-align:left">时段特征</th></tr></thead><tbody>
+<tr><td>即时通信类</td><td style="text-align:left;white-space:normal">9–20 点分布较为均匀，各时段占比均在 5% 以上</td></tr>
+<tr><td>网络视频类</td><td style="text-align:left;white-space:normal">高峰在 12–13 点、18–20 点，时段占比超过 6%</td></tr>
+<tr><td>网络购物类 / 网络支付类</td><td style="text-align:left;white-space:normal">8–19 点各时段使用时长占比均超过 5%</td></tr>
+<tr><td>网上外卖类</td><td style="text-align:left;white-space:normal">11–13 点、17–19 点双峰，时段占比分别超过 8%、7%</td></tr>
+</tbody></table></div></div>
+<div class="panel" style="margin-bottom:18px"><h2>垂类应用：最新期（2025.12 / 2024.12）</h2><div class="tablewrap"><table><thead><tr><th>应用</th><th>用户规模(亿人)</th><th>使用率(%)</th><th>规模较上期(亿人)</th><th>使用率较上期(pct)</th></tr></thead><tbody>
+<tr><td>社交网络</td><td>11.1</td><td>98.9</td><td>0.1</td><td>-0.4</td></tr>
+<tr><td>即时通信</td><td>10.9</td><td>97.2</td><td>0.1</td><td>-0.4</td></tr>
+<tr><td>网络视频(含短视频)</td><td>10.9</td><td>97.1</td><td>0.2</td><td>0.5</td></tr>
+<tr><td>短视频</td><td>10.7</td><td>95.4</td><td>0.3</td><td>1.6</td></tr>
+<tr><td>网络支付</td><td>10.2</td><td>90.3</td><td>-0.1</td><td>-2.5</td></tr>
+<tr><td>在线政务</td><td>9.4</td><td>83.5</td><td>-0.6</td><td>-7.1</td></tr>
+<tr><td>网络购物</td><td>9.4</td><td>83.2</td><td>-0.4</td><td>-4.7</td></tr>
+<tr><td>网络直播</td><td>8.1</td><td>72.3</td><td>-0.2</td><td>-2.9</td></tr>
+<tr><td>搜索引擎</td><td>7.8</td><td>69.5</td><td>-1</td><td>-9.7</td></tr>
+<tr><td>网络音乐</td><td>7.3</td><td>64.9</td><td>-0.2</td><td>-2.6</td></tr>
+<tr><td>微短剧</td><td>6.6</td><td>59</td><td>0</td><td>-0.7</td></tr>
+<tr><td>网上外卖</td><td>6.3</td><td>56</td><td>0.4</td><td>2.6</td></tr>
+<tr><td>网络游戏</td><td>5.7</td><td>50.9</td><td>0.2</td><td>0.6</td></tr>
+<tr><td>网约车</td><td>5.4</td><td>47.9</td><td>0</td><td>-0.8</td></tr>
+<tr><td>网络文学</td><td>5.3</td><td>46.7</td><td>-0.5</td><td>-5.2</td></tr>
+<tr><td>在线旅行预订</td><td>5.2</td><td>45.8</td><td>-0.3</td><td>-3.7</td></tr>
+<tr><td>生成式人工智能</td><td>6</td><td>42.8</td><td>3.5</td><td>25.1</td></tr>
+<tr><td>互联网医疗</td><td>4.1</td><td>36.5</td><td>-0.1</td><td>-1.2</td></tr>
+<tr><td>在线教育</td><td>3.3</td><td>29.1</td><td>—</td><td>—</td></tr>
+<tr><td>网络新闻</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+</tbody></table></div></div>
+<div class="panel" style="margin-bottom:18px"><h2>垂类应用使用率矩阵（%，35 期）</h2><div class="tablewrap"><table><thead><tr><th>应用</th><th>2008.12</th><th>2009.06</th><th>2009.12</th><th>2010.06</th><th>2010.12</th><th>2011.06</th><th>2011.12</th><th>2012.06</th><th>2012.12</th><th>2013.06</th><th>2013.12</th><th>2014.06</th><th>2014.12</th><th>2015.06</th><th>2015.12</th><th>2016.06</th><th>2016.12</th><th>2017.06</th><th>2017.12</th><th>2018.06</th><th>2018.12</th><th>2019.06</th><th>2020.03</th><th>2020.06</th><th>2020.12</th><th>2021.06</th><th>2021.12</th><th>2022.06</th><th>2022.12</th><th>2023.06</th><th>2023.12</th><th>2024.06</th><th>2024.12</th><th>2025.06</th><th>2025.12</th></tr></thead><tbody>
+<tr><td>即时通信</td><td>75.3</td><td>72.2</td><td>70.9</td><td>72.4</td><td>77.1</td><td>79.4</td><td>80.9</td><td>82.8</td><td>82.9</td><td>84.2</td><td>86.2</td><td>89.3</td><td>90.6</td><td>90.8</td><td>90.7</td><td>90.4</td><td>91.1</td><td>92.1</td><td>93.3</td><td>94.3</td><td>95.6</td><td>96.5</td><td>99.2</td><td>99</td><td>99.2</td><td>97.3</td><td>97.5</td><td>97.7</td><td>97.2</td><td>97.1</td><td>97</td><td>98</td><td>97.6</td><td>97.3</td><td>97.2</td></tr>
+<tr><td>搜索引擎</td><td>68</td><td>69.4</td><td>73.3</td><td>76.3</td><td>81.9</td><td>79.6</td><td>79.4</td><td>79.7</td><td>80</td><td>79.6</td><td>79.3</td><td>80.3</td><td>80.5</td><td>80.3</td><td>82.3</td><td>83.5</td><td>82.4</td><td>81.1</td><td>82.8</td><td>81.9</td><td>82.2</td><td>81.3</td><td>83</td><td>81.5</td><td>77.8</td><td>78.7</td><td>80.3</td><td>78.2</td><td>—</td><td>78</td><td>75.7</td><td>75</td><td>79.2</td><td>69.2</td><td>69.5</td></tr>
+<tr><td>网络新闻</td><td>78.5</td><td>78.7</td><td>80.1</td><td>78.5</td><td>77.2</td><td>74.7</td><td>71.5</td><td>73</td><td>—</td><td>78</td><td>79.6</td><td>79.6</td><td>80</td><td>83.1</td><td>82</td><td>81.6</td><td>84</td><td>83.1</td><td>83.8</td><td>82.7</td><td>81.4</td><td>80.3</td><td>80.9</td><td>77.1</td><td>75.1</td><td>75.2</td><td>74.7</td><td>75</td><td>73.4</td><td>72.4</td><td>—</td><td>69.5</td><td>73.2</td><td>71.7</td><td>—</td></tr>
+<tr><td>网络音乐</td><td>83.7</td><td>85.5</td><td>83.5</td><td>82.5</td><td>79.2</td><td>78.7</td><td>75.2</td><td>76.4</td><td>77.3</td><td>77.2</td><td>73.4</td><td>77.2</td><td>73.7</td><td>72</td><td>72.8</td><td>70.8</td><td>68.8</td><td>69.8</td><td>71</td><td>69.2</td><td>69.5</td><td>71.1</td><td>70.3</td><td>67.9</td><td>66.6</td><td>67.4</td><td>70.7</td><td>69.2</td><td>64.1</td><td>67.3</td><td>65.4</td><td>66.3</td><td>67.5</td><td>64.5</td><td>64.9</td></tr>
+<tr><td>网络视频(含短视频)</td><td>67.7</td><td>65.8</td><td>62.6</td><td>63.2</td><td>62.1</td><td>62.1</td><td>63.4</td><td>65.1</td><td>65.9</td><td>65.8</td><td>69.3</td><td>69.4</td><td>66.7</td><td>69.1</td><td>73.2</td><td>72.4</td><td>74.5</td><td>75.2</td><td>75</td><td>76</td><td>73.9</td><td>88.8</td><td>94.1</td><td>94.5</td><td>93.7</td><td>93.4</td><td>94.5</td><td>94.6</td><td>96.5</td><td>96.8</td><td>97.7</td><td>97.1</td><td>96.6</td><td>96.7</td><td>97.1</td></tr>
+<tr><td>短视频</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>74.1</td><td>78.2</td><td>75.8</td><td>85.6</td><td>87</td><td>88.3</td><td>87.8</td><td>90.5</td><td>91.5</td><td>94.8</td><td>95.2</td><td>96.4</td><td>95.5</td><td>93.8</td><td>95.1</td><td>95.4</td></tr>
+<tr><td>微短剧</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>52.4</td><td>59.7</td><td>55.8</td><td>59</td></tr>
+<tr><td>网络直播</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>45.8</td><td>47.1</td><td>45.6</td><td>54.7</td><td>53</td><td>47.9</td><td>50.7</td><td>62</td><td>59.8</td><td>62.4</td><td>63.1</td><td>68.2</td><td>68.1</td><td>70.3</td><td>71</td><td>74.7</td><td>70.6</td><td>75.2</td><td>—</td><td>72.3</td></tr>
+<tr><td>网络游戏</td><td>62.8</td><td>64.2</td><td>68.9</td><td>70.5</td><td>66.5</td><td>64.2</td><td>63.2</td><td>61.6</td><td>59.5</td><td>58.5</td><td>54.7</td><td>58.2</td><td>56.4</td><td>56.9</td><td>56.9</td><td>55.1</td><td>57</td><td>56.1</td><td>57.2</td><td>60.6</td><td>58.4</td><td>57.8</td><td>58.9</td><td>57.4</td><td>52.4</td><td>50.4</td><td>53.6</td><td>52.6</td><td>48.9</td><td>51</td><td>—</td><td>—</td><td>50.3</td><td>52</td><td>50.9</td></tr>
+<tr><td>网络文学</td><td>—</td><td>—</td><td>42.3</td><td>44.8</td><td>42.6</td><td>40.2</td><td>39.5</td><td>36.2</td><td>41.4</td><td>42.1</td><td>44.4</td><td>45.8</td><td>45.3</td><td>42.6</td><td>43.1</td><td>43.3</td><td>45.6</td><td>46.9</td><td>48.9</td><td>50.6</td><td>52.1</td><td>53.2</td><td>50.4</td><td>49.7</td><td>46.5</td><td>45.6</td><td>48.6</td><td>46.9</td><td>46.1</td><td>49</td><td>47.6</td><td>46.9</td><td>51.9</td><td>45.7</td><td>46.7</td></tr>
+<tr><td>社交网络</td><td>19.3</td><td>—</td><td>45.8</td><td>50.1</td><td>51.4</td><td>47.4</td><td>47.6</td><td>46.6</td><td>48.8</td><td>48.8</td><td>45</td><td>40.7</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>99.3</td><td>98.6</td><td>98.9</td></tr>
+<tr><td>网络购物</td><td>24.8</td><td>26</td><td>28.1</td><td>33.8</td><td>35.1</td><td>35.6</td><td>37.8</td><td>39</td><td>42.9</td><td>45.9</td><td>48.9</td><td>52.5</td><td>55.7</td><td>56</td><td>60</td><td>63.1</td><td>63.8</td><td>68.5</td><td>69.1</td><td>71</td><td>73.6</td><td>74.8</td><td>78.6</td><td>79.7</td><td>79.1</td><td>80.3</td><td>81.6</td><td>80</td><td>79.2</td><td>82</td><td>83.8</td><td>82.3</td><td>87.9</td><td>86.9</td><td>83.2</td></tr>
+<tr><td>网络支付</td><td>17.6</td><td>22.4</td><td>24.5</td><td>30.5</td><td>30</td><td>31.6</td><td>32.5</td><td>34.8</td><td>39.1</td><td>41.4</td><td>42.1</td><td>46.2</td><td>46.9</td><td>53.7</td><td>60.5</td><td>64.1</td><td>64.9</td><td>68</td><td>68.8</td><td>71</td><td>72.5</td><td>74.1</td><td>85</td><td>85.7</td><td>86.4</td><td>86.3</td><td>87.6</td><td>86</td><td>85.4</td><td>87.5</td><td>87.3</td><td>88.1</td><td>92.8</td><td>91</td><td>90.3</td></tr>
+<tr><td>网上外卖</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>16.5</td><td>21.1</td><td>28.5</td><td>39.3</td><td>44.5</td><td>45.4</td><td>49</td><td>49.3</td><td>44</td><td>43.5</td><td>42.3</td><td>46.4</td><td>52.7</td><td>—</td><td>48.8</td><td>49.6</td><td>49.9</td><td>50.3</td><td>53.4</td><td>50.7</td><td>56</td></tr>
+<tr><td>网约车</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>40.1</td><td>36.2</td><td>36.9</td><td>39.2</td><td>43.9</td><td>38.5</td><td>40.9</td><td>43.8</td><td>48.3</td><td>45.7</td><td>48.7</td><td>45.6</td><td>47.9</td></tr>
+<tr><td>在线旅行预订</td><td>5.6</td><td>4.1</td><td>7.9</td><td>8.6</td><td>7.9</td><td>7.6</td><td>8.2</td><td>7.9</td><td>19.8</td><td>22.4</td><td>29.3</td><td>30</td><td>34.2</td><td>34.3</td><td>37.7</td><td>37.1</td><td>40.9</td><td>44.4</td><td>48.7</td><td>49</td><td>49.5</td><td>48.9</td><td>41.3</td><td>—</td><td>—</td><td>36.3</td><td>38.5</td><td>31.6</td><td>39.6</td><td>42.1</td><td>46.6</td><td>45.2</td><td>49.5</td><td>45.8</td><td>45.8</td></tr>
+<tr><td>在线教育</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>16</td><td>16.6</td><td>18.8</td><td>19.2</td><td>20.1</td><td>21.4</td><td>24.3</td><td>27.2</td><td>46.8</td><td>40.5</td><td>34.6</td><td>32.1</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>26.1</td><td>29.1</td></tr>
+<tr><td>互联网医疗</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>29.4</td><td>21.7</td><td>23.7</td><td>28.9</td><td>28.5</td><td>34</td><td>33.8</td><td>37.9</td><td>33.2</td><td>37.7</td><td>35</td><td>36.5</td></tr>
+<tr><td>在线政务</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>24.8</td><td>32.7</td><td>—</td><td>62.9</td><td>58.6</td><td>47.5</td><td>59.6</td><td>76.8</td><td>82.2</td><td>85.3</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>89.1</td><td>—</td><td>90.6</td><td>—</td><td>83.5</td></tr>
+<tr><td>生成式人工智能</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>17.7</td><td>36.5</td><td>42.8</td></tr>
+</tbody></table></div></div>
+<div class="foot">数据来源：CNNIC 第1~57次《中国互联网络发展状况统计报告》，最新为第57次（2025.12 数据，2026-02-05 发布）。所有数值为报告直接披露值；未披露字段留空，不做推算。第57次起报告结构章节调整为「性别 / 年龄 / 上网设备 / 上网时间」，不再单列学历、职业、收入结构（生成式AI用户画像除外）。垂类时长仅有报告披露的净增量与人均值，CNNIC 未发布全域分垂类时长水平值。以上为数据整理，不构成投资建议。</div></div>
+
   <div id="dynamicView" style="display:none">
-    <div class="hero" id="hero"></div>
-    <div class="related" id="related"></div>
-    <div id="charts"></div>
+    <div class="kpis" id="kpis"></div>
+    <div class="note">⚠ 口径提示：第57次报告（2025.12）结构章节为「性别 / 年龄 / 上网设备 / 上网时间」，<strong>不再单列学历、职业、收入</strong>（生成式AI用户画像除外）；非网民不上网原因 2025 起按「6 岁及以上非网民」口径，与 2024 年及之前不完全可比；CNNIC 未发布全域分垂类时长水平值，仅披露部分净增量与人均时长，本面板不做推算。</div>
+
+    <div class="tabs" id="tabs">
+      <button class="tabbtn active" data-tab="overview">总览</button>
+      <button class="tabbtn" data-tab="demo">人口结构</button>
+      <button class="tabbtn" data-tab="apps">垂类应用</button>
+      <button class="tabbtn" data-tab="time">使用时长</button>
+      <button class="tabbtn" data-tab="table">数据表</button>
+    </div>
+
+    <!-- ================= 总览 ================= -->
+    <div class="tabpane" id="tab-overview">
+      <div class="panel">
+        <h2>网民规模与互联网普及率（1997–2025，第1~57次报告）</h2>
+        <div class="desc">柱 = 网民规模（亿人，左轴）；线 = 互联网普及率（%，右轴）。第57次：网民 11.25 亿人、普及率 80.1%（首破 80%），全年净增 1,717 万人。</div>
+        <div class="chartbox"><canvas id="netChart"></canvas></div>
+      </div>
+      <div class="grid2">
+        <div class="panel">
+          <h2>城乡互联网普及率（%）</h2>
+          <div class="desc">2025.12：城镇 85.1%、农村 69.5%，城乡差 15.6 个百分点（较 2024.12 的 17.9pct 收窄）。</div>
+          <div class="chartbox sm"><canvas id="urbanChart"></canvas></div>
+        </div>
+        <div class="panel">
+          <h2>网民性别结构（2025.12）</h2>
+          <div class="desc">男 51.2% / 女 48.8%，与总人口基本一致；2021 年以来稳定在 51:49 附近。</div>
+          <div class="chartbox sm"><canvas id="genderChart"></canvas></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= 人口结构 ================= -->
+    <div class="tabpane" id="tab-demo" style="display:none">
+      <div class="panel">
+        <h2>网民年龄结构（%）</h2>
+        <div class="desc">2025.12：10–49 岁合计 61.4%，50 岁及以上 34.4%（其中 60 岁及以上 15.4%，首次超过 10–19 岁占比）。2024.12 起「6-10岁」与 2023 年及之前的「10岁以下」口径对应（调查对象 6 周岁及以上）。</div>
+        <div class="chartbox"><canvas id="ageChart"></canvas></div>
+      </div>
+      <div class="panel">
+        <h2>互联网接入设备使用比例（%）</h2>
+        <div class="desc">手机仍是绝对入口（99.6%）；2025.12 台式电脑、电视、智能家居设备使用比例回落，个人可穿戴设备（26.9%）与平板电脑（31.6%）上升；新增统计「个人教育学习设备 14.8%」「智能机器人 4.4%」。</div>
+        <div class="chartbox"><canvas id="deviceChart"></canvas></div>
+      </div>
+      <div class="grid2">
+        <div class="panel">
+          <h2>非网民规模与结构</h2>
+          <div class="desc">柱 = 非网民规模（亿人，左轴）；线 = 60岁及以上占比 / 农村占比（%，右轴，不同分母）。2025.12 非网民 2.79 亿人（−2,195 万），6 岁及以上非网民中 60 岁及以上占 53.6%；农村占比 2025 年未披露。</div>
+          <div class="chartbox sm"><canvas id="nonnetChart"></canvas></div>
+        </div>
+        <div class="panel">
+          <h2>非网民不上网原因（%，多选）</h2>
+          <div class="desc">2025.12：不懂电脑/网络 47.9%、不懂拼音等文化程度限制 30.2%、没有设备 19.5%、年龄太大/太小 19.2%。2025 年口径为「6 岁及以上非网民」。</div>
+          <div class="chartbox sm"><canvas id="reasonsChart"></canvas></div>
+        </div>
+      </div>
+      <div class="panel">
+        <h2>网民数字素养与技能（2025.12，%）</h2>
+        <div class="desc">至少熟练掌握任意一种受调查数字素养与技能的网民占比 50.9%；年龄与城乡差距显著（20–29 岁 80.3% vs 60 岁及以上 20.3%；城镇 57.8% vs 农村 33.2%）。</div>
+        <div class="chartbox sm"><canvas id="literacyChart"></canvas></div>
+      </div>
+      <div class="panel">
+        <h2>生成式 AI 用户画像（2025.12，%）</h2>
+        <div class="desc">生成式 AI 用户 6.02 亿人（较 2024.12 +141.7%），普及率 42.8%；用户规模居各垂类增速之首。</div>
+        <div class="toolbar"><span class="lbl">维度</span><span id="genaiBtns"></span></div>
+        <div class="chartbox sm"><canvas id="genaiChart"></canvas></div>
+        <div class="foot">注：报告仅直接披露上述分组（学历仅列大专及以上、初中；职业仅列前三）。60 岁及以上网民中使用过 AI 的规模 3,090 万人，半年增长 944 万。</div>
+      </div>
+    </div>
+
+    <!-- ================= 垂类应用 ================= -->
+    <div class="tabpane" id="tab-apps" style="display:none">
+      <div class="panel">
+        <h2>2025.12 垂类应用使用率排行（%）</h2>
+        <div class="desc">社交网络 98.9%、即时通信 97.2%、网络视频 97.1%、短视频 95.4% 稳居前四；生成式 AI 42.8%（按整体人口口径）。</div>
+        <div class="chartbox tall"><canvas id="appsRankChart"></canvas></div>
+      </div>
+      <div class="panel">
+        <h2>单应用长周期趋势（用户规模 + 使用率）</h2>
+        <div class="desc">选择应用查看 2008.12–2025.12（35 期）走势。柱 = 用户规模（亿人，右轴），线 = 使用率（%，左轴，占网民整体）。</div>
+        <div class="toolbar">
+          <select id="appSelect"></select>
+          <span class="lbl">区间</span><span id="appRangeBtns"></span>
+        </div>
+        <div class="chartbox"><canvas id="appsTrendChart"></canvas></div>
+        <div class="foot" id="appFoot"></div>
+      </div>
+      <div class="panel">
+        <h2>垂类应用最新期明细（2025.12，含较 2024.12 变化）</h2>
+        <div class="tablewrap"><table id="appsTable"><thead></thead><tbody></tbody></table></div>
+      </div>
+    </div>
+
+    <!-- ================= 使用时长 ================= -->
+    <div class="tabpane" id="tab-time" style="display:none">
+      <div class="panel">
+        <h2>网民人均每周上网时长（小时/周）</h2>
+        <div class="desc">2025.12 达 32.5 小时/周（折合日均约 4.6 小时，推算值），较 2024.12 提升 3.8 小时，为近五年最大年度增幅；月人均使用 APP 29.4 个（+1.0 个）。</div>
+        <div class="chartbox"><canvas id="weeklyChart"></canvas></div>
+      </div>
+      <div class="grid2">
+        <div class="panel">
+          <h2>垂类总使用时长净增量（2025.12 较 2024.12，亿小时）</h2>
+          <div class="desc">短视频净增 94.3 亿小时（+14.1%），为净增量最多；长视频净增 37.3 亿小时；AIGC 净增 5.1 亿小时（+176.7%），增速最高。</div>
+          <div class="chartbox sm"><canvas id="incChart"></canvas></div>
+        </div>
+        <div class="panel">
+          <h2>垂类月人均使用时长（分钟/月）</h2>
+          <div class="desc">长视频用户月均 22.9 小时（折合 1,374 分钟，仅作同轴展示）；AI 原生 APP 月人均 143.2 分钟，AI 应用插件 34.7 分钟（+69.6%），手机厂商 AI 助手 5.7 分钟。</div>
+          <div class="chartbox sm"><canvas id="monthlyTimeChart"></canvas></div>
+        </div>
+      </div>
+      <div class="panel">
+        <h2>各类应用使用时段分布（手机网民，2025.12）</h2>
+        <div class="desc">报告以时段占比描述五类常用 APP 的使用节奏（非时长水平值）。</div>
+        <div id="timeOfDay"></div>
+      </div>
+    </div>
+
+    <!-- ================= 数据表 ================= -->
+    <div class="tabpane" id="tab-table" style="display:none">
+      <div class="panel">
+        <h2>年龄结构明细（%）</h2>
+        <div class="tablewrap"><table id="ageTable"><thead></thead><tbody></tbody></table></div>
+      </div>
+      <div class="panel">
+        <h2>上网设备明细（%）</h2>
+        <div class="tablewrap"><table id="devTable"><thead></thead><tbody></tbody></table></div>
+      </div>
+      <div class="panel">
+        <h2>非网民结构 / 不上网原因明细</h2>
+        <div class="grid2">
+          <div class="tablewrap"><table id="nonnetTable"><thead></thead><tbody></tbody></table></div>
+          <div class="tablewrap"><table id="reasonTable"><thead></thead><tbody></tbody></table></div>
+        </div>
+      </div>
+      <div class="panel">
+        <h2>垂类应用使用率矩阵（%，2008.12–2025.12）</h2>
+        <div class="tablewrap"><table id="matrixTable"><thead></thead><tbody></tbody></table></div>
+      </div>
+    </div>
+
     <div class="foot" id="foot"></div>
   </div>
 </div>
 <script>
-const D = {"meta": {"generated_at": "2026-12-16T16:18:17+08:00", "tracker": {"name": "CNNIC 上网时长", "category": "官方统计", "cadence": "每年 2/9 月", "latest_period": "2025.12", "latest_value": "32.5 h/周", "latest_note": "人均每周上网时长", "source": "https://www.cnnic.net.cn/"}, "related": [], "footnote": "数据来源：工信部、国家统计局、市场监管总局、CNNIC、伽马数据、Ramp、艾瑞、中关村互动营销实验室等公开资料。所有同比均为官方/原始口径；部分序列为累计值，禁止相减得单月值。智能算力 2024 旧口径(FP32)与 2025 起 FP16 口径不可相连或互算同比。以上为数据整理，不构成投资建议。"}, "charts": [{"title": "CNNIC：人均每周上网时长", "category": "官方统计", "desc": "历次报告披露的人均每周上网时长（小时/周）。", "type": "line", "labels": ["2009(年)", "2010(年)", "2011.12", "2012.06", "2012.12", "2013.06", "2013.12", "2014.06", "2014.12", "2015.06", "2015.12", "2016.12", "2017.06", "2017.12", "2018.06", "2018.12", "2019.06", "2020.03", "2020.06", "2020.12", "2021.06", "2021.12", "2022.06", "2022.12", "2023.06", "2023.12", "2024.06", "2024.12", "2025.12"], "unit": "小时/周", "datasets": [{"label": "人均每周上网时长", "data": [18.7, 18.3, 18.7, 19.9, 20.5, 21.7, 25, 25.9, 26.1, 25.6, 26.2, 26.4, 26.5, 27, 27.7, 27.6, 27.9, 30.8, 28, 26.2, 26.9, 28.5, 29.5, 26.7, 29.1, 26.1, 29, 28.7, 32.5], "borderColor": "#2a9d8f", "backgroundColor": "#2a9d8f", "yAxisID": "y", "type": "line", "spanGaps": true, "pointRadius": 2.5, "borderWidth": 2, "tension": 0.25}]}]};
+const D = {"meta": {"generated_at": "2026-12-17", "data_period": "2025.12", "report": "第57次《中国互联网络发展状况统计报告》", "publish_date": "2026-02-05", "source_url": "https://www.cnnic.net.cn/n4/2026/0304/c88-11549.html", "footnote": "数据来源：CNNIC 第1~57次《中国互联网络发展状况统计报告》，最新为第57次（2025.12 数据，2026-02-05 发布）。所有数值为报告直接披露值；未披露字段留空，不做推算。第57次起报告结构章节调整为「性别 / 年龄 / 上网设备 / 上网时间」，不再单列学历、职业、收入结构（生成式AI用户画像除外）。垂类时长仅有报告披露的净增量与人均值，CNNIC 未发布全域分垂类时长水平值。以上为数据整理，不构成投资建议。"}, "kpis": [{"n": "网民规模", "v": "11.25 亿", "d": "较 2024.12 +1,717 万 · 第57次", "cls": "up"}, {"n": "互联网普及率", "v": "80.1%", "d": "较 2024.12 +1.5pct，首破 80%", "cls": "up"}, {"n": "手机上网比例", "v": "99.6%", "d": "手机网民 11.21 亿"}, {"n": "人均每周上网时长", "v": "32.5 h", "d": "较 2024.12 +3.8 小时，历史新高", "cls": "up"}, {"n": "月人均使用 APP", "v": "29.4 个", "d": "较 2024.12 +1.0 个"}, {"n": "生成式 AI 用户", "v": "6.02 亿", "d": "普及率 42.8%，较 2024.12 +25.2pct", "cls": "up"}, {"n": "非网民规模", "v": "2.79 亿", "d": "较 2024.12 −2,195 万", "cls": "down"}, {"n": "农村互联网普及率", "v": "69.5%", "d": "城镇 85.1%，城乡差 15.6pct", "cls": "up"}], "net": {"labels": ["1997.10", "1998.06", "1999.01", "1999.12", "2000.01", "2000.07", "2001.01", "2001.07", "2002.01", "2002.07", "2003.01", "2003.07", "2003.12", "2004.06", "2004.12", "2005.06", "2005.12", "2006.06", "2006.12", "2007.06", "2007.12", "2008.06", "2008.12", "2009.06", "2009.12", "2010.06", "2010.12", "2011.06", "2011.12", "2012.06", "2012.12", "2013.06", "2013.12", "2014.06", "2014.12", "2015.06", "2015.12", "2016.06", "2016.12", "2017.06", "2017.12", "2018.06", "2018.12", "2019.06", "2020.03", "2020.06", "2020.12", "2021.06", "2021.12", "2022.06", "2022.12", "2023.06", "2023.12", "2024.06", "2024.12", "2025.06", "2025.12"], "yi": [0.0062, 0.0118, 0.021, 0.04, 0.089, 0.169, 0.225, 0.265, 0.337, 0.458, 0.591, 0.68, 0.795, 0.87, 0.94, 1.03, 1.11, 1.23, 1.37, 1.62, 2.1, 2.53, 2.98, 3.38, 3.84, 4.2, 4.57, 4.85, 5.13, 5.38, 5.64, 5.91, 6.18, 6.32, 6.49, 6.68, 6.88, 7.1, 7.31, 7.51, 7.72, 8.02, 8.29, 8.54, 9.04, 9.4, 9.89, 10.11, 10.32, 10.51, 10.67, 10.79, 10.92, 10.9967, 11.08, 11.23, 11.25], "wan": [62, 117.5, 210, 400, 890, 1690, 2250, 2650, 3370, 4580, 5910, 6800, 7950, 8700, 9400, 10300, 11100, 12300, 13700, 16200, 21000, 25300, 29800, 33800, 38400, 42000, 45700, 48500, 51300, 53800, 56400, 59100, 61800, 63200, 64900, 66800, 68800, 71000, 73100, 75100, 77200, 80200, 82900, 85400, 90400, 94000, 98900, 101100, 103200, 105100, 106700, 107900, 109200, 109967, 110800, 112300, 112500], "pen": [0.05, 0.09, 0.17, 0.32, 0.7, 1.33, 1.76, 2.08, 2.62, 3.56, 4.57, 5.26, 6.2, 6.7, 7.3, 8, 8.5, 9.4, 10.5, 12.3, 16, 19.1, 22.6, 25.5, 28.9, 31.8, 34.3, 36.2, 38.3, 39.9, 42.1, 44.1, 45.8, 46.9, 47.9, 48.8, 50.3, 51.7, 53.2, 54.3, 55.8, 57.7, 59.6, 61.2, 64.5, 67, 70.4, 71.6, 73, 74.4, 75.6, 76.4, 77.5, 78, 78.6, 79.7, 80.1], "mobile": [{"period": "2007.12", "wan": 5040, "rate": 24}, {"period": "2008.06", "wan": 7305, "rate": 28.9}, {"period": "2008.12", "wan": 11700, "rate": 39.3}, {"period": "2009.06", "wan": 15500, "rate": 45.9}, {"period": "2009.12", "wan": 23300, "rate": 60.7}, {"period": "2010.06", "wan": 27700, "rate": 66}, {"period": "2010.12", "wan": 30300, "rate": 66.3}, {"period": "2011.06", "wan": 31800, "rate": 65.6}, {"period": "2011.12", "wan": 35600, "rate": 69.4}, {"period": "2012.06", "wan": 38800, "rate": 72.1}, {"period": "2012.12", "wan": 42000, "rate": 74.5}, {"period": "2013.06", "wan": 46400, "rate": 78.5}, {"period": "2013.12", "wan": 50000, "rate": 80.9}, {"period": "2014.06", "wan": 52700, "rate": 83.4}, {"period": "2014.12", "wan": 55700, "rate": 85.8}, {"period": "2015.06", "wan": 59400, "rate": 88.9}, {"period": "2015.12", "wan": 62000, "rate": 90.1}, {"period": "2016.06", "wan": 65600, "rate": 92.4}, {"period": "2016.12", "wan": 69500, "rate": 95.1}, {"period": "2017.06", "wan": 72400, "rate": 96.4}, {"period": "2017.12", "wan": 75300, "rate": 97.5}, {"period": "2018.06", "wan": 78800, "rate": 98.3}, {"period": "2018.12", "wan": 81700, "rate": 98.6}, {"period": "2019.06", "wan": 84700, "rate": 99.2}, {"period": "2020.03", "wan": 89700, "rate": 99.3}, {"period": "2020.12", "wan": 98600, "rate": 99.7}, {"period": "2021.06", "wan": 100700, "rate": 99.6}, {"period": "2021.12", "wan": 102900, "rate": 99.7}, {"period": "2024.12", "wan": 110500, "rate": 99.7}, {"period": "2025.12", "wan": 112100, "rate": 99.6}]}, "urban": {"labels": ["2020.12", "2021.12", "2022.12", "2023.12", "2024.12", "2025.12"], "urban_pen": [79.8, 81.3, 83.1, 83.3, 85.3, 85.1], "rural_pen": [55.9, 57.6, 61.9, 66.5, 67.4, 69.5], "urban_wan": [68000, 74800, null, null, 79500, 81100], "rural_wan": [30900, 28400, null, null, 31300, 31400], "urban_share": [68.8, 72.5, null, null, 71.8, 72.1], "rural_share": [31.2, 27.5, null, null, 28.2, 27.9]}, "gender": {"labels": ["2021.12", "2022.12", "2023.12", "2024.12", "2025.12"], "male": [51.5, 51.4, 51.2, 51.1, 51.2], "female": [48.5, 48.6, 48.8, 48.9, 48.8]}, "age": {"groups": ["6-10岁", "10-19岁", "20-29岁", "30-39岁", "40-49岁", "50-59岁", "60岁及以上"], "years": ["2021.12", "2023.12", "2024.12", "2025.12"], "rows": [[4.3, 13.3, 17.3, 19.9, 18.4, 15.3, 11.5], [3.8, 14.7, 13.7, 19.2, 16.0, 16.9, 15.6], [3.7, 13.0, 13.1, 19.0, 17.1, 20.0, 14.1], [4.2, 13.9, 12.8, 18.5, 16.1, 19.0, 15.4]]}, "devices": {"names": ["手机", "台式电脑", "笔记本电脑", "平板电脑", "电视", "智能家居设备", "个人可穿戴设备", "智能网联汽车", "个人教育学习设备", "智能机器人"], "series": [{"period": "2024.12", "values": [99.7, 36.2, 32.0, 30.8, 25.1, 22.6, 23.8, 10.7, null, null]}, {"period": "2025.12", "values": [99.6, 32.5, 31.2, 31.6, 23.5, 20.8, 26.9, null, 14.8, 4.4]}]}, "nonnet": {"labels": ["2022.12", "2023.12", "2024.12", "2025.12"], "total_yi": [3.44, 3.17, 3.01, 2.79], "age60_share": [37.4, 39.8, 46.8, 53.6], "rural_share": [55.2, 51.8, 54.4, null]}, "reasons": {"labels": ["2021.12", "2022.12", "2023.12", "2024.12", "2025.12"], "series": ["不懂电脑/网络", "不懂拼音等文化程度限制", "没有电脑等上网设备", "年龄太大/太小"], "rows": [[48.4, 25.7, 17.5, 15.5], [58.2, 26.7, 23.8, 13.6], [51.6, 27.7, 20.8, 16.7], [30.9, 20.9, 13.0, 10.8], [47.9, 30.2, 19.5, 19.2]]}, "literacy": [{"group": "总体", "label": "全体网民", "value": 50.9}, {"group": "年龄", "label": "20-29岁", "value": 80.3}, {"group": "年龄", "label": "10-19岁", "value": 67.7}, {"group": "年龄", "label": "60岁及以上", "value": 20.3}, {"group": "城乡", "label": "城镇网民", "value": 57.8}, {"group": "城乡", "label": "农村网民", "value": 33.2}, {"group": "技能", "label": "20-29岁：会用编程语言编写程序", "value": 10.7}, {"group": "技能", "label": "10-19岁：会用编程语言编写程序", "value": 7.1}], "genai": {"total_wan": 60200, "penetration": 42.8, "dims": [{"id": "age", "name": "年龄", "labels": ["19岁及以下", "20-29岁", "30-39岁", "40岁及以上"], "values": [26.4, 21.3, 22.0, 30.3]}, {"id": "education", "name": "学历", "labels": ["大专及以上", "初中"], "values": [38.6, 29.9]}, {"id": "occupation", "name": "职业", "labels": ["学生", "企业/公司管理人员/一般职员", "个体户/自由职业者"], "values": [30.1, 16.2, 14.2]}, {"id": "purposes", "name": "使用目的", "labels": ["回答问题", "生成处理图片/视频", "文本生成", "工作总结/会议纪要/PPT"], "values": [76.0, 47.8, 37.6, 32.5]}, {"id": "products", "name": "产品类型", "labels": ["生成式AI APP", "手机厂商内置智能助手"], "values": [86.0, 41.4]}, {"id": "gender", "name": "性别", "labels": ["男", "女"], "values": [50.3, 49.7]}], "senior_ai_wan": 3090, "note": "生成式AI用户规模6.02亿（占网民42.8%，普及率按整体人口口径）；仅收录报告直接披露的分组；60岁及以上网民中使用过AI的规模3090万、半年增944万。"}, "time": {"weekly": {"labels": ["2009(年)", "2010(年)", "2011.12", "2012.06", "2012.12", "2013.06", "2013.12", "2014.06", "2014.12", "2015.06", "2015.12", "2016.12", "2017.06", "2017.12", "2018.06", "2018.12", "2019.06", "2020.03", "2020.06", "2020.12", "2021.06", "2021.12", "2022.06", "2022.12", "2023.06", "2023.12", "2024.06", "2024.12", "2025.12"], "hours": [18.7, 18.3, 18.7, 19.9, 20.5, 21.7, 25, 25.9, 26.1, 25.6, 26.2, 26.4, 26.5, 27, 27.7, 27.6, 27.9, 30.8, 28, 26.2, 26.9, 28.5, 29.5, 26.7, 29.1, 26.1, 29, 28.7, 32.5]}, "weekly_hours": 32.5, "weekly_hours_chg": 3.8, "apps_per_user": 29.4, "apps_per_user_chg": 1.0, "increments": [{"name": "短视频", "delta_yi_hours": 94.3, "yoy": 14.1, "note": "使用时长净增量最多的应用"}, {"name": "长视频", "delta_yi_hours": 37.3, "yoy": null, "note": "报告未单列增速"}, {"name": "AIGC", "delta_yi_hours": 5.1, "yoy": 176.7, "note": "同比增速最高的细分品类"}], "monthly": [{"name": "长视频（用户月均）", "minutes": 1374, "raw": "22.9 小时/月", "yoy": null}, {"name": "AI 原生 APP（月人均）", "minutes": 143.2, "raw": "143.2 分钟/月", "yoy": null}, {"name": "AI 应用插件（月人均）", "minutes": 34.7, "raw": "34.7 分钟/月", "yoy": 69.6}, {"name": "手机厂商 AI 助手（月人均）", "minutes": 5.7, "raw": "5.7 分钟/月", "yoy": null}], "time_of_day": [{"app": "即时通信类", "pattern": "9–20 点分布较为均匀，各时段占比均在 5% 以上"}, {"app": "网络视频类", "pattern": "高峰在 12–13 点、18–20 点，时段占比超过 6%"}, {"app": "网络购物类 / 网络支付类", "pattern": "8–19 点各时段使用时长占比均超过 5%"}, {"app": "网上外卖类", "pattern": "11–13 点、17–19 点双峰，时段占比分别超过 8%、7%"}]}, "apps": {"labels": ["2008.12", "2009.06", "2009.12", "2010.06", "2010.12", "2011.06", "2011.12", "2012.06", "2012.12", "2013.06", "2013.12", "2014.06", "2014.12", "2015.06", "2015.12", "2016.06", "2016.12", "2017.06", "2017.12", "2018.06", "2018.12", "2019.06", "2020.03", "2020.06", "2020.12", "2021.06", "2021.12", "2022.06", "2022.12", "2023.06", "2023.12", "2024.06", "2024.12", "2025.06", "2025.12"], "scale": {"即时通信": [2.24, 2.44, 2.72, 3.04, 3.53, 3.85, 4.15, 4.45, 4.68, 4.97, 5.32, 5.64, 5.88, 6.06, 6.24, 6.42, 6.66, 6.92, 7.2, 7.56, 7.92, 8.25, 8.96, 9.31, 9.81, 9.83, 10.07, 10.27, 10.38, 10.47, 10.6, 10.78, 10.81, 10.93, 10.94], "搜索引擎": [2.03, 2.35, 2.81, 3.2, 3.75, 3.86, 4.07, 4.29, 4.51, 4.7, 4.9, 5.07, 5.22, 5.36, 5.66, 5.93, 6.02, 6.09, 6.4, 6.57, 6.81, 6.95, 7.5, 7.66, 7.7, 7.95, 8.29, 8.21, null, 8.41, 8.27, 8.24, 8.78, 7.77, 7.82], "网络新闻": [2.34, 2.66, 3.08, 3.3, 3.53, 3.62, 3.67, 3.92, null, 4.61, 4.91, 5.03, 5.19, 5.55, 5.64, 5.79, 6.14, 6.25, 6.47, 6.63, 6.75, 6.86, 7.31, 7.25, 7.43, 7.6, 7.71, 7.88, 7.83, 7.81, null, 7.64, 8.11, 8.05, null], "网络音乐": [2.49, 2.89, 3.21, 3.46, 3.62, 3.82, 3.86, 4.11, 4.36, 4.56, 4.53, 4.88, 4.78, 4.8, 5.01, 5.02, 5.03, 5.24, 5.48, 5.55, 5.76, 6.08, 6.35, 6.39, 6.58, 6.81, 7.29, 7.28, 6.84, 7.26, 7.15, 7.29, 7.48, 7.24, 7.3], "网络视频(含短视频)": [2.02, 2.22, 2.4, 2.65, 2.84, 3.01, 3.25, 3.5, 3.72, 3.89, 4.28, 4.39, 4.33, 4.61, 5.04, 5.14, 5.45, 5.65, 5.79, 6.09, 6.12, 7.59, 8.5, 8.88, 9.27, 9.44, 9.75, 9.95, 10.31, 10.44, 10.67, 10.68, 10.7, 10.85, 10.93], "短视频": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 5.94, 6.48, 6.48, 7.73, 8.18, 8.73, 8.88, 9.34, 9.62, 10.12, 10.26, 10.53, 10.5, 10.4, 10.68, 10.74], "微短剧": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 5.76, 6.62, 6.26, 6.64], "网络直播": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 3.25, 3.44, 3.43, 4.22, 4.25, 3.97, 4.33, 5.6, 5.62, 6.17, 6.38, 7.03, 7.16, 7.51, 7.65, 8.16, 7.77, 8.33, null, 8.14], "网络游戏": [1.87, 2.17, 2.65, 2.96, 3.04, 3.11, 3.24, 3.31, 3.36, 3.45, 3.38, 3.68, 3.66, 3.8, 3.91, 3.91, 4.17, 4.22, 4.42, 4.86, 4.84, 4.94, 5.32, 5.4, 5.18, 5.09, 5.54, 5.52, 5.22, 5.5, null, null, 5.57, 5.84, 5.73], "网络文学": [null, null, 1.63, 1.88, 1.95, 1.95, 2.03, 1.95, 2.33, 2.48, 2.74, 2.89, 2.94, 2.85, 2.97, 3.08, 3.33, 3.53, 3.78, 4.06, 4.32, 4.55, 4.55, 4.67, 4.6, 4.61, 5.02, 4.93, 4.92, 5.28, 5.2, 5.16, 5.75, 5.13, 5.26], "社交网络": [0.58, null, 1.76, 2.1, 2.35, 2.3, 2.44, 2.51, 2.75, 2.88, 2.78, 2.57, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 11.01, 11.07, 11.14], "网络购物": [0.74, 0.88, 1.08, 1.42, 1.61, 1.73, 1.94, 2.1, 2.42, 2.71, 3.02, 3.32, 3.61, 3.74, 4.13, 4.48, 4.67, 5.14, 5.33, 5.69, 6.1, 6.39, 7.1, 7.49, 7.82, 8.12, 8.42, 8.41, 8.45, 8.84, 9.15, 9.05, 9.74, 9.76, 9.37], "网络支付": [0.52, 0.76, 0.94, 1.28, 1.37, 1.53, 1.67, 1.87, 2.21, 2.44, 2.6, 2.92, 3.04, 3.59, 4.16, 4.55, 4.75, 5.11, 5.31, 5.69, 6.0, 6.33, 7.68, 8.05, 8.54, 8.72, 9.04, 9.04, 9.11, 9.43, 9.54, 9.69, 10.29, 10.22, 10.17], "网上外卖": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, 1.14, 1.5, 2.09, 2.95, 3.43, 3.64, 4.06, 4.21, 3.98, 4.09, 4.19, 4.69, 5.44, null, 5.21, 5.35, 5.45, 5.53, 5.92, 5.69, 6.3], "网约车": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 5.23, 6.45, 6.63, 6.76, 3.62, 3.4, 3.65, 3.97, 4.53, 4.05, 4.37, 4.72, 5.28, 5.03, 5.39, 5.11, 5.39], "在线旅行预订": [0.17, 0.14, 0.3, 0.36, 0.36, 0.37, 0.42, 0.43, 1.12, 1.33, 1.81, 1.9, 2.22, 2.29, 2.6, 2.64, 2.99, 3.34, 3.75, 3.93, 4.1, 4.18, 3.73, null, null, 3.67, 3.97, 3.33, 4.23, 4.54, 5.09, 4.97, 5.48, 5.14, 5.15], "在线教育": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, 1.1, 1.18, 1.38, 1.44, 1.55, 1.72, 2.01, 2.32, 4.23, 3.81, 3.42, 3.25, null, null, null, null, null, null, null, 2.93, 3.27], "互联网医疗": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 2.76, 2.15, 2.39, 2.98, 3.0, 3.63, 3.64, 4.14, 3.65, 4.18, 3.93, 4.11], "在线政务": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 1.76, 2.39, null, 4.85, 4.7, 3.94, 5.09, 6.94, 7.73, 8.43, null, 9.21, null, 9.26, null, 9.73, null, 10.04, 10.04, 9.4], "生成式人工智能": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 2.49, 5.15, 6.02]}, "rate": {"即时通信": [75.3, 72.2, 70.9, 72.4, 77.1, 79.4, 80.9, 82.8, 82.9, 84.2, 86.2, 89.3, 90.6, 90.8, 90.7, 90.4, 91.1, 92.1, 93.3, 94.3, 95.6, 96.5, 99.2, 99.0, 99.2, 97.3, 97.5, 97.7, 97.2, 97.1, 97.0, 98.0, 97.6, 97.3, 97.2], "搜索引擎": [68.0, 69.4, 73.3, 76.3, 81.9, 79.6, 79.4, 79.7, 80.0, 79.6, 79.3, 80.3, 80.5, 80.3, 82.3, 83.5, 82.4, 81.1, 82.8, 81.9, 82.2, 81.3, 83.0, 81.5, 77.8, 78.7, 80.3, 78.2, null, 78.0, 75.7, 75.0, 79.2, 69.2, 69.5], "网络新闻": [78.5, 78.7, 80.1, 78.5, 77.2, 74.7, 71.5, 73.0, null, 78.0, 79.6, 79.6, 80.0, 83.1, 82.0, 81.6, 84.0, 83.1, 83.8, 82.7, 81.4, 80.3, 80.9, 77.1, 75.1, 75.2, 74.7, 75.0, 73.4, 72.4, null, 69.5, 73.2, 71.7, null], "网络音乐": [83.7, 85.5, 83.5, 82.5, 79.2, 78.7, 75.2, 76.4, 77.3, 77.2, 73.4, 77.2, 73.7, 72.0, 72.8, 70.8, 68.8, 69.8, 71.0, 69.2, 69.5, 71.1, 70.3, 67.9, 66.6, 67.4, 70.7, 69.2, 64.1, 67.3, 65.4, 66.3, 67.5, 64.5, 64.9], "网络视频(含短视频)": [67.7, 65.8, 62.6, 63.2, 62.1, 62.1, 63.4, 65.1, 65.9, 65.8, 69.3, 69.4, 66.7, 69.1, 73.2, 72.4, 74.5, 75.2, 75.0, 76.0, 73.9, 88.8, 94.1, 94.5, 93.7, 93.4, 94.5, 94.6, 96.5, 96.8, 97.7, 97.1, 96.6, 96.7, 97.1], "短视频": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 74.1, 78.2, 75.8, 85.6, 87.0, 88.3, 87.8, 90.5, 91.5, 94.8, 95.2, 96.4, 95.5, 93.8, 95.1, 95.4], "微短剧": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 52.4, 59.7, 55.8, 59.0], "网络直播": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 45.8, 47.1, 45.6, 54.7, 53.0, 47.9, 50.7, 62.0, 59.8, 62.4, 63.1, 68.2, 68.1, 70.3, 71.0, 74.7, 70.6, 75.2, null, 72.3], "网络游戏": [62.8, 64.2, 68.9, 70.5, 66.5, 64.2, 63.2, 61.6, 59.5, 58.5, 54.7, 58.2, 56.4, 56.9, 56.9, 55.1, 57.0, 56.1, 57.2, 60.6, 58.4, 57.8, 58.9, 57.4, 52.4, 50.4, 53.6, 52.6, 48.9, 51.0, null, null, 50.3, 52.0, 50.9], "网络文学": [null, null, 42.3, 44.8, 42.6, 40.2, 39.5, 36.2, 41.4, 42.1, 44.4, 45.8, 45.3, 42.6, 43.1, 43.3, 45.6, 46.9, 48.9, 50.6, 52.1, 53.2, 50.4, 49.7, 46.5, 45.6, 48.6, 46.9, 46.1, 49.0, 47.6, 46.9, 51.9, 45.7, 46.7], "社交网络": [19.3, null, 45.8, 50.1, 51.4, 47.4, 47.6, 46.6, 48.8, 48.8, 45.0, 40.7, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 99.3, 98.6, 98.9], "网络购物": [24.8, 26.0, 28.1, 33.8, 35.1, 35.6, 37.8, 39.0, 42.9, 45.9, 48.9, 52.5, 55.7, 56.0, 60.0, 63.1, 63.8, 68.5, 69.1, 71.0, 73.6, 74.8, 78.6, 79.7, 79.1, 80.3, 81.6, 80.0, 79.2, 82.0, 83.8, 82.3, 87.9, 86.9, 83.2], "网络支付": [17.6, 22.4, 24.5, 30.5, 30.0, 31.6, 32.5, 34.8, 39.1, 41.4, 42.1, 46.2, 46.9, 53.7, 60.5, 64.1, 64.9, 68.0, 68.8, 71.0, 72.5, 74.1, 85.0, 85.7, 86.4, 86.3, 87.6, 86.0, 85.4, 87.5, 87.3, 88.1, 92.8, 91.0, 90.3], "网上外卖": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, 16.5, 21.1, 28.5, 39.3, 44.5, 45.4, 49.0, 49.3, 44.0, 43.5, 42.3, 46.4, 52.7, null, 48.8, 49.6, 49.9, 50.3, 53.4, 50.7, 56.0], "网约车": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 40.1, 36.2, 36.9, 39.2, 43.9, 38.5, 40.9, 43.8, 48.3, 45.7, 48.7, 45.6, 47.9], "在线旅行预订": [5.6, 4.1, 7.9, 8.6, 7.9, 7.6, 8.2, 7.9, 19.8, 22.4, 29.3, 30.0, 34.2, 34.3, 37.7, 37.1, 40.9, 44.4, 48.7, 49.0, 49.5, 48.9, 41.3, null, null, 36.3, 38.5, 31.6, 39.6, 42.1, 46.6, 45.2, 49.5, 45.8, 45.8], "在线教育": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, 16.0, 16.6, 18.8, 19.2, 20.1, 21.4, 24.3, 27.2, 46.8, 40.5, 34.6, 32.1, null, null, null, null, null, null, null, 26.1, 29.1], "互联网医疗": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 29.4, 21.7, 23.7, 28.9, 28.5, 34.0, 33.8, 37.9, 33.2, 37.7, 35.0, 36.5], "在线政务": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 24.8, 32.7, null, 62.9, 58.6, 47.5, 59.6, 76.8, 82.2, 85.3, null, null, null, null, null, 89.1, null, 90.6, null, 83.5], "生成式人工智能": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 17.7, 36.5, 42.8]}, "latest_period": "2025.12", "prev_period": "2024.12", "latest": [{"name": "即时通信", "scale": 10.94, "rate": 97.2, "scale_prev": 10.81, "rate_prev": 97.6, "scale_chg": 0.13, "rate_chg": -0.4}, {"name": "搜索引擎", "scale": 7.82, "rate": 69.5, "scale_prev": 8.78, "rate_prev": 79.2, "scale_chg": -0.96, "rate_chg": -9.7}, {"name": "网络新闻", "scale": null, "rate": null, "scale_prev": 8.11, "rate_prev": 73.2, "scale_chg": null, "rate_chg": null}, {"name": "网络音乐", "scale": 7.3, "rate": 64.9, "scale_prev": 7.48, "rate_prev": 67.5, "scale_chg": -0.18, "rate_chg": -2.6}, {"name": "网络视频(含短视频)", "scale": 10.93, "rate": 97.1, "scale_prev": 10.7, "rate_prev": 96.6, "scale_chg": 0.23, "rate_chg": 0.5}, {"name": "短视频", "scale": 10.74, "rate": 95.4, "scale_prev": 10.4, "rate_prev": 93.8, "scale_chg": 0.34, "rate_chg": 1.6}, {"name": "微短剧", "scale": 6.64, "rate": 59.0, "scale_prev": 6.62, "rate_prev": 59.7, "scale_chg": 0.02, "rate_chg": -0.7}, {"name": "网络直播", "scale": 8.14, "rate": 72.3, "scale_prev": 8.33, "rate_prev": 75.2, "scale_chg": -0.19, "rate_chg": -2.9}, {"name": "网络游戏", "scale": 5.73, "rate": 50.9, "scale_prev": 5.57, "rate_prev": 50.3, "scale_chg": 0.16, "rate_chg": 0.6}, {"name": "网络文学", "scale": 5.26, "rate": 46.7, "scale_prev": 5.75, "rate_prev": 51.9, "scale_chg": -0.49, "rate_chg": -5.2}, {"name": "社交网络", "scale": 11.14, "rate": 98.9, "scale_prev": 11.01, "rate_prev": 99.3, "scale_chg": 0.13, "rate_chg": -0.4}, {"name": "网络购物", "scale": 9.37, "rate": 83.2, "scale_prev": 9.74, "rate_prev": 87.9, "scale_chg": -0.37, "rate_chg": -4.7}, {"name": "网络支付", "scale": 10.17, "rate": 90.3, "scale_prev": 10.29, "rate_prev": 92.8, "scale_chg": -0.12, "rate_chg": -2.5}, {"name": "网上外卖", "scale": 6.3, "rate": 56.0, "scale_prev": 5.92, "rate_prev": 53.4, "scale_chg": 0.38, "rate_chg": 2.6}, {"name": "网约车", "scale": 5.39, "rate": 47.9, "scale_prev": 5.39, "rate_prev": 48.7, "scale_chg": 0.0, "rate_chg": -0.8}, {"name": "在线旅行预订", "scale": 5.15, "rate": 45.8, "scale_prev": 5.48, "rate_prev": 49.5, "scale_chg": -0.33, "rate_chg": -3.7}, {"name": "在线教育", "scale": 3.27, "rate": 29.1, "scale_prev": null, "rate_prev": null, "scale_chg": null, "rate_chg": null}, {"name": "互联网医疗", "scale": 4.11, "rate": 36.5, "scale_prev": 4.18, "rate_prev": 37.7, "scale_chg": -0.07, "rate_chg": -1.2}, {"name": "在线政务", "scale": 9.4, "rate": 83.5, "scale_prev": 10.04, "rate_prev": 90.6, "scale_chg": -0.64, "rate_chg": -7.1}, {"name": "生成式人工智能", "scale": 6.02, "rate": 42.8, "scale_prev": 2.49, "rate_prev": 17.7, "scale_chg": 3.53, "rate_chg": 25.1}], "ranked": [{"name": "社交网络", "scale": 11.14, "rate": 98.9, "scale_prev": 11.01, "rate_prev": 99.3, "scale_chg": 0.13, "rate_chg": -0.4}, {"name": "即时通信", "scale": 10.94, "rate": 97.2, "scale_prev": 10.81, "rate_prev": 97.6, "scale_chg": 0.13, "rate_chg": -0.4}, {"name": "网络视频(含短视频)", "scale": 10.93, "rate": 97.1, "scale_prev": 10.7, "rate_prev": 96.6, "scale_chg": 0.23, "rate_chg": 0.5}, {"name": "短视频", "scale": 10.74, "rate": 95.4, "scale_prev": 10.4, "rate_prev": 93.8, "scale_chg": 0.34, "rate_chg": 1.6}, {"name": "网络支付", "scale": 10.17, "rate": 90.3, "scale_prev": 10.29, "rate_prev": 92.8, "scale_chg": -0.12, "rate_chg": -2.5}, {"name": "在线政务", "scale": 9.4, "rate": 83.5, "scale_prev": 10.04, "rate_prev": 90.6, "scale_chg": -0.64, "rate_chg": -7.1}, {"name": "网络购物", "scale": 9.37, "rate": 83.2, "scale_prev": 9.74, "rate_prev": 87.9, "scale_chg": -0.37, "rate_chg": -4.7}, {"name": "网络直播", "scale": 8.14, "rate": 72.3, "scale_prev": 8.33, "rate_prev": 75.2, "scale_chg": -0.19, "rate_chg": -2.9}, {"name": "搜索引擎", "scale": 7.82, "rate": 69.5, "scale_prev": 8.78, "rate_prev": 79.2, "scale_chg": -0.96, "rate_chg": -9.7}, {"name": "网络音乐", "scale": 7.3, "rate": 64.9, "scale_prev": 7.48, "rate_prev": 67.5, "scale_chg": -0.18, "rate_chg": -2.6}, {"name": "微短剧", "scale": 6.64, "rate": 59.0, "scale_prev": 6.62, "rate_prev": 59.7, "scale_chg": 0.02, "rate_chg": -0.7}, {"name": "网上外卖", "scale": 6.3, "rate": 56.0, "scale_prev": 5.92, "rate_prev": 53.4, "scale_chg": 0.38, "rate_chg": 2.6}, {"name": "网络游戏", "scale": 5.73, "rate": 50.9, "scale_prev": 5.57, "rate_prev": 50.3, "scale_chg": 0.16, "rate_chg": 0.6}, {"name": "网约车", "scale": 5.39, "rate": 47.9, "scale_prev": 5.39, "rate_prev": 48.7, "scale_chg": 0.0, "rate_chg": -0.8}, {"name": "网络文学", "scale": 5.26, "rate": 46.7, "scale_prev": 5.75, "rate_prev": 51.9, "scale_chg": -0.49, "rate_chg": -5.2}, {"name": "在线旅行预订", "scale": 5.15, "rate": 45.8, "scale_prev": 5.48, "rate_prev": 49.5, "scale_chg": -0.33, "rate_chg": -3.7}, {"name": "生成式人工智能", "scale": 6.02, "rate": 42.8, "scale_prev": 2.49, "rate_prev": 17.7, "scale_chg": 3.53, "rate_chg": 25.1}, {"name": "互联网医疗", "scale": 4.11, "rate": 36.5, "scale_prev": 4.18, "rate_prev": 37.7, "scale_chg": -0.07, "rate_chg": -1.2}, {"name": "在线教育", "scale": 3.27, "rate": 29.1, "scale_prev": null, "rate_prev": null, "scale_chg": null, "rate_chg": null}], "ranked_scale": [{"name": "社交网络", "scale": 11.14, "rate": 98.9, "scale_prev": 11.01, "rate_prev": 99.3, "scale_chg": 0.13, "rate_chg": -0.4}, {"name": "即时通信", "scale": 10.94, "rate": 97.2, "scale_prev": 10.81, "rate_prev": 97.6, "scale_chg": 0.13, "rate_chg": -0.4}, {"name": "网络视频(含短视频)", "scale": 10.93, "rate": 97.1, "scale_prev": 10.7, "rate_prev": 96.6, "scale_chg": 0.23, "rate_chg": 0.5}, {"name": "短视频", "scale": 10.74, "rate": 95.4, "scale_prev": 10.4, "rate_prev": 93.8, "scale_chg": 0.34, "rate_chg": 1.6}, {"name": "网络支付", "scale": 10.17, "rate": 90.3, "scale_prev": 10.29, "rate_prev": 92.8, "scale_chg": -0.12, "rate_chg": -2.5}, {"name": "在线政务", "scale": 9.4, "rate": 83.5, "scale_prev": 10.04, "rate_prev": 90.6, "scale_chg": -0.64, "rate_chg": -7.1}, {"name": "网络购物", "scale": 9.37, "rate": 83.2, "scale_prev": 9.74, "rate_prev": 87.9, "scale_chg": -0.37, "rate_chg": -4.7}, {"name": "网络直播", "scale": 8.14, "rate": 72.3, "scale_prev": 8.33, "rate_prev": 75.2, "scale_chg": -0.19, "rate_chg": -2.9}, {"name": "搜索引擎", "scale": 7.82, "rate": 69.5, "scale_prev": 8.78, "rate_prev": 79.2, "scale_chg": -0.96, "rate_chg": -9.7}, {"name": "网络音乐", "scale": 7.3, "rate": 64.9, "scale_prev": 7.48, "rate_prev": 67.5, "scale_chg": -0.18, "rate_chg": -2.6}, {"name": "微短剧", "scale": 6.64, "rate": 59.0, "scale_prev": 6.62, "rate_prev": 59.7, "scale_chg": 0.02, "rate_chg": -0.7}, {"name": "网上外卖", "scale": 6.3, "rate": 56.0, "scale_prev": 5.92, "rate_prev": 53.4, "scale_chg": 0.38, "rate_chg": 2.6}, {"name": "生成式人工智能", "scale": 6.02, "rate": 42.8, "scale_prev": 2.49, "rate_prev": 17.7, "scale_chg": 3.53, "rate_chg": 25.1}, {"name": "网络游戏", "scale": 5.73, "rate": 50.9, "scale_prev": 5.57, "rate_prev": 50.3, "scale_chg": 0.16, "rate_chg": 0.6}, {"name": "网约车", "scale": 5.39, "rate": 47.9, "scale_prev": 5.39, "rate_prev": 48.7, "scale_chg": 0.0, "rate_chg": -0.8}, {"name": "网络文学", "scale": 5.26, "rate": 46.7, "scale_prev": 5.75, "rate_prev": 51.9, "scale_chg": -0.49, "rate_chg": -5.2}, {"name": "在线旅行预订", "scale": 5.15, "rate": 45.8, "scale_prev": 5.48, "rate_prev": 49.5, "scale_chg": -0.33, "rate_chg": -3.7}, {"name": "互联网医疗", "scale": 4.11, "rate": 36.5, "scale_prev": 4.18, "rate_prev": 37.7, "scale_chg": -0.07, "rate_chg": -1.2}, {"name": "在线教育", "scale": 3.27, "rate": 29.1, "scale_prev": null, "rate_prev": null, "scale_chg": null, "rate_chg": null}]}};
 try {
-  const t=D.meta.tracker;
-  const fmt=(v,d=1)=> v===null||v===undefined?'—':Number(v).toLocaleString('zh-CN',{minimumFractionDigits:d,maximumFractionDigits:d});
-  const hero=document.getElementById('hero');
-  hero.innerHTML='<div class="val">'+t.latest_value+'</div><div class="meta">'+
-    '<b>'+t.latest_period+'</b> · '+t.cadence+'<br>'+(t.latest_note||'')+
-    (t.source?'<div class="src"><a href="'+t.source+'" target="_blank" rel="noopener">数据来源 / 原文 ↗</a></div>':'')+'</div>';
-  if(D.meta.related && D.meta.related.length){
-    document.getElementById('related').innerHTML=D.meta.related.map(r=>
-      '<a class="pill" href="'+r.url+'" target="_blank" rel="noopener">'+r.label+' ↗</a>').join('');
-  }
-  const box=document.getElementById('charts');
-  D.charts.forEach((cfg,idx)=>{
-    const panel=document.createElement('div'); panel.className='panel';
-    panel.innerHTML='<h2>'+cfg.title+'</h2><div class="desc">'+(cfg.desc||'')+
-      '</div><div class="chartbox"><canvas id="chart'+idx+'"></canvas></div>';
-    box.appendChild(panel);
-    const config={type:cfg.type||'line',data:{labels:cfg.labels,datasets:cfg.datasets},
-      options:Object.assign({responsive:true,maintainAspectRatio:false,
-        interaction:{mode:'index',intersect:false},
-        plugins:{legend:{position:'top',labels:{boxWidth:12,font:{size:11}}},
-          tooltip:{callbacks:{label:c=>c.dataset.label+': '+(c.parsed.y===null?'—':fmt(c.parsed.y,2))+(cfg.unit||'')}}},
-        scales:{x:{grid:{display:false},ticks:{maxTicksLimit:14,font:{size:10}}},
-          y:{grid:{color:'#eef1f6'},ticks:{font:{size:10}},title:{display:!!cfg.unit,text:cfg.unit||''}}}
-      },cfg.options||{})};
-    new Chart(document.getElementById('chart'+idx).getContext('2d'),config);
+  const BLUE='#2f6fb5', RED='#d64545', GREEN='#2e9e6b', ORANGE='#e08b2f', PURPLE='#7b5ea7', TEAL='#2a9d8f';
+  const PAL=['#2f6fb5','#d64545','#2e9e6b','#e08b2f','#7b5ea7','#2a9d8f','#9b6b43','#4c78a8','#e45756','#72b7b2'];
+  const fmt=(v,d=1)=> (v===null||v===undefined) ? '—' : Number(v).toLocaleString('zh-CN',{maximumFractionDigits:d,minimumFractionDigits:0});
+  const pc=(v,d=1)=> (v===null||v===undefined) ? '—' : fmt(v,d)+'%';
+  const charts=[];
+  function mk(id,cfg){ const c=new Chart(document.getElementById(id),cfg); charts.push(c); return c; }
+  Chart.defaults.font.size=11;
+  Chart.defaults.color='#4b5563';
+  Chart.defaults.borderColor='#eef1f6';
+
+  // ---------- KPI ----------
+  const kbox=document.getElementById('kpis');
+  D.kpis.forEach(function(k){
+    const el=document.createElement('div'); el.className='kpi';
+    el.innerHTML='<div class="n">'+k.n+'</div><div class="v">'+k.v+'</div><div class="d '+(k.cls||'')+'">'+k.d+'</div>';
+    kbox.appendChild(el);
   });
-  document.getElementById('foot').textContent=D.meta.footnote||'';
-  document.getElementById('staticView').style.display='none';
-  document.getElementById('dynamicView').style.display='';
-} catch(e) {
-  console.error('interactive view failed; static view retained', e);
+
+  // ---------- builders ----------
+  const builders={};
+
+  builders.overview=function(){
+    mk('netChart',{
+      data:{labels:D.net.labels,datasets:[
+        {type:'bar',label:'网民规模（亿人）',data:D.net.yi,backgroundColor:'rgba(47,111,181,.55)',borderColor:BLUE,borderWidth:0,yAxisID:'y',order:2,barPercentage:.7},
+        {type:'line',label:'互联网普及率（%）',data:D.net.pen,borderColor:RED,backgroundColor:'rgba(214,69,69,.08)',yAxisID:'y1',tension:.25,pointRadius:2,pointHoverRadius:4,borderWidth:2,fill:true,order:1,spanGaps:false}
+      ]},
+      options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},
+        plugins:{legend:{position:'top',labels:{boxWidth:12,usePointStyle:true}},
+          tooltip:{callbacks:{label:function(c){return c.dataset.label+': '+(c.dataset.yAxisID==='y1'?pc(c.raw,1):fmt(c.raw,2)+' 亿人');}}}},
+        scales:{y:{position:'left',beginAtZero:true,title:{display:true,text:'亿人'},ticks:{maxTicksLimit:8}},
+          y1:{position:'right',beginAtZero:true,title:{display:true,text:'%'},grid:{drawOnChartArea:false},ticks:{maxTicksLimit:8}},
+          x:{ticks:{maxRotation:60,autoSkip:true,maxTicksLimit:20}}}}
+    });
+
+    mk('urbanChart',{
+      type:'line',
+      data:{labels:D.urban.labels,datasets:[
+        {label:'城镇普及率',data:D.urban.urban_pen,borderColor:BLUE,backgroundColor:'rgba(47,111,181,.08)',tension:.25,pointRadius:3,fill:true,borderWidth:2},
+        {label:'农村普及率',data:D.urban.rural_pen,borderColor:GREEN,backgroundColor:'rgba(46,158,107,.06)',tension:.25,pointRadius:3,fill:true,borderWidth:2}
+      ]},
+      options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},
+        plugins:{legend:{position:'top',labels:{boxWidth:12,usePointStyle:true}},
+          tooltip:{callbacks:{label:function(c){return c.dataset.label+': '+pc(c.raw,1);}}}},
+        scales:{y:{suggestedMin:50,suggestedMax:90,ticks:{callback:function(v){return v+'%';}}},
+          x:{ticks:{maxRotation:0,autoSkip:false}}}}
+    });
+
+    mk('genderChart',{
+      type:'doughnut',
+      data:{labels:D.gender.labels,datasets:[{data:[D.gender.male[D.gender.male.length-1],D.gender.female[D.gender.female.length-1]],backgroundColor:[BLUE,'#e98a8a'],borderColor:'#fff',borderWidth:2}]},
+      options:{responsive:true,maintainAspectRatio:false,cutout:'58%',
+        plugins:{legend:{position:'right',labels:{boxWidth:12,usePointStyle:true}},
+          tooltip:{callbacks:{label:function(c){return c.label+': '+pc(c.raw,1);}}}}}
+    });
+  };
+
+  builders.demo=function(){
+    mk('ageChart',{
+      type:'bar',
+      data:{labels:D.age.groups,datasets:D.age.years.map(function(yr,i){return {label:yr,data:D.age.rows[i],backgroundColor:PAL[i]+'cc',borderColor:PAL[i],borderWidth:1};})},
+      options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},
+        plugins:{legend:{position:'top',labels:{boxWidth:12,usePointStyle:true}},
+          tooltip:{callbacks:{label:function(c){return c.dataset.label+': '+pc(c.raw,1);}}}},
+        scales:{y:{beginAtZero:true,ticks:{callback:function(v){return v+'%';}},title:{display:true,text:'占网民整体 %'}},
+          x:{ticks:{maxRotation:0}}}}
+    });
+
+    const dn=D.devices.names;
+    mk('deviceChart',{
+      type:'bar',
+      data:{labels:dn,datasets:D.devices.series.map(function(s,i){return {label:s.period,data:s.values,backgroundColor:i===0?'rgba(47,111,181,.45)':BLUE,borderColor:i===0?'#8fb3d9':BLUE,borderWidth:1};})},
+      options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},
+        plugins:{legend:{position:'top',labels:{boxWidth:12,usePointStyle:true}},
+          tooltip:{callbacks:{label:function(c){return c.dataset.label+': '+pc(c.raw,1);}}}},
+        scales:{x:{beginAtZero:true,ticks:{callback:function(v){return v+'%';}},title:{display:true,text:'使用比例 %'}},
+          y:{ticks:{autoSkip:false}}}}
+    });
+
+    mk('nonnetChart',{
+      data:{labels:D.nonnet.labels,datasets:[
+        {type:'bar',label:'非网民规模（亿人）',data:D.nonnet.total_yi,backgroundColor:'rgba(155,107,67,.55)',yAxisID:'y',order:3,barPercentage:.6},
+        {type:'line',label:'60岁及以上占比（%）',data:D.nonnet.age60_share,borderColor:RED,backgroundColor:'rgba(214,69,69,.08)',yAxisID:'y1',tension:.25,pointRadius:3,borderWidth:2,order:1},
+        {type:'line',label:'农村占比（%）',data:D.nonnet.rural_share,borderColor:GREEN,backgroundColor:'rgba(46,158,107,.08)',yAxisID:'y1',tension:.25,pointRadius:3,borderWidth:2,borderDash:[5,3],spanGaps:false,order:2}
+      ]},
+      options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},
+        plugins:{legend:{position:'top',labels:{boxWidth:12,usePointStyle:true}},
+          tooltip:{callbacks:{label:function(c){return c.dataset.label+': '+(c.dataset.yAxisID==='y1'?pc(c.raw,1):fmt(c.raw,2)+' 亿人');}}}},
+        scales:{y:{beginAtZero:true,title:{display:true,text:'亿人'}},
+          y1:{position:'right',beginAtZero:true,ticks:{callback:function(v){return v+'%';}},grid:{drawOnChartArea:false}},
+          x:{ticks:{maxRotation:0}}}}
+    });
+
+    mk('reasonsChart',{
+      type:'bar',
+      data:{labels:D.reasons.labels,datasets:D.reasons.series.map(function(nm,j){return {label:nm,data:D.reasons.rows.map(function(r){return r[j];}),backgroundColor:PAL[j]+'cc',borderColor:PAL[j],borderWidth:1};})},
+      options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},
+        plugins:{legend:{position:'top',labels:{boxWidth:12,usePointStyle:true,font:{size:10}}},
+          tooltip:{callbacks:{label:function(c){return c.dataset.label+': '+pc(c.raw,1);}}}},
+        scales:{y:{beginAtZero:true,ticks:{callback:function(v){return v+'%';}}},x:{ticks:{maxRotation:0}}}}
+    });
+
+    mk('literacyChart',{
+      type:'bar',
+      data:{labels:D.literacy.map(function(x){return x.label;}),datasets:[{label:'占比（%）',data:D.literacy.map(function(x){return x.value;}),backgroundColor:D.literacy.map(function(x){return x.group==='总体'?PURPLE:x.group==='年龄'?BLUE:x.group==='城乡'?GREEN:ORANGE;}),borderWidth:0}]},
+      options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,
+        plugins:{legend:{display:false},tooltip:{callbacks:{label:function(c){return pc(c.raw,1);}}}},
+        scales:{x:{beginAtZero:true,ticks:{callback:function(v){return v+'%';}}},y:{ticks:{font:{size:10.5},autoSkip:false}}}}
+    });
+
+    const gbtn=document.getElementById('genaiBtns');
+    const gchart=mk('genaiChart',{
+      type:'bar',
+      data:{labels:D.genai.dims[0].labels,datasets:[{label:'占比（%）',data:D.genai.dims[0].values,backgroundColor:PAL.slice(0,D.genai.dims[0].labels.length).map(function(c){return c+'cc';}),borderWidth:0}]},
+      options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,
+        plugins:{legend:{display:false},tooltip:{callbacks:{label:function(c){return pc(c.raw,1);}}}},
+        scales:{x:{beginAtZero:true,ticks:{callback:function(v){return v+'%';}}},y:{ticks:{font:{size:11},autoSkip:false}}}}
+    });
+    D.genai.dims.forEach(function(dim,i){
+      const b=document.createElement('button'); b.className='chip'+(i===0?' active':''); b.textContent=dim.name;
+      b.onclick=function(){
+        [].forEach.call(gbtn.children,function(x){x.classList.remove('active');});
+        b.classList.add('active');
+        gchart.data.labels=dim.labels;
+        gchart.data.datasets[0].data=dim.values;
+        gchart.data.datasets[0].backgroundColor=PAL.slice(0,dim.labels.length).map(function(c){return c+'cc';});
+        gchart.update();
+      };
+      gbtn.appendChild(b);
+    });
+  };
+
+  builders.apps=function(){
+    const rk=D.apps.ranked;
+    mk('appsRankChart',{
+      type:'bar',
+      data:{labels:rk.map(function(x){return x.name;}),datasets:[{label:'使用率（%）',data:rk.map(function(x){return x.rate;}),backgroundColor:rk.map(function(x){return x.name==='生成式人工智能'?PURPLE:(x.rate>=90?'rgba(47,111,181,.8)':'rgba(47,111,181,.5)');}),borderWidth:0}]},
+      options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,
+        plugins:{legend:{display:false},tooltip:{callbacks:{label:function(c){const it=rk[c.dataIndex];return '使用率 '+pc(it.rate,1)+' · 规模 '+(it.scale===null?'—':fmt(it.scale,2)+' 亿人');}}}},
+        scales:{x:{beginAtZero:true,max:100,ticks:{callback:function(v){return v+'%';}}},y:{ticks:{autoSkip:false,font:{size:11}}}}}
+    });
+
+    const sel=document.getElementById('appSelect');
+    Object.keys(D.apps.scale).forEach(function(nm){const o=document.createElement('option');o.value=nm;o.textContent=nm;sel.appendChild(o);});
+    sel.value='短视频';
+
+    const labelsAll=D.apps.labels;
+    let fromIdx=0;
+    const tchart=mk('appsTrendChart',{
+      data:{labels:labelsAll.slice(fromIdx),datasets:[
+        {type:'bar',label:'用户规模（亿人）',data:D.apps.scale[sel.value].slice(fromIdx),backgroundColor:'rgba(47,111,181,.45)',yAxisID:'y1',order:2,barPercentage:.65},
+        {type:'line',label:'使用率（%）',data:D.apps.rate[sel.value].slice(fromIdx),borderColor:RED,backgroundColor:'rgba(214,69,69,.06)',yAxisID:'y',tension:.25,pointRadius:2.2,borderWidth:2,order:1,spanGaps:false,fill:false}
+      ]},
+      options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},
+        plugins:{legend:{position:'top',labels:{boxWidth:12,usePointStyle:true}},
+          tooltip:{callbacks:{label:function(c){return c.dataset.label+': '+(c.dataset.yAxisID==='y'?pc(c.raw,1):fmt(c.raw,2)+' 亿人');}}}},
+        scales:{y:{position:'left',beginAtZero:true,max:100,title:{display:true,text:'使用率 %'},ticks:{callback:function(v){return v+'%';}}},
+          y1:{position:'right',beginAtZero:true,title:{display:true,text:'规模 亿人'},grid:{drawOnChartArea:false}},
+          x:{ticks:{maxRotation:60,autoSkip:true,maxTicksLimit:20}}}}
+    });
+
+    function foot(){
+      const nm=sel.value, li=labelsAll.length-1;
+      const s=D.apps.scale[nm][li], r=D.apps.rate[nm][li];
+      const sp=D.apps.scale[nm][li-1], rp=D.apps.rate[nm][li-1];
+      let t='当前：'+nm+' · 2025.12 用户规模 '+(s===null?'—':fmt(s,2)+' 亿人')+'，使用率 '+(r===null?'—':pc(r,1));
+      if(s!==null&&sp!==null) t+='；较 2024.12 '+(s-sp>=0?'+':'')+fmt(s-sp,2)+' 亿人';
+      if(r!==null&&rp!==null) t+='，'+(r-rp>=0?'+':'')+fmt(r-rp,1)+' pct';
+      t+='。1 月与 2 月合并发布，按报告实际期别收录；"—" 表示当期报告未单列。';
+      document.getElementById('appFoot').textContent=t;
+    }
+    function applyApp(){
+      const s=D.apps.scale[sel.value].slice(fromIdx), r=D.apps.rate[sel.value].slice(fromIdx);
+      tchart.data.labels=labelsAll.slice(fromIdx);
+      tchart.data.datasets[0].data=s;
+      tchart.data.datasets[1].data=r;
+      tchart.update(); foot();
+    }
+    sel.onchange=applyApp;
+    const ranges=[['全部','all'],['2021.12+','2021.12'],['2023.12+','2023.12']];
+    const rb=document.getElementById('appRangeBtns');
+    ranges.forEach(function(rg,i){
+      const b=document.createElement('button'); b.className='chip'+(i===0?' active':''); b.textContent=rg[0];
+      b.onclick=function(){
+        [].forEach.call(rb.children,function(x){x.classList.remove('active');}); b.classList.add('active');
+        if(rg[1]==='all') fromIdx=0;
+        else fromIdx=labelsAll.findIndex(function(p){return parseInt(p.replace('.',''),10)>=parseInt(rg[1].replace('.',''),10);});
+        if(fromIdx<0) fromIdx=0;
+        applyApp();
+      };
+      rb.appendChild(b);
+    });
+    foot();
+
+    // latest table
+    const th=document.querySelector('#appsTable thead'), tb=document.querySelector('#appsTable tbody');
+    th.innerHTML='<tr><th>应用</th><th>用户规模（亿人）</th><th>使用率（%）</th><th>规模较上期（亿人）</th><th>使用率较上期（pct）</th></tr>';
+    tb.innerHTML=D.apps.latest.slice().sort(function(a,b){return (b.rate===null?-1:b.rate)-(a.rate===null?-1:a.rate);}).map(function(it){
+      function sg(v,s){ if(v===null||v===undefined) return '—'; return (v>=0?'+':'')+fmt(v,s); }
+      return '<tr><td>'+it.name+'</td><td>'+(it.scale===null?'—':fmt(it.scale,2))+'</td><td>'+(it.rate===null?'—':fmt(it.rate,1))+'</td><td>'+sg(it.scale_chg,2)+'</td><td>'+sg(it.rate_chg,1)+'</td></tr>';
+    }).join('');
+  };
+
+  builders.time=function(){
+    mk('weeklyChart',{
+      type:'line',
+      data:{labels:D.time.weekly.labels,datasets:[{label:'人均每周上网时长（小时/周）',data:D.time.weekly.hours,borderColor:TEAL,backgroundColor:'rgba(42,157,143,.12)',tension:.25,pointRadius:2.4,fill:true,borderWidth:2}]},
+      options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},
+        plugins:{legend:{display:false},tooltip:{callbacks:{label:function(c){return fmt(c.raw,1)+' 小时/周';}}}},
+        scales:{y:{suggestedMin:14,title:{display:true,text:'小时/周'}},x:{ticks:{maxRotation:60,autoSkip:true,maxTicksLimit:22}}}}
+    });
+
+    const inc=D.time.increments;
+    mk('incChart',{
+      type:'bar',
+      data:{labels:inc.map(function(x){return x.name;}),datasets:[{label:'总使用时长净增（亿小时）',data:inc.map(function(x){return x.delta_yi_hours;}),backgroundColor:['rgba(47,111,181,.75)','rgba(224,139,47,.75)','rgba(123,94,167,.75)'],borderWidth:0}]},
+      options:{responsive:true,maintainAspectRatio:false,
+        plugins:{legend:{display:false},tooltip:{callbacks:{label:function(c){const it=inc[c.dataIndex];return '+'+fmt(it.delta_yi_hours,1)+' 亿小时'+(it.yoy!==null?' · 同比 +'+fmt(it.yoy,1)+'%':' · 同比未披露');}}}},
+        scales:{y:{beginAtZero:true,title:{display:true,text:'亿小时'}}}}
+    });
+
+    const mo=D.time.monthly;
+    mk('monthlyTimeChart',{
+      type:'bar',
+      data:{labels:mo.map(function(x){return x.name;}),datasets:[{label:'月人均使用时长（分钟）',data:mo.map(function(x){return x.minutes;}),backgroundColor:['rgba(47,111,181,.75)','rgba(123,94,167,.75)','rgba(123,94,167,.55)','rgba(123,94,167,.4)'],borderWidth:0}]},
+      options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,
+        plugins:{legend:{display:false},tooltip:{callbacks:{label:function(c){const it=mo[c.dataIndex];return it.raw+(it.yoy!==null?' · 同比 +'+fmt(it.yoy,1)+'%':'');}}}},
+        scales:{x:{beginAtZero:true,title:{display:true,text:'分钟/月'}},y:{ticks:{autoSkip:false,font:{size:10.5}}}}}
+    });
+
+    document.getElementById('timeOfDay').innerHTML='<div class="tablewrap"><table><thead><tr><th>应用类别</th><th style="text-align:left">时段特征</th></tr></thead><tbody>'
+      +D.time.time_of_day.map(function(x){return '<tr><td>'+x.app+'</td><td style="text-align:left;white-space:normal">'+x.pattern+'</td></tr>';}).join('')
+      +'</tbody></table></div>';
+  };
+
+  builders.table=function(){
+    function fill(id,head,rows){
+      document.querySelector('#'+id+' thead').innerHTML='<tr>'+head.map(function(h){return '<th>'+h+'</th>';}).join('')+'</tr>';
+      document.querySelector('#'+id+' tbody').innerHTML=rows.map(function(r){return '<tr>'+r.map(function(c){return '<td>'+c+'</td>';}).join('')+'</tr>';}).join('');
+    }
+    const N=function(v){return v===null||v===undefined?'—':fmt(v,1);};
+    fill('ageTable',['期别'].concat(D.age.groups),D.age.years.map(function(yr,i){return [yr].concat(D.age.rows[i].map(N));}));
+    fill('devTable',['设备'].concat(D.devices.series.map(function(s){return s.period;})),D.devices.names.map(function(nm,j){return [nm].concat(D.devices.series.map(function(s){return N(s.values[j]);}));}));
+    fill('nonnetTable',['期别','非网民(亿人)','60岁及以上占比','农村占比'],D.nonnet.labels.map(function(lab,i){return [lab,N(D.nonnet.total_yi[i]),N(D.nonnet.age60_share[i])+'%',N(D.nonnet.rural_share[i])+'%'];}));
+    fill('reasonTable',['期别'].concat(D.reasons.series),D.reasons.labels.map(function(lab,i){return [lab].concat(D.reasons.rows[i].map(function(v){return N(v)+'%';}));}));
+    const mtHead=['应用'].concat(D.apps.labels);
+    const mtRows=Object.keys(D.apps.rate).map(function(nm){return [nm].concat(D.apps.rate[nm].map(function(v){return v===null?'—':fmt(v,1);}));});
+    // matrix needs horizontal scroll, override white-space
+    fill('matrixTable',mtHead,mtRows);
+  };
+
+  // ---------- tabs ----------
+  const built={};
+  function showTab(name, safe){
+    [].forEach.call(document.querySelectorAll('.tabbtn'),function(b){b.classList.toggle('active',b.dataset.tab===name);});
+    [].forEach.call(document.querySelectorAll('.tabpane'),function(p){p.style.display = (p.id==='tab-'+name)?'':'none';});
+    if(!built[name]){
+      try{ builders[name](); built[name]=true; }
+      catch(e){ if(!safe) throw e; console.error(e); return; }
+    }else{
+      charts.forEach(function(c){ try{c.resize();}catch(e){} });
+    }
+  }
+  [].forEach.call(document.querySelectorAll('.tabbtn'),function(b){
+    b.addEventListener('click',function(){ showTab(b.dataset.tab, true); });
+  });
+
+  document.getElementById('foot').textContent=D.meta.footnote;
+
+  // first paint: build overview while dynamic view is visible; if it fails, restore static view
+  const sv=document.getElementById('staticView'), dv=document.getElementById('dynamicView');
+  sv.style.display='none'; dv.style.display='';
+  try{ showTab('overview', false); }
+  catch(e){ sv.style.display=''; dv.style.display='none'; throw e; }
+} catch (err) {
+  console.error('CNNIC report init failed:', err);
+  var sv2=document.getElementById('staticView'), dv2=document.getElementById('dynamicView');
+  if(sv2) sv2.style.display='';
+  if(dv2) dv2.style.display='none';
 }
 </script>
 </body>
