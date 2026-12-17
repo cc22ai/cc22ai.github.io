@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>总局广告业发展指数 · 行业追踪</title>
+<title>ChinaAds · 中国互联网广告市场数据看板</title>
 <script>/**
  * Skipped minification because the original files appears to be already minified.
  * Original file: /npm/chart.js@4.4.1/dist/chart.umd.js
@@ -26,108 +26,731 @@
 //# sourceMappingURL=chart.umd.js.map
 </script>
 <style>
-  :root{--bg:#f4f6fa;--card:#fff;--ink:#172033;--muted:#697388;--line:#e4e8f0;
-    --blue:#2f6fb5;--red:#d64545;--green:#2e9e6b;--shadow:0 2px 9px rgba(20,40,80,.05)}
-  @media (prefers-color-scheme: dark){:root{--bg:#16191f;--card:#20242c;--ink:#eef1f6;--muted:#9aa4b5;
-    --line:#323845;--blue:#7db0ec;--red:#ef8b8b;--green:#5dc9b4;--shadow:0 2px 9px rgba(0,0,0,.25)}}
+  :root{
+    --bg:#f4f6fa; --card:#fff; --ink:#172033; --muted:#6b7486; --line:#e4e8f0;
+    --blue:#2f6fb5; --red:#d64545; --green:#2e9e6b; --orange:#e08b2f; --purple:#7b5ea7; --teal:#2a9d8f;
+  }
   *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--ink);
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.6}
-  a{color:var(--blue);text-decoration:none}
-  a:hover{text-decoration:underline}
-  header{background:var(--card);border-bottom:1px solid var(--line);padding:18px 30px}
-  .nav{font-size:12px;color:var(--muted);margin-bottom:10px}
-  h1{margin:0;font-size:23px;letter-spacing:-.2px}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;}
+  header{background:#fff;border-bottom:1px solid var(--line);padding:20px 32px 16px;position:sticky;top:0;z-index:20;box-shadow:0 1px 3px rgba(20,40,80,.04)}
+  h1{margin:0;font-size:21px;letter-spacing:.2px}
   .sub{color:var(--muted);font-size:12.5px;margin-top:6px}
-  .wrap{max-width:1180px;margin:0 auto;padding:24px 30px 60px}
-  .hero{display:flex;flex-wrap:wrap;gap:22px;align-items:center;background:var(--card);
-    border:1px solid var(--line);border-radius:13px;padding:20px 24px;margin-bottom:20px;box-shadow:var(--shadow)}
-  .hero .val{font-size:33px;font-weight:680;line-height:1.15;min-width:180px}
-  .hero .meta{font-size:12.5px;color:var(--muted);flex:1;min-width:220px}
-  .hero .meta b{color:var(--ink)}
-  .src{font-size:12px;margin-top:5px}
-  .panel{background:var(--card);border:1px solid var(--line);border-radius:12px;
-    padding:18px 20px 16px;box-shadow:var(--shadow);margin-bottom:18px}
-  .panel h2{font-size:15px;margin:0 0 5px}
-  .desc{font-size:12px;color:var(--muted);line-height:1.65;margin-bottom:12px}
-  .chartbox{position:relative;height:360px}
+  .wrap{max-width:1520px;margin:0 auto;padding:20px 32px 60px}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(178px,1fr));gap:12px;margin-bottom:16px}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:14px 16px;box-shadow:0 2px 8px rgba(20,40,80,.03)}
+  .kpi .n{font-size:12px;color:var(--muted)}
+  .kpi .v{font-size:22px;font-weight:650;margin-top:6px;white-space:nowrap}
+  .kpi .d{font-size:11px;color:var(--muted);margin-top:5px;line-height:1.4}
+  .up{color:var(--red)} .down{color:var(--green)}
+  .tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 -8px 16px;padding:10px 8px;position:sticky;top:78px;z-index:18;
+    background:var(--bg);box-shadow:0 10px 16px -14px rgba(20,40,80,.35)}
+  .tabbtn{border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:999px;padding:8px 16px;font-size:12.5px;cursor:pointer}
+  .tabbtn:hover{border-color:var(--blue);color:var(--blue)}
+  .tabbtn.active{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px 16px;box-shadow:0 2px 8px rgba(20,40,80,.03);margin-bottom:18px}
+  .panel h2{font-size:15px;margin:0 0 4px}
+  .desc{font-size:12px;color:var(--muted);line-height:1.6;margin-bottom:12px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+  .chip{border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:999px;padding:6px 13px;font-size:12px;cursor:pointer}
+  .chip:hover{border-color:var(--blue);color:var(--blue)}
+  .chip.active{background:var(--blue);border-color:var(--blue);color:#fff}
+  .sep{width:1px;height:22px;background:var(--line);margin:0 4px}
+  .lbl{font-size:11px;color:var(--muted);margin-right:2px}
+  .chartbox{position:relative;height:380px}
+  .chartbox.sm{height:330px}
+  .chartbox.tall{height:520px}
+  select{border:1px solid var(--line);border-radius:8px;padding:7px 10px;font-size:12.5px;color:var(--ink);background:#fff;margin-right:8px}
   table{width:100%;border-collapse:collapse;font-size:11.5px}
-  th,td{text-align:right;padding:7px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+  th,td{text-align:right;padding:8px 7px;border-bottom:1px solid var(--line);white-space:nowrap}
   th:first-child,td:first-child{text-align:left}
-  th{color:var(--muted);background:rgba(120,130,150,.07);font-weight:600}
-  .tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px;margin-bottom:18px}
-  .foot{font-size:11px;color:var(--muted);line-height:1.75;margin-top:10px}
-  .related{font-size:12px;margin-bottom:16px}
-  .pill{display:inline-block;background:rgba(47,111,181,.10);color:var(--blue);
-    border-radius:999px;padding:3px 10px;margin:0 6px 6px 0;font-size:11px}
-  @media(max-width:640px){header,.wrap{padding-left:16px;padding-right:16px}.chartbox{height:300px}}
+  th{color:var(--muted);font-weight:600;background:#fafbfd}
+  .tablewrap{max-height:520px;overflow:auto;border:1px solid var(--line);border-radius:8px}
+  .tablewrap th{position:sticky;top:0;z-index:1}
+  .foot{margin-top:8px;font-size:11px;color:var(--muted);line-height:1.7}
+  .note{background:#fff9ec;border:1px solid #f0dfb8;color:#7a5b18;border-radius:8px;padding:10px 13px;font-size:12px;line-height:1.6;margin-bottom:16px}
+  .statlist{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px}
+  .stat{background:#fafbfd;border:1px solid var(--line);border-radius:9px;padding:10px 12px}
+  .stat .l{font-size:11.5px;color:var(--muted)}
+  .stat .v{font-size:17px;font-weight:650;margin-top:3px}
+  a{color:var(--blue);text-decoration:none} a:hover{text-decoration:underline}
+  @media (max-width:900px){.wrap{padding:14px}header{padding:14px 16px}.grid2{grid-template-columns:1fr}.chartbox{height:320px}.chartbox.tall{height:440px}.tabs{top:92px}}
 </style>
 </head>
 <body>
 <header>
-  <div class="nav"><a href="../">← 返回首页</a> &nbsp;·&nbsp; <a href="https://cc22ai.github.io/">cc22ai</a> / 行业追踪</div>
-  <h1>总局广告业发展指数</h1>
-  <div class="sub" id="subtitle">最新 2025 · 每年 6 月 · 生成于 2026-12-16T16:18:17+08:00</div>
+  <h1>ChinaAds · 中国互联网广告市场数据看板</h1>
+  <div class="sub" id="subtitle">四大来源聚合：市场监管总局（年度指数 + 季度头部企业）· 中关村互动营销实验室 · 艾瑞 iResearch</div>
 </header>
 <div class="wrap">
-  <div id="staticView"><div class="panel" style="margin-bottom:18px"><h2>总局广告业发展指数</h2><div class="desc">2025 · 每年 6 月<br>全行业广告业务收入（年度口径）<br>最新：20,502.1 亿（2025）</div></div>
-<div class="related"><a href="https://www.samr.gov.cn/" target="_blank" rel="noopener">数据来源 / 原文 ↗</a></div>
-<div class="panel"><h2>静态数据视图（无需脚本）</h2><div class="desc">生成于 2026-12-16T16:18:17+08:00。若交互图表为空白，请以此表为准。</div></div>
-<div class="panel"><h2>互联网广告：三源年度规模对比</h2><div class="desc">总局/艾瑞/中关村口径不同，仅作量级与趋势对照，不可拼接。</div><div class="tablewrap"><table><thead><tr><th>期别</th><th>中关村·互联网广告</th><th>艾瑞·网络广告市场</th><th>总局·全行业广告业务收入</th><th>总局·互联网广告发布收入</th></tr></thead><tbody>
-<tr><td>2015</td><td>1,786亿元</td><td>2,184.5亿元</td><td>—</td><td>—</td></tr>
-<tr><td>2016</td><td>2,305.2亿元</td><td>2,902.7亿元</td><td>—</td><td>—</td></tr>
-<tr><td>2017</td><td>2,975.2亿元</td><td>3,884.1亿元</td><td>—</td><td>—</td></tr>
-<tr><td>2018</td><td>3,694.2亿元</td><td>4,965.2亿元</td><td>—</td><td>—</td></tr>
-<tr><td>2019</td><td>4,367亿元</td><td>6,464.3亿元</td><td>—</td><td>—</td></tr>
-<tr><td>2020</td><td>4,972亿元</td><td>7,665.9亿元</td><td>—</td><td>3,800亿元</td></tr>
-<tr><td>2021</td><td>5,435亿元</td><td>9,421.2亿元</td><td>—</td><td>5,000亿元</td></tr>
-<tr><td>2022</td><td>5,088亿元</td><td>10,065.4亿元</td><td>—</td><td>5,200亿元</td></tr>
-<tr><td>2023</td><td>5,732亿元</td><td>11,368.6亿元</td><td>13,120.7亿元</td><td>7,190.6亿元</td></tr>
-<tr><td>2024</td><td>6,509亿元</td><td>12,549.9亿元</td><td>15,464.1亿元</td><td>8,919.1亿元</td></tr>
-<tr><td>2025</td><td>7,257亿元</td><td>—</td><td>20,502.1亿元</td><td>12,200亿元</td></tr>
+  <div id="staticView"><div class="panel" style="margin-bottom:18px"><h2>静态数据视图（无需脚本）</h2><div class="desc">生成于 2026-12-17 · 四大来源：市场监管总局（年度指数 + 季度头部企业）、中关村互动营销实验室、艾瑞 iResearch。若交互图表为空白，请以此处表格为准。</div></div>
+<div class="panel" style="margin-bottom:18px"><h2>核心指标</h2><table><thead><tr><th>指标</th><th>数值</th><th>说明</th></tr></thead><tbody>
+<tr><td><b>2025 全国广告业务收入</b></td><td>20,502.1 亿</td><td>同比 +32.6% · 事业单位+规上企业</td></tr>
+<tr><td><b>2025 互联网广告业务收入</b></td><td>13,574.3 亿</td><td>同比 +34.6% · 占广告业务收入 66.2%</td></tr>
+<tr><td><b>2025 互联网广告发布收入</b></td><td>12,518.4 亿</td><td>占各类媒介广告发布收入 89.1%</td></tr>
+<tr><td><b>2025 中关村互联网广告</b></td><td>7,257 亿</td><td>同比 +11.5% · 媒体收入口径（窄）</td></tr>
+<tr><td><b>2025 中关村互联网营销</b></td><td>8,818 亿</td><td>同比 +13.56% · 广告+营销合计 16,075 亿</td></tr>
+<tr><td><b>2025 艾瑞网络广告</b></td><td>13,711 亿</td><td>最宽口径 · 同比约 +9.3%</td></tr>
+<tr><td><b>2025 中国广告业发展指数</b></td><td>143.3</td><td>同比 +11.6%（2018=100）</td></tr>
+<tr><td><b>2026 前三季度 头部企业</b></td><td>16,008.3 亿</td><td>同比 +8.5% · 抽样口径</td></tr>
+</tbody></table></div>
+<div class="panel" style="margin-bottom:18px"><h2>三源年度市场规模对比（亿元）</h2><div class="tablewrap"><table><thead><tr><th>年份</th><th>中关村·互联网广告</th><th>同比</th><th>艾瑞·网络广告</th><th>同比</th><th>总局·广告业务收入</th><th>总局·互联网广告发布收入</th><th>互联网占发布环节</th></tr></thead><tbody>
+<tr><td>2015</td><td>1,786</td><td>—</td><td>2,184.5</td><td>41.3%</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>2016</td><td>2,305.2</td><td>29.9%</td><td>2,902.7</td><td>32.9%</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>2017</td><td>2,975.2</td><td>29.1%</td><td>3,884.1</td><td>33.8%</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>2018</td><td>3,694.2</td><td>24.2%</td><td>4,965.2</td><td>32.0%</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>2019</td><td>4,367</td><td>18.2%</td><td>6,464.3</td><td>30.2%</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>2020</td><td>4,972</td><td>13.9%</td><td>7,665.9</td><td>18.6%</td><td>—</td><td>3,800</td><td>66.6%</td></tr>
+<tr><td>2021</td><td>5,435</td><td>9.3%</td><td>9,421.2</td><td>22.9%</td><td>—</td><td>5,000</td><td>—</td></tr>
+<tr><td>2022</td><td>5,088</td><td>-6.4%</td><td>10,065.4</td><td>6.8%</td><td>—</td><td>5,200</td><td>—</td></tr>
+<tr><td>2023</td><td>5,732</td><td>12.7%</td><td>11,368.6</td><td>12.9%</td><td>13,120.7</td><td>7,190.6</td><td>82.4%</td></tr>
+<tr><td>2024</td><td>6,509</td><td>13.6%</td><td>12,549.9</td><td>10.4%</td><td>15,464.1</td><td>8,919.1</td><td>86.5%</td></tr>
+<tr><td>2025</td><td>7,257</td><td>11.5%</td><td>13,711</td><td>9.2%</td><td>20,502.1</td><td>12,518.4</td><td>89.1%</td></tr>
 </tbody></table></div></div>
-<div class="foot">数据来源：工信部、国家统计局、市场监管总局、CNNIC、伽马数据、Ramp、艾瑞、中关村互动营销实验室等公开资料。所有同比均为官方/原始口径；部分序列为累计值，禁止相减得单月值。智能算力 2024 旧口径(FP32)与 2025 起 FP16 口径不可相连或互算同比。以上为数据整理，不构成投资建议。</div></div>
+<div class="panel" style="margin-bottom:18px"><h2>中国广告业发展指数及一级指标（2018=100）</h2><div class="tablewrap"><table><thead><tr><th>年份</th><th>总指数</th><th>产业实力</th><th>产业环境</th><th>社会效益</th><th>经济效益</th></tr></thead><tbody>
+<tr><td>2020</td><td>103.3</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>2021</td><td>110.8</td><td>116.0</td><td>105.0</td><td>110.0</td><td>110.0</td></tr>
+<tr><td>2022</td><td>109.0</td><td>110.0</td><td>107.0</td><td>110.0</td><td>105.0</td></tr>
+<tr><td>2023</td><td>119.0</td><td>124.0</td><td>118.0</td><td>122.0</td><td>115.0</td></tr>
+<tr><td>2024</td><td>128.4</td><td>137.0</td><td>126.0</td><td>129.0</td><td>122.0</td></tr>
+<tr><td>2025</td><td>143.3</td><td>161.1</td><td>133.4</td><td>139.8</td><td>138.8</td></tr>
+</tbody></table></div></div>
+<div class="panel" style="margin-bottom:18px"><h2>全国广告业务收入与互联网广告（亿元 / %）</h2><div class="tablewrap"><table><thead><tr><th>年份</th><th>广告业务收入</th><th>同比</th><th>互联网广告业务收入</th><th>互联网业务占比</th><th>互联网广告发布收入</th><th>互联网发布占媒介发布</th></tr></thead><tbody>
+<tr><td>2020</td><td>—</td><td>—</td><td>—</td><td>43.5%</td><td>3,800</td><td>66.6%</td></tr>
+<tr><td>2021</td><td>11,799.3</td><td>20.4%</td><td>5,774.1</td><td>48.9%</td><td>5,000</td><td>—</td></tr>
+<tr><td>2022</td><td>11,170.4</td><td>-5.3%</td><td>—</td><td>—</td><td>5,200</td><td>—</td></tr>
+<tr><td>2023</td><td>13,120.7</td><td>17.5%</td><td>—</td><td>—</td><td>7,190.6</td><td>82.4%</td></tr>
+<tr><td>2024</td><td>15,464.1</td><td>17.9%</td><td>—</td><td>—</td><td>8,919.1</td><td>86.5%</td></tr>
+<tr><td>2025</td><td>20,502.1</td><td>32.6%</td><td>13,574.3</td><td>66.2%</td><td>12,518.4</td><td>89.1%</td></tr>
+</tbody></table></div></div>
+<div class="panel" style="margin-bottom:18px"><h2>2025 区域结构</h2><div class="grid2"><div class="tablewrap"><table><thead><tr><th>区域</th><th>广告业务收入占比(%)</th></tr></thead><tbody>
+<tr><td>东部</td><td>84.4</td></tr>
+<tr><td>中部</td><td>8.6</td></tr>
+<tr><td>西部</td><td>6.7</td></tr>
+<tr><td>东北</td><td>0.3</td></tr>
+</tbody></table></div><div class="tablewrap"><table><thead><tr><th>省市</th><th>广告业务收入(亿元)</th></tr></thead><tbody>
+<tr><td>北京</td><td>4,817.7</td></tr>
+<tr><td>上海</td><td>4,204.8</td></tr>
+<tr><td>广东</td><td>2,741.4</td></tr>
+<tr><td>浙江</td><td>2,277.9</td></tr>
+<tr><td>福建</td><td>1,212.4</td></tr>
+<tr><td>江苏</td><td>1,008.8</td></tr>
+</tbody></table></div></div><div class="desc" style="margin-top:10px">北京/上海/广东/浙江合计 14,041.8 亿元、占全国 68.5%（较「十三五」期末降 5.5pct）；百亿级省份由 15 个增至 19 个，26 个省（区、市）收入正增长；福建 +52.6%、江苏 +24.2%。</div></div>
+<div class="panel" style="margin-bottom:18px"><h2>2025 广告业结构亮点</h2><table><thead><tr><th>指标</th><th>数值</th></tr></thead><tbody>
+<tr><td>广告业务收入超 1 亿元的经营主体</td><td>&gt; 1,400 户</td></tr>
+<tr><td>头部互联网平台广告业务收入增速</td><td>&gt; 36.1%</td></tr>
+<tr><td>百亿级省份数量</td><td>19 个（上年 15 个）</td></tr>
+<tr><td>收入正增长省份</td><td>26 个</td></tr>
+<tr><td>四省市（京沪粤浙）合计占全国</td><td>68.5%</td></tr>
+<tr><td>从业人员本科及以上占比</td><td>近 70%</td></tr>
+<tr><td>人均薪酬同比</td><td>+29.1%</td></tr>
+<tr><td>经营主体人均营收同比</td><td>+30.1%</td></tr>
+<tr><td>净增广告企业数量同比</td><td>+近 40%</td></tr>
+<tr><td>收入增速高于行业整体的企业占比</td><td>34.5%</td></tr>
+</tbody></table></div>
+<div class="panel" style="margin-bottom:18px"><h2>总局：头部企事业单位季度累计（亿元 / %）</h2><div class="tablewrap"><table><thead><tr><th>期间</th><th>总收入</th><th>总收入同比</th><th>互联网广告收入</th><th>互联网同比</th><th>互联网占发布%</th><th>6省市收入</th><th>6省市占比%</th><th>6省市同比</th><th>移动互联网发布</th><th>移动同比</th><th>电视/事业单位</th><th>电视同比</th><th>报纸</th><th>报纸同比</th></tr></thead><tbody>
+<tr><td>2025 Q1</td><td>3,435.3</td><td>11.3%</td><td>1,886.2</td><td>14.6%</td><td>81.7</td><td>2,874.1</td><td>83.7</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>2025 H1</td><td>8,088.9</td><td>11.3%</td><td>4,167.9</td><td>19.0%</td><td>81.1</td><td>6,377.5</td><td>78.8</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>2025 前三季度</td><td>13,880.9</td><td>9.6%</td><td>7,128.8</td><td>22.5%</td><td>81.2</td><td>10,999.9</td><td>79.2</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>2026 Q1</td><td>4,454.4</td><td>17.1%</td><td>2,642.8</td><td>26.7%</td><td>—</td><td>3,610.8</td><td>81.1</td><td>—</td><td>2,516.4</td><td>26.8%</td><td>80.1</td><td>11.6%</td><td>—</td><td>—</td></tr>
+<tr><td>2026 H1</td><td>10,373.8</td><td>11.3%</td><td>6,121</td><td>25.3%</td><td>86</td><td>8,432.1</td><td>81.3</td><td>12.0%</td><td>—</td><td>—</td><td>198.8</td><td>3.4%</td><td>12.2</td><td>12.6%</td></tr>
+<tr><td>2026 前三季度</td><td>16,008.3</td><td>8.5%</td><td>9,568.9</td><td>17.5%</td><td>—</td><td>12,971.1</td><td>81.0</td><td>9.4%</td><td>8,125</td><td>14.0%</td><td>345.7</td><td>3.3%</td><td>—</td><td>—</td></tr>
+</tbody></table></div>
+<div class="desc" style="margin-top:12px">单季推算（相邻累计差分）：</div><div class="tablewrap"><table><thead><tr><th>单季</th><th>总收入(亿元)</th><th>总收入环比</th><th>互联网广告收入(亿元)</th><th>互联网环比</th></tr></thead><tbody>
+<tr><td>2025 Q1</td><td>3,435.3</td><td>—</td><td>1,886.2</td><td>—</td></tr>
+<tr><td>2025 Q2</td><td>4,653.6</td><td>35.5%</td><td>2,281.7</td><td>21.0%</td></tr>
+<tr><td>2025 Q3</td><td>5,792</td><td>24.5%</td><td>2,960.9</td><td>29.8%</td></tr>
+<tr><td>2026 Q1</td><td>4,454.4</td><td>—</td><td>2,642.8</td><td>—</td></tr>
+<tr><td>2026 Q2</td><td>5,919.4</td><td>32.9%</td><td>3,478.2</td><td>31.6%</td></tr>
+<tr><td>2026 Q3</td><td>5,634.5</td><td>-4.8%</td><td>3,447.9</td><td>-0.9%</td></tr>
+</tbody></table></div>
+<div class="desc" style="margin-top:8px">口径：季度为全国头部企事业单位抽样调查、年初至当期累计；与年度全行业口径不可拼接。2026 前三季度官方措辞为「互联网广告收入」（其中移动互联网广告发布收入 8,125 亿 / +14%；以电视台为代表的事业单位广告业务收入 345.7 亿 / +3.3%）；2026 H1 披露电视 198.8 亿（+3.4%）、报纸 12.2 亿（+12.6%）；2026 Q1 披露移动互联网 2,516.4 亿（+26.8%）、电视 80.1 亿（+11.6%）。</div></div>
+<div class="panel" style="margin-bottom:18px"><h2>中关村 2025 市场总量与集中度</h2><div class="tablewrap"><table><thead><tr><th>指标</th><th>2025(亿元)</th><th>同比(%)</th></tr></thead><tbody>
+<tr><td>互联网广告市场</td><td>7,257</td><td>11.5%</td></tr>
+<tr><td>互联网营销市场</td><td>8,818</td><td>13.6%</td></tr>
+<tr><td>广告与营销合计</td><td>16,075</td><td>12.6%</td></tr>
+</tbody></table></div><div class="desc" style="margin-top:8px">广告与营销市场合计规模 2025 年 16,075 亿元（+12.62%）；行业前十大公司份额 96.6%，前三（抖音/阿里/腾讯）66.2%；抖音领先第二名阿里 327 亿元。</div></div>
+<div class="panel" style="margin-bottom:18px"><h2>中关村：行业品类广告收入占比（%，2020–2025）</h2><div class="tablewrap"><table><thead><tr><th>行业品类</th><th>2020</th><th>2021</th><th>2022</th><th>2023</th><th>2024</th><th>2025</th></tr></thead><tbody>
+<tr><td>食品饮料</td><td>25.4</td><td>29.1</td><td>30.6</td><td>30.0</td><td>31.6</td><td>32.4</td></tr>
+<tr><td>个护及母婴</td><td>24.6</td><td>32.9</td><td>33.4</td><td>29.9</td><td>27.9</td><td>25.4</td></tr>
+<tr><td>交通汽车</td><td>11.7</td><td>8.6</td><td>10.5</td><td>12.8</td><td>12.0</td><td>12.1</td></tr>
+<tr><td>数码电子产品</td><td>2.0</td><td>—</td><td>—</td><td>—</td><td>7.4</td><td>8.0</td></tr>
+<tr><td>网络及通讯</td><td>7.2</td><td>7.7</td><td>—</td><td>6.3</td><td>3.3</td><td>3.2</td></tr>
+<tr><td>医药保健</td><td>3.1</td><td>—</td><td>3.2</td><td>4.1</td><td>4.3</td><td>4.0</td></tr>
+<tr><td>房地产</td><td>7.0</td><td>3.4</td><td>0.6</td><td>0.4</td><td>0.2</td><td>0.2</td></tr>
+<tr><td>教育培训</td><td>4.7</td><td>1.3</td><td>0.5</td><td>0.2</td><td>0.2</td><td>1.1</td></tr>
+<tr><td>零售物流</td><td>2.7</td><td>—</td><td>2.3</td><td>—</td><td>3.2</td><td>3.4</td></tr>
+<tr><td>家居装潢</td><td>1.7</td><td>—</td><td>—</td><td>0.8</td><td>0.6</td><td>0.2</td></tr>
+<tr><td>服装服饰</td><td>0.9</td><td>—</td><td>—</td><td>—</td><td>2.4</td><td>2.4</td></tr>
+<tr><td>旅游娱乐休闲</td><td>1.5</td><td>—</td><td>—</td><td>1.7</td><td>2.2</td><td>—</td></tr>
+<tr><td>金融保险</td><td>1.3</td><td>—</td><td>—</td><td>—</td><td>0.7</td><td>0.9</td></tr>
+<tr><td>家用电器</td><td>0.9</td><td>—</td><td>—</td><td>—</td><td>2.1</td><td>2.2</td></tr>
+<tr><td>工农业</td><td>0.2</td><td>—</td><td>—</td><td>—</td><td>0.1</td><td>0.1</td></tr>
+<tr><td>其他</td><td>—</td><td>—</td><td>—</td><td>—</td><td>2.3</td><td>2.1</td></tr>
+</tbody></table></div>
+<div class="desc" style="margin-top:8px">2024 vs 2025 绝对额（亿元）：</div><div class="tablewrap"><table><thead><tr><th>品类</th><th>2024占比</th><th>2024亿元</th><th>2025占比</th><th>2025亿元</th></tr></thead><tbody>
+<tr><td>食品饮料</td><td>31.6%</td><td>2,058</td><td>32.4%</td><td>2,352</td></tr>
+<tr><td>美妆个护</td><td>22.4%</td><td>1,458</td><td>20.6%</td><td>1,499</td></tr>
+<tr><td>交通汽车</td><td>12.0%</td><td>781</td><td>12.1%</td><td>877</td></tr>
+<tr><td>数码电子产品</td><td>7.4%</td><td>480</td><td>8.0%</td><td>584</td></tr>
+<tr><td>母婴用品</td><td>5.5%</td><td>360</td><td>4.7%</td><td>342</td></tr>
+<tr><td>医药保健</td><td>4.3%</td><td>280</td><td>4.0%</td><td>291</td></tr>
+<tr><td>零售物流</td><td>3.2%</td><td>209</td><td>3.4%</td><td>249</td></tr>
+<tr><td>网络及通讯</td><td>3.3%</td><td>216</td><td>3.2%</td><td>232</td></tr>
+<tr><td>服装服饰</td><td>2.4%</td><td>153</td><td>2.4%</td><td>176</td></tr>
+<tr><td>家用电器</td><td>2.1%</td><td>139</td><td>2.2%</td><td>160</td></tr>
+<tr><td>旅游娱乐休闲</td><td>1.7%</td><td>111</td><td>2.2%</td><td>161</td></tr>
+<tr><td>金融保险</td><td>0.7%</td><td>44</td><td>0.9%</td><td>65</td></tr>
+</tbody></table></div></div>
+<div class="panel" style="margin-bottom:18px"><h2>中关村：媒体平台主线占比（%，2020–2025）</h2><div class="tablewrap"><table><thead><tr><th>媒体平台</th><th>2020</th><th>2021</th><th>2022</th><th>2023</th><th>2024</th><th>2025</th></tr></thead><tbody>
+<tr><td>电商合计</td><td>37.0</td><td>36.8</td><td>38.1</td><td>36.1</td><td>37.6</td><td>38.5</td></tr>
+<tr><td>搜索合计</td><td>11.8</td><td>10.4</td><td>9.6</td><td>9.2</td><td>8.6</td><td>9</td></tr>
+<tr><td>社交</td><td>10.8</td><td>9.8</td><td>10.2</td><td>8.9</td><td>9.0</td><td>9.2</td></tr>
+<tr><td>短视频</td><td>—</td><td>—</td><td>16.9</td><td>18.5</td><td>19.2</td><td>19.7</td></tr>
+<tr><td>长视频</td><td>—</td><td>—</td><td>6.2</td><td>6.5</td><td>6.3</td><td>6.1</td></tr>
+<tr><td>新闻资讯</td><td>3.9</td><td>—</td><td>7.9</td><td>—</td><td>7.8</td><td>7.3</td></tr>
+</tbody></table></div>
+<div class="desc" style="margin-top:8px">2024–2025 完整 12 类明细：</div><div class="tablewrap"><table><thead><tr><th>媒体平台</th><th>2024占比</th><th>2024亿元</th><th>2025占比</th><th>2025亿元</th><th>2025同比</th></tr></thead><tbody>
+<tr><td>综合电商</td><td>19.7%</td><td>1,282</td><td>19.5%</td><td>1,413</td><td>基本持平</td></tr>
+<tr><td>兴趣电商</td><td>17.9%</td><td>1,164</td><td>19.1%</td><td>1,385</td><td>+18.9%</td></tr>
+<tr><td>短视频</td><td>19.2%</td><td>1,251</td><td>19.7%</td><td>1,432</td><td>+14.46%</td></tr>
+<tr><td>社交</td><td>9.0%</td><td>587</td><td>9.2%</td><td>668</td><td>小红书 +23.2%</td></tr>
+<tr><td>新闻资讯</td><td>7.8%</td><td>510</td><td>7.3%</td><td>533</td><td>—</td></tr>
+<tr><td>搜索引擎</td><td>7.3%</td><td>474</td><td>6.6%</td><td>479</td><td>基本持平</td></tr>
+<tr><td>平台及AI搜索</td><td>1.3%</td><td>83</td><td>2.4%</td><td>173</td><td>+107.4%</td></tr>
+<tr><td>视频</td><td>6.3%</td><td>410</td><td>6.1%</td><td>441</td><td>—</td></tr>
+<tr><td>分类</td><td>4.9%</td><td>319</td><td>4.7%</td><td>341</td><td>—</td></tr>
+<tr><td>其他</td><td>5.4%</td><td>352</td><td>4.3%</td><td>311</td><td>—</td></tr>
+<tr><td>垂直</td><td>0.4%</td><td>28</td><td>0.4%</td><td>29</td><td>—</td></tr>
+<tr><td>工具</td><td>0.7%</td><td>48</td><td>0.7%</td><td>51</td><td>—</td></tr>
+</tbody></table></div></div>
+<div class="panel" style="margin-bottom:18px"><h2>中关村：广告形式占比（旧口径 2019–2023 / 新口径 2024–2025，%%）</h2><div class="grid2">
+<div class="tablewrap"><table><thead><tr><th>旧五分法</th><th>2019</th><th>2020</th><th>2021</th><th>2022</th><th>2023</th></tr></thead><tbody>
+<tr><td>展示</td><td>34</td><td>34</td><td>29</td><td>26.5</td><td>26</td></tr>
+<tr><td>电商</td><td>25</td><td>29</td><td>29</td><td>29</td><td>29</td></tr>
+<tr><td>视频</td><td>11</td><td>20</td><td>20.4</td><td>22.2</td><td>22.9</td></tr>
+<tr><td>搜索</td><td>17</td><td>13</td><td>11.9</td><td>10.1</td><td>9.5</td></tr>
+<tr><td>其他</td><td>13</td><td>4</td><td>9.7</td><td>12</td><td>12.6</td></tr>
+</tbody></table></div>
+<div class="tablewrap"><table><thead><tr><th>新分类</th><th>2024</th><th>2025</th><th>备注</th></tr></thead><tbody>
+<tr><td>电商</td><td>28.1</td><td>29.0</td><td>2025 同比 +15.58%</td></tr>
+<tr><td>纯展示 Banner</td><td>9.8</td><td>8.0</td><td>传统展示持续萎缩</td></tr>
+<tr><td>视频信息流</td><td>18.0</td><td>—</td><td>2025 同比 +18.85%，增速最快</td></tr>
+<tr><td>图文信息流</td><td>17.8</td><td>—</td><td>—</td></tr>
+<tr><td>搜索/分类/原生/其他</td><td>20.5</td><td>—</td><td>新分类未逐项披露</td></tr>
+</tbody></table></div></div>
+<div class="desc" style="margin-top:8px">2023 年展示/电商/搜索为报告定性描述下的估算占位，非精确值；视频 2023=1,308.71/5,732。 2024 起改用新分类，与 2019–2023 旧五分法不可拼接；2025 仅披露电商约 29%、纯展示 8%、视频信息流 +18.85%。</div></div>
+<div class="panel" style="margin-bottom:18px"><h2>艾瑞：网络广告市场规模与形式结构</h2><div class="tablewrap"><table><thead><tr><th>年份</th><th>网络广告市场规模(亿元)</th></tr></thead><tbody>
+<tr><td>2015</td><td>2,184.5</td></tr>
+<tr><td>2016</td><td>2,902.7</td></tr>
+<tr><td>2017</td><td>3,884.1</td></tr>
+<tr><td>2018</td><td>4,965.2</td></tr>
+<tr><td>2019</td><td>6,464.3</td></tr>
+<tr><td>2020</td><td>7,665.9</td></tr>
+<tr><td>2021</td><td>9,421.2</td></tr>
+<tr><td>2022</td><td>10,065.4</td></tr>
+<tr><td>2023</td><td>11,368.6</td></tr>
+<tr><td>2024</td><td>12,549.9</td></tr>
+<tr><td>2025</td><td>13,711</td></tr>
+<tr><td>2026E</td><td>—</td></tr>
+</tbody></table></div>
+<div class="desc" style="margin-top:8px">形式结构（%，国泰海通证券整理引艾瑞）：</div><div class="tablewrap"><table><thead><tr><th>广告形式</th><th>2019</th><th>2020</th><th>2021</th><th>2022</th><th>2023</th><th>2024e</th><th>2025e</th><th>2026e</th></tr></thead><tbody>
+<tr><td>电商广告</td><td>40</td><td>42</td><td>43</td><td>44</td><td>45</td><td>46</td><td>47</td><td>48</td></tr>
+<tr><td>短视频广告</td><td>20</td><td>19</td><td>21</td><td>22</td><td>23</td><td>24</td><td>25</td><td>26</td></tr>
+<tr><td>搜索引擎广告</td><td>15</td><td>13</td><td>11</td><td>10</td><td>9</td><td>8</td><td>7</td><td>6</td></tr>
+<tr><td>社交广告</td><td>8</td><td>8</td><td>8</td><td>8</td><td>8</td><td>8</td><td>8</td><td>8</td></tr>
+<tr><td>门户及资讯广告</td><td>7</td><td>7</td><td>7</td><td>7</td><td>7</td><td>7</td><td>7</td><td>7</td></tr>
+<tr><td>本地生活广告</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td></tr>
+<tr><td>在线视频广告</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td></tr>
+<tr><td>其他</td><td>2</td><td>3</td><td>2</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+</tbody></table></div><div class="desc" style="margin-top:8px">数字为四舍五入后的结构占比；2024e–2026e 为预测值。</div></div>
+<div class="foot">数据来源：市场监管总局《中国广告业发展指数报告(2026)》及年度/季度新闻稿、中关村互动营销实验室《2025中国互联网广告营销趋势报告》、艾瑞《2025年中国互联网营销市场研究报告》及国泰海通证券整理（形式结构）。四个来源口径独立、不可直接横向比较或拼接：总局年度为事业单位+规上企业全行业口径；总局季度为头部企事业单位抽样口径（与年度不可拼接）；中关村为媒体收入窄口径；艾瑞为含搜索联盟/广告网络的宽口径。广告形式 2019–2023 旧五分法与 2024 起新分类不可拼接；空白/— 表示未披露，不做估算。以上为数据整理，不构成投资建议。</div></div>
+
   <div id="dynamicView" style="display:none">
-    <div class="hero" id="hero"></div>
-    <div class="related" id="related"></div>
-    <div id="charts"></div>
+    <div class="kpis" id="kpis"></div>
+    <div class="note">⚠ 口径提示：四个来源<strong>口径独立、不可横向比较或拼接</strong>——总局年度为「事业单位+规上企业」全行业口径，总局季度为「头部企事业单位」抽样口径（两者不可拼接）；中关村为媒体收入窄口径；艾瑞为含搜索联盟/广告网络的最宽口径。广告形式 2019–2023 为旧五分法、2024 起为新分类，<strong>两段不可拼接</strong>。空白/— 表示该期未披露，未做估算。</div>
+
+    <div class="tabs" id="tabs">
+      <button class="tabbtn active" data-tab="overview">总览</button>
+      <button class="tabbtn" data-tab="samr">总局 · 发展指数</button>
+      <button class="tabbtn" data-tab="quarterly">总局 · 头部企业季度</button>
+      <button class="tabbtn" data-tab="zgc">中关村 · 三维度</button>
+      <button class="tabbtn" data-tab="iresearch">艾瑞</button>
+      <button class="tabbtn" data-tab="table">数据表</button>
+    </div>
+
+    <!-- ================= 总览 ================= -->
+    <div class="tabpane" id="tab-overview">
+      <div class="panel">
+        <h2>三源年度规模对比（2015–2025，亿元）</h2>
+        <div class="desc">中关村（互联网广告市场，窄口径）· 艾瑞（网络广告市场，最宽口径）· 总局全行业广告业务收入 · 总局互联网广告发布收入。2025：总局广告业务收入 20,502.1 亿（+32.6%），互联网广告业务收入 13,574.3 亿（+34.6%，占 66.2%），互联网广告发布收入 12,518.4 亿（占媒介发布 89.1%）。</div>
+        <div class="chartbox"><canvas id="threeChart"></canvas></div>
+      </div>
+      <div class="panel">
+        <h2>总局：全行业广告业务收入与互联网广告（亿元 / %）</h2>
+        <div class="desc">柱 = 广告业务收入（亿元）与互联网广告业务收入（亿元）；线 = 互联网广告业务收入占比（%，右轴）。互联网广告收入占比由 2020 年 43.5% 升至 2025 年 66.2%。</div>
+        <div class="chartbox"><canvas id="samrAnnualChart"></canvas></div>
+      </div>
+    </div>
+
+    <!-- ================= 总局指数 ================= -->
+    <div class="tabpane" id="tab-samr" style="display:none">
+      <div class="panel">
+        <h2>中国广告业发展指数及一级指标（2018=100）</h2>
+        <div class="desc">2025 总指数 143.3 点（+11.6%）；四项一级指标：产业实力 161.1（+17.2%）、产业环境 133.4（+6.3%）、社会效益 139.8（+8.8%）、经济效益 138.8（+13.5%）。</div>
+        <div class="chartbox"><canvas id="idxChart"></canvas></div>
+      </div>
+      <div class="grid2">
+        <div class="panel">
+          <h2>2025 广告业务收入区域结构（%）</h2>
+          <div class="desc">东部 84.4%、中部 8.6%、西部 6.7%、东北 0.3%；西部以成渝双城经济圈为引擎实现翻倍式增长。</div>
+          <div class="chartbox sm"><canvas id="regionChart"></canvas></div>
+        </div>
+        <div class="panel">
+          <h2>2025 重点省市广告业务收入（亿元）</h2>
+          <div class="desc">北京 4,817.7 / 上海 4,204.8 / 广东 2,741.4 / 浙江 2,277.9 / 福建 1,212.4（+52.6%）/ 江苏 1,008.8（+24.2%）；四省市合计 14,041.8 亿、占全国 68.5%。</div>
+          <div class="chartbox sm"><canvas id="provinceChart"></canvas></div>
+        </div>
+      </div>
+      <div class="panel">
+        <h2>2025 广告业结构亮点</h2>
+        <div class="desc">来自总局 2026-04-07 数据发布与《中国广告业发展指数报告(2026)》。</div>
+        <div class="statlist" id="highlightList"></div>
+      </div>
+    </div>
+
+    <!-- ================= 季度 ================= -->
+    <div class="tabpane" id="tab-quarterly" style="display:none">
+      <div class="panel">
+        <h2>头部企事业单位：累计收入与互联网广告收入（亿元）</h2>
+        <div class="desc">总局季度统计调查（抽样口径，年初至当期累计）。2026 前三季度：总收入 16,008.3 亿（+8.5%），互联网广告收入 9,568.9 亿（+17.5%），其中移动互联网广告发布 8,125 亿（+14%）。增速自 Q1（+17.1%）逐期回落至前三季度 +8.5%。</div>
+        <div class="chartbox"><canvas id="qChart"></canvas></div>
+      </div>
+      <div class="grid2">
+        <div class="panel">
+          <h2>单季推算（相邻累计差分，亿元）</h2>
+          <div class="desc">2026 Q3 单季总收入环比 −4.8%、互联网 −0.9%，为已公布区间内首次转负，验证年内前高后低。</div>
+          <div class="chartbox sm"><canvas id="singleChart"></canvas></div>
+        </div>
+        <div class="panel">
+          <h2>结构占比（%）</h2>
+          <div class="desc">互联网广告收入占全部广告发布收入比重（2026 H1 为 86%）；6 省市（京沪粤浙闽苏）收入占全国比重（2026 前三季度 81%，较上年同期 +0.6pct）。</div>
+          <div class="chartbox sm"><canvas id="shareChart"></canvas></div>
+        </div>
+      </div>
+      <div class="panel">
+        <h2>媒介结构分项（2026 年已披露值，亿元）</h2>
+        <div class="desc">移动互联网广告发布收入：Q1 2,516.4（+26.8%）、前三季度 8,125（+14%）；以电视台为代表的事业单位广告业务收入：Q1 80.1（+11.6%）、H1 198.8（+3.4%）、前三季度 345.7（+3.3%）；2026 H1 报纸媒体广告发布收入 12.2 亿（+12.6%）。</div>
+        <div class="chartbox sm"><canvas id="miscChart"></canvas></div>
+        <div class="tablewrap" style="margin-top:14px"><table id="qTable"><thead></thead><tbody></tbody></table></div>
+      </div>
+    </div>
+
+    <!-- ================= 中关村 ================= -->
+    <div class="tabpane" id="tab-zgc" style="display:none">
+      <div class="panel">
+        <h2>2025 市场总量、集中度与头部公司</h2>
+        <div class="desc">互联网广告 7,257 亿（+11.5%）· 互联网营销 8,818 亿（+13.56%）· 广告与营销合计 16,075 亿（+12.62%）；行业前十大公司份额 96.6%，前三（抖音、阿里巴巴、腾讯）66.2%。</div>
+        <div class="grid2">
+          <div class="chartbox sm"><canvas id="zgcMarketChart"></canvas></div>
+          <div class="chartbox sm"><canvas id="zgcCompanyChart"></canvas></div>
+        </div>
+      </div>
+      <div class="panel">
+        <h2>行业品类广告收入占比（%）</h2>
+        <div class="desc">左：2025 年各品类占比（16 类）；右：单品类 2020–2025 走势（空白=该年未披露）。2025 食品饮料 32.41% 居首，个护及母婴合计 25.36%，房地产降至 0.16%。</div>
+        <div class="grid2">
+          <div class="chartbox"><canvas id="zgcIndRankChart"></canvas></div>
+          <div>
+            <div class="toolbar"><span class="lbl">品类</span><select id="indSelect"></select></div>
+            <div class="chartbox"><canvas id="zgcIndTrendChart"></canvas></div>
+          </div>
+        </div>
+      </div>
+      <div class="panel">
+        <h2>媒体平台广告收入</h2>
+        <div class="desc">左：主线占比 2020–2025（电商合计/搜索合计/社交/短视频/长视频/新闻资讯，空白=未单列）；右：2024 vs 2025 完整 12 类绝对额（亿元）。2025 短视频 1,432.09 亿首次超越综合电商，成为最大单一媒体平台类型；「平台&amp;AI搜索」+107.4%。</div>
+        <div class="grid2">
+          <div class="chartbox"><canvas id="zgcMediaMainChart"></canvas></div>
+          <div class="chartbox"><canvas id="zgcMedia12Chart"></canvas></div>
+        </div>
+      </div>
+      <div class="panel">
+        <h2>广告形式结构（旧口径 / 新口径不可拼接）</h2>
+        <div class="desc">左：2019–2023 旧五分法（展示/电商/视频/搜索/其他）；右：2024 起新分类（电商、纯展示 Banner、视频信息流、图文信息流、搜索·分类·原生·其他）。2025 电商广告约 29%（+15.58%）、纯展示降至 8%、视频信息流同比 +18.85%（增速最快）。</div>
+        <div class="grid2">
+          <div class="chartbox"><canvas id="zgcFmtOldChart"></canvas></div>
+          <div class="chartbox"><canvas id="zgcFmtNewChart"></canvas></div>
+        </div>
+      </div>
+      <div class="panel">
+        <h2>2025 行业品类变化亮点</h2>
+        <div class="tablewrap"><table id="movesTable"><thead></thead><tbody></tbody></table></div>
+      </div>
+    </div>
+
+    <!-- ================= 艾瑞 ================= -->
+    <div class="tabpane" id="tab-iresearch" style="display:none">
+      <div class="panel">
+        <h2>艾瑞：网络广告市场规模（亿元）</h2>
+        <div class="desc">最宽口径（含搜索联盟分成与广告网络），2025 年 13,711 亿（同比约 +9.3%）；券商整理的 2026E 为 14,933 亿。同一指标在不同版本报告中数值略有差异，取官方公布值。</div>
+        <div class="chartbox"><canvas id="irScaleChart"></canvas></div>
+      </div>
+      <div class="panel">
+        <h2>艾瑞：网络广告形式结构（%，2019–2026E）</h2>
+        <div class="desc">电商广告 40%→48%、短视频 20%→26%、搜索引擎 15%→6%（2024e 起为预测值）。⚠ 本表为国泰海通证券 2026-01-09 研报整理的艾瑞咨询数据，非艾瑞原文直接披露，仅作结构参考。</div>
+        <div class="chartbox"><canvas id="irFmtChart"></canvas></div>
+      </div>
+    </div>
+
+    <!-- ================= 数据表 ================= -->
+    <div class="tabpane" id="tab-table" style="display:none">
+      <div class="panel">
+        <h2>三源年度市场规模（亿元 / %）</h2>
+        <div class="tablewrap"><table id="threeTable"><thead></thead><tbody></tbody></table></div>
+      </div>
+      <div class="panel">
+        <h2>总局年度：广告业务收入与互联网广告</h2>
+        <div class="tablewrap"><table id="annTable"><thead></thead><tbody></tbody></table></div>
+      </div>
+      <div class="panel">
+        <h2>中关村：媒体平台 12 类（2024–2025）</h2>
+        <div class="tablewrap"><table id="media12Table"><thead></thead><tbody></tbody></table></div>
+      </div>
+      <div class="panel">
+        <h2>中关村：行业品类占比（2020–2025，%）</h2>
+        <div class="tablewrap"><table id="indTable"><thead></thead><tbody></tbody></table></div>
+      </div>
+      <div class="panel">
+        <h2>艾瑞：形式结构（2019–2026E，%）</h2>
+        <div class="tablewrap"><table id="irTable"><thead></thead><tbody></tbody></table></div>
+      </div>
+    </div>
+
     <div class="foot" id="foot"></div>
   </div>
 </div>
 <script>
-const D = {"meta": {"generated_at": "2026-12-16T16:18:17+08:00", "tracker": {"name": "总局广告业发展指数", "category": "官方统计", "cadence": "每年 6 月", "latest_period": "2025", "latest_value": "20,502.1 亿", "latest_note": "全行业广告业务收入（年度口径）", "source": "https://www.samr.gov.cn/"}, "related": [], "footnote": "数据来源：工信部、国家统计局、市场监管总局、CNNIC、伽马数据、Ramp、艾瑞、中关村互动营销实验室等公开资料。所有同比均为官方/原始口径；部分序列为累计值，禁止相减得单月值。智能算力 2024 旧口径(FP32)与 2025 起 FP16 口径不可相连或互算同比。以上为数据整理，不构成投资建议。"}, "charts": [{"title": "互联网广告：三源年度规模对比", "category": "市场数据", "desc": "总局/艾瑞/中关村口径不同，仅作量级与趋势对照，不可拼接。", "type": "line", "labels": ["2015", "2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025"], "unit": "亿元", "datasets": [{"label": "中关村·互联网广告", "data": [1786, 2305.21, 2975.15, 3694.23, 4367, 4972, 5435, 5088, 5732, 6509, 7257], "borderColor": "#2f6fb5", "backgroundColor": "#2f6fb5", "yAxisID": "y", "type": "line", "spanGaps": true, "pointRadius": 2.5, "borderWidth": 2, "tension": 0.25}, {"label": "艾瑞·网络广告市场", "data": [2184.5, 2902.7, 3884.1, 4965.2, 6464.3, 7665.9, 9421.2, 10065.4, 11368.6, 12549.9, null], "borderColor": "#7b5ea7", "backgroundColor": "#7b5ea7", "yAxisID": "y", "type": "line", "spanGaps": true, "pointRadius": 2.5, "borderWidth": 2, "tension": 0.25}, {"label": "总局·全行业广告业务收入", "data": [null, null, null, null, null, null, null, null, 13120.7, 15464.1, 20502.1], "borderColor": "#e08b2f", "backgroundColor": "#e08b2f", "yAxisID": "y", "type": "line", "spanGaps": true, "pointRadius": 2.5, "borderWidth": 2, "tension": 0.25}, {"label": "总局·互联网广告发布收入", "data": [null, null, null, null, null, 3800, 5000, 5200, 7190.6, 8919.1, 12200], "borderColor": "#2e9e6b", "backgroundColor": "#2e9e6b", "yAxisID": "y", "type": "line", "spanGaps": true, "pointRadius": 2.5, "borderWidth": 2, "tension": 0.25}]}]};
+const D = {"meta": {"generated_at": "2026-12-17", "footnote": "数据来源：市场监管总局《中国广告业发展指数报告(2026)》及年度/季度新闻稿、中关村互动营销实验室《2025中国互联网广告营销趋势报告》、艾瑞《2025年中国互联网营销市场研究报告》及国泰海通证券整理（形式结构）。四个来源口径独立、不可直接横向比较或拼接：总局年度为事业单位+规上企业全行业口径；总局季度为头部企事业单位抽样口径（与年度不可拼接）；中关村为媒体收入窄口径；艾瑞为含搜索联盟/广告网络的宽口径。广告形式 2019–2023 旧五分法与 2024 起新分类不可拼接；空白/— 表示未披露，不做估算。以上为数据整理，不构成投资建议。", "sources": [{"name": "市场监管总局 广告监管司", "url": "https://www.samr.gov.cn/"}, {"name": "中关村互动营销实验室", "url": "https://www.imz-lab.com/"}, {"name": "艾瑞咨询", "url": "https://www.iresearch.com.cn/"}]}, "kpis": [{"n": "2025 全国广告业务收入", "v": "20,502.1 亿", "d": "同比 +32.6% · 事业单位+规上企业", "cls": "up"}, {"n": "2025 互联网广告业务收入", "v": "13,574.3 亿", "d": "同比 +34.6% · 占广告业务收入 66.2%", "cls": "up"}, {"n": "2025 互联网广告发布收入", "v": "12,518.4 亿", "d": "占各类媒介广告发布收入 89.1%", "cls": "up"}, {"n": "2025 中关村互联网广告", "v": "7,257 亿", "d": "同比 +11.5% · 媒体收入口径（窄）", "cls": "up"}, {"n": "2025 中关村互联网营销", "v": "8,818 亿", "d": "同比 +13.56% · 广告+营销合计 16,075 亿", "cls": "up"}, {"n": "2025 艾瑞网络广告", "v": "13,711 亿", "d": "最宽口径 · 同比约 +9.3%", "cls": "up"}, {"n": "2025 中国广告业发展指数", "v": "143.3", "d": "同比 +11.6%（2018=100）", "cls": "up"}, {"n": "2026 前三季度 头部企业", "v": "16,008.3 亿", "d": "同比 +8.5% · 抽样口径", "cls": "up"}], "three": {"labels": ["2015", "2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025"], "zg": [1786, 2305.21, 2975.15, 3694.23, 4367, 4972, 5435, 5088, 5732, 6509, 7257], "zg_yoy": [null, 29.9, 29.1, 24.2, 18.2, 13.9, 9.3, -6.4, 12.7, 13.6, 11.5], "ir": [2184.5, 2902.7, 3884.1, 4965.2, 6464.3, 7665.9, 9421.2, 10065.4, 11368.6, 12549.9, 13711], "ir_yoy": [41.3, 32.9, 33.8, 32.0, 30.2, 18.6, 22.9, 6.8, 12.9, 10.4, 9.2], "samr": [null, null, null, null, null, null, null, null, 13120.7, 15464.1, 20502.1], "samr_net": [null, null, null, null, null, 3800, 5000, 5200, 7190.6, 8919.1, 12518.4], "samr_share": [null, null, null, null, null, 66.6, null, null, 82.4, 86.5, 89.1], "notes": ["", "", "", "", "", "", "", "", "", "", "艾瑞 2025=13,711 亿（《2025年中国互联网营销市场研究报告》，同比按 12,549.9 计算）；总局互联网广告发布收入 12,518.4 亿、占各类媒介广告发布收入 89.1%（总局 2026-04-07）；总局互联网广告业务收入 13,574.3 亿、占广告业务收入 66.2%"]}, "samr_index": {"labels": ["2020", "2021", "2022", "2023", "2024", "2025"], "total": [103.3, 110.8, 109.0, 119.0, 128.4, 143.3], "strength": [null, 116.0, 110.0, 124.0, 137.0, 161.1], "env": [null, 105.0, 107.0, 118.0, 126.0, 133.4], "social": [null, 110.0, 110.0, 122.0, 129.0, 139.8], "econ": [null, 110.0, 105.0, 115.0, 122.0, 138.8]}, "samr_annual": {"labels": ["2020", "2021", "2022", "2023", "2024", "2025"], "revenue": [null, 11799.26, 11170.4, 13120.7, 15464.1, 20502.1], "revenue_yoy": [null, 20.4, -5.3, 17.5, 17.9, 32.6], "net_business": [null, 5774.13, null, null, null, 13574.3], "net_business_share": [43.5, 48.9, null, null, null, 66.2], "net_publish": [3800, 5000, 5200, 7190.6, 8919.1, 12518.4], "net_publish_share": [66.6, null, null, 82.4, 86.5, 89.1]}, "samr_region": {"regions": [{"name": "东部", "share": 84.4}, {"name": "中部", "share": 8.6}, {"name": "西部", "share": 6.7}, {"name": "东北", "share": 0.3}], "provinces": [{"name": "北京", "revenue": 4817.7}, {"name": "上海", "revenue": 4204.8}, {"name": "广东", "revenue": 2741.4}, {"name": "浙江", "revenue": 2277.9}, {"name": "福建", "revenue": 1212.4}, {"name": "江苏", "revenue": 1008.8}], "note": "北京/上海/广东/浙江合计 14,041.8 亿元、占全国 68.5%（较「十三五」期末降 5.5pct）；百亿级省份由 15 个增至 19 个，26 个省（区、市）收入正增长；福建 +52.6%、江苏 +24.2%。"}, "highlights": [{"label": "广告业务收入超 1 亿元的经营主体", "value": "> 1,400 户"}, {"label": "头部互联网平台广告业务收入增速", "value": "> 36.1%"}, {"label": "百亿级省份数量", "value": "19 个（上年 15 个）"}, {"label": "收入正增长省份", "value": "26 个"}, {"label": "四省市（京沪粤浙）合计占全国", "value": "68.5%"}, {"label": "从业人员本科及以上占比", "value": "近 70%"}, {"label": "人均薪酬同比", "value": "+29.1%"}, {"label": "经营主体人均营收同比", "value": "+30.1%"}, {"label": "净增广告企业数量同比", "value": "+近 40%"}, {"label": "收入增速高于行业整体的企业占比", "value": "34.5%"}], "q": {"labels": ["2025 Q1", "2025 H1", "2025 前三季度", "2026 Q1", "2026 H1", "2026 前三季度"], "total": [3435.3, 8088.9, 13880.9, 4454.4, 10373.8, 16008.3], "total_yoy": [11.3, 11.3, 9.6, 17.1, 11.3, 8.5], "net": [1886.2, 4167.9, 7128.8, 2642.8, 6121, 9568.9], "net_yoy": [14.6, 19.0, 22.5, 26.7, 25.3, 17.5], "net_share": [81.7, 81.1, 81.2, null, 86, null], "six": [2874.1, 6377.5, 10999.9, 3610.8, 8432.1, 12971.1], "six_share": [83.7, 78.8, 79.2, 81.1, 81.3, 81.0], "six_yoy": [null, null, null, null, 12.0, 9.4], "mobile": [null, null, null, 2516.4, null, 8125], "mobile_yoy": [null, null, null, 26.8, null, 14.0], "tv": [null, null, null, 80.1, 198.8, 345.7], "tv_yoy": [null, null, null, 11.6, 3.4, 3.3], "paper": [null, null, null, null, 12.2, null], "paper_yoy": [null, null, null, null, 12.6, null]}, "single": {"labels": ["2025 Q1", "2025 Q2", "2025 Q3", "2026 Q1", "2026 Q2", "2026 Q3"], "total": [3435.3, 4653.6, 5792, 4454.4, 5919.4, 5634.5], "total_qoq": [null, 35.5, 24.5, null, 32.9, -4.8], "net": [1886.2, 2281.7, 2960.9, 2642.8, 3478.2, 3447.9], "net_qoq": [null, 21.0, 29.8, null, 31.6, -0.9]}, "zgc": {"industry": {"years": ["2020", "2021", "2022", "2023", "2024", "2025"], "cats": [{"category": "食品饮料", "values": [25.4, 29.1, 30.6, 30.0, 31.62, 32.41]}, {"category": "个护及母婴", "values": [24.6, 32.9, 33.4, 29.9, 27.93, 25.36]}, {"category": "交通汽车", "values": [11.7, 8.6, 10.5, 12.8, 12.0, 12.09]}, {"category": "数码电子产品", "values": [2.0, null, null, null, 7.37, 8.04]}, {"category": "网络及通讯", "values": [7.2, 7.71, null, 6.3, 3.32, 3.19]}, {"category": "医药保健", "values": [3.1, null, 3.2, 4.1, 4.3, 4.01]}, {"category": "房地产", "values": [7.0, 3.4, 0.6, 0.36, 0.24, 0.16]}, {"category": "教育培训", "values": [4.7, 1.3, 0.47, 0.21, 0.17, 1.12]}, {"category": "零售物流", "values": [2.7, null, 2.3, null, 3.21, 3.43]}, {"category": "家居装潢", "values": [1.7, null, null, 0.81, 0.57, 0.25]}, {"category": "服装服饰", "values": [0.9, null, null, null, 2.35, 2.42]}, {"category": "旅游娱乐休闲", "values": [1.5, null, null, 1.71, 2.22, null]}, {"category": "金融保险", "values": [1.3, null, null, null, 0.67, 0.9]}, {"category": "家用电器", "values": [0.9, null, null, null, 2.13, 2.21]}, {"category": "工农业", "values": [0.2, null, null, null, 0.08, 0.08]}, {"category": "其他", "values": [null, null, null, null, 2.34, 2.13]}], "note": "空白=该年公开文本未披露（PDF 图表未提取），未估算。2024/2025 为披露口径（个护及母婴=美妆个护+母婴用品）。"}, "industry_2425": [{"name": "食品饮料", "s2024": 31.6, "v2024": 2058, "s2025": 32.4, "v2025": 2352}, {"name": "美妆个护", "s2024": 22.4, "v2024": 1458, "s2025": 20.6, "v2025": 1499}, {"name": "交通汽车", "s2024": 12.0, "v2024": 781, "s2025": 12.1, "v2025": 877}, {"name": "数码电子产品", "s2024": 7.4, "v2024": 480, "s2025": 8.0, "v2025": 584}, {"name": "母婴用品", "s2024": 5.5, "v2024": 360, "s2025": 4.7, "v2025": 342}, {"name": "医药保健", "s2024": 4.3, "v2024": 280, "s2025": 4.0, "v2025": 291}, {"name": "零售物流", "s2024": 3.2, "v2024": 209, "s2025": 3.4, "v2025": 249}, {"name": "网络及通讯", "s2024": 3.3, "v2024": 216, "s2025": 3.2, "v2025": 232}, {"name": "服装服饰", "s2024": 2.4, "v2024": 153, "s2025": 2.4, "v2025": 176}, {"name": "家用电器", "s2024": 2.1, "v2024": 139, "s2025": 2.2, "v2025": 160}, {"name": "旅游娱乐休闲", "s2024": 1.7, "v2024": 111, "s2025": 2.2, "v2025": 161}, {"name": "金融保险", "s2024": 0.7, "v2024": 44, "s2025": 0.9, "v2025": 65}], "media_main": {"labels": ["2020", "2021", "2022", "2023", "2024", "2025"], "series": {"电商合计": [37.02, 36.8, 38.12, 36.1, 37.59, 38.55], "搜索合计": [11.76, 10.43, 9.6, 9.25, 8.56, 9], "社交": [10.76, 9.77, 10.23, 8.89, 9.02, 9.21], "短视频": [null, null, 16.87, 18.5, 19.22, 19.73], "长视频": [null, null, 6.16, 6.5, 6.29, 6.08], "新闻资讯": [3.9, null, 7.88, null, 7.84, 7.35]}}, "media12": [{"name": "综合电商", "s2024": 19.7, "v2024": 1282, "s2025": 19.47, "v2025": 1413, "yoy": "基本持平"}, {"name": "兴趣电商", "s2024": 17.89, "v2024": 1164, "s2025": 19.08, "v2025": 1385, "yoy": "+18.9%"}, {"name": "短视频", "s2024": 19.22, "v2024": 1251, "s2025": 19.73, "v2025": 1432, "yoy": "+14.46%"}, {"name": "社交", "s2024": 9.02, "v2024": 587, "s2025": 9.21, "v2025": 668, "yoy": "小红书 +23.2%"}, {"name": "新闻资讯", "s2024": 7.84, "v2024": 510, "s2025": 7.35, "v2025": 533, "yoy": ""}, {"name": "搜索引擎", "s2024": 7.28, "v2024": 474, "s2025": 6.61, "v2025": 479, "yoy": "基本持平"}, {"name": "平台及AI搜索", "s2024": 1.28, "v2024": 83, "s2025": 2.39, "v2025": 173, "yoy": "+107.4%"}, {"name": "视频", "s2024": 6.29, "v2024": 410, "s2025": 6.08, "v2025": 441, "yoy": ""}, {"name": "分类", "s2024": 4.9, "v2024": 319, "s2025": 4.7, "v2025": 341, "yoy": ""}, {"name": "其他", "s2024": 5.41, "v2024": 352, "s2025": 4.28, "v2025": 311, "yoy": ""}, {"name": "垂直", "s2024": 0.43, "v2024": 28, "s2025": 0.4, "v2025": 29, "yoy": ""}, {"name": "工具", "s2024": 0.74, "v2024": 48, "s2025": 0.7, "v2025": 51, "yoy": ""}], "format_old": {"labels": ["2019", "2020", "2021", "2022", "2023"], "rows": [{"format": "展示", "values": [34, 34, 29, 26.54, 26]}, {"format": "电商", "values": [25, 29, 29, 29, 29]}, {"format": "视频", "values": [11, 20, 20.4, 22.19, 22.85]}, {"format": "搜索", "values": [17, 13, 11.9, 10.13, 9.5]}, {"format": "其他", "values": [13, 4, 9.7, 12, 12.6]}], "note": "2023 年展示/电商/搜索为报告定性描述下的估算占位，非精确值；视频 2023=1,308.71/5,732。"}, "format_new": {"labels": ["2024", "2025"], "rows": [{"format": "电商", "v2024": 28.15, "v2025": 29.0, "note": "2025 同比 +15.58%"}, {"format": "纯展示 Banner", "v2024": 9.75, "v2025": 8.0, "note": "传统展示持续萎缩"}, {"format": "视频信息流", "v2024": 18.03, "v2025": null, "note": "2025 同比 +18.85%，增速最快"}, {"format": "图文信息流", "v2024": 17.81, "v2025": null, "note": ""}, {"format": "搜索/分类/原生/其他", "v2024": 20.5, "v2025": null, "note": "新分类未逐项披露"}], "note": "2024 起改用新分类，与 2019–2023 旧五分法不可拼接；2025 仅披露电商约 29%、纯展示 8%、视频信息流 +18.85%。"}, "market": {"title": "中关村 2025：互联网广告 / 互联网营销 / 合计", "source": "中关村《2025中国互联网广告营销趋势报告》", "data": [{"name": "互联网广告市场", "value": 7257, "yoy": 11.5}, {"name": "互联网营销市场", "value": 8818, "yoy": 13.56}, {"name": "广告与营销合计", "value": 16075, "yoy": 12.62}], "concentration": {"top10": 96.6, "top3": 66.2, "top3_names": "抖音、阿里巴巴、腾讯"}, "company_growth": [{"name": "腾讯", "growth": 20.2}, {"name": "小红书", "growth": 23.2}, {"name": "京东", "growth": 20.0, "note": "增长率超 20%（取 20.0 为下限标注）"}, {"name": "百度", "growth": -13.64}], "note": "广告与营销市场合计规模 2025 年 16,075 亿元（+12.62%）；行业前十大公司份额 96.6%，前三（抖音/阿里/腾讯）66.2%；抖音领先第二名阿里 327 亿元。"}, "moves": [{"name": "食品饮料", "text": "收入 2,352 亿元（32.41%），+14.3%，连续三年第一大品类"}, {"name": "个护及母婴", "text": "合计占比 58%（上年 60%），美妆个护/母婴占比继续下探"}, {"name": "教育培训", "text": "收入 81.45 亿元，+654.37%，超过 2021 年水平"}, {"name": "旅游娱乐休闲", "text": "+161.13 亿元 / +45.18%"}, {"name": "金融保险", "text": "+65.35 亿元 / +50.9%"}, {"name": "数码电子产品", "text": "+103.73 亿元"}, {"name": "交通汽车", "text": "+96.1 亿元"}, {"name": "家具装潢", "text": "-51.15%（上年 -20.4%），规模降至 20 亿元以下"}, {"name": "房地产", "text": "-26.12%，规模 11.31 亿元"}]}, "iresearch": {"years": ["2015", "2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025", "2026E"], "values": [2184.5, 2902.7, 3884.1, 4965.2, 6464.3, 7665.9, 9421.2, 10065.4, 11368.6, 12549.9, 13711, null], "forecast": [null, null, null, null, null, null, null, null, null, null, null, 14933], "fmt": {"years": ["2019", "2020", "2021", "2022", "2023", "2024e", "2025e", "2026e"], "rows": [{"format": "电商广告", "values": [40, 42, 43, 44, 45, 46, 47, 48]}, {"format": "短视频广告", "values": [20, 19, 21, 22, 23, 24, 25, 26]}, {"format": "搜索引擎广告", "values": [15, 13, 11, 10, 9, 8, 7, 6]}, {"format": "社交广告", "values": [8, 8, 8, 8, 8, 8, 8, 8]}, {"format": "门户及资讯广告", "values": [7, 7, 7, 7, 7, 7, 7, 7]}, {"format": "本地生活广告", "values": [5, 5, 5, 5, 5, 5, 5, 5]}, {"format": "在线视频广告", "values": [3, 3, 3, 3, 3, 3, 3, 3]}, {"format": "其他", "values": [2, 3, 2, 1, 0, 0, 0, 0]}], "note": "数字为四舍五入后的结构占比；2024e–2026e 为预测值。"}}};
 try {
-  const t=D.meta.tracker;
-  const fmt=(v,d=1)=> v===null||v===undefined?'—':Number(v).toLocaleString('zh-CN',{minimumFractionDigits:d,maximumFractionDigits:d});
-  const hero=document.getElementById('hero');
-  hero.innerHTML='<div class="val">'+t.latest_value+'</div><div class="meta">'+
-    '<b>'+t.latest_period+'</b> · '+t.cadence+'<br>'+(t.latest_note||'')+
-    (t.source?'<div class="src"><a href="'+t.source+'" target="_blank" rel="noopener">数据来源 / 原文 ↗</a></div>':'')+'</div>';
-  if(D.meta.related && D.meta.related.length){
-    document.getElementById('related').innerHTML=D.meta.related.map(r=>
-      '<a class="pill" href="'+r.url+'" target="_blank" rel="noopener">'+r.label+' ↗</a>').join('');
+  const BLUE='#2f6fb5', RED='#d64545', GREEN='#2e9e6b', ORANGE='#e08b2f', PURPLE='#7b5ea7', TEAL='#2a9d8f';
+  const PAL=['#2f6fb5','#d64545','#2e9e6b','#e08b2f','#7b5ea7','#2a9d8f','#9b6b43','#4c78a8','#e45756','#72b7b2'];
+  const fmt=(v,d=1)=> (v===null||v===undefined) ? '—' : Number(v).toLocaleString('zh-CN',{maximumFractionDigits:d,minimumFractionDigits:0});
+  const pc=(v,d=1)=> (v===null||v===undefined) ? '—' : fmt(v,d)+'%';
+  const charts=[];
+  function mk(id,cfg){ const c=new Chart(document.getElementById(id),cfg); charts.push(c); return c; }
+  Chart.defaults.font.size=11; Chart.defaults.color='#4b5563'; Chart.defaults.borderColor='#eef1f6';
+
+  document.getElementById('kpis').innerHTML = D.kpis.map(function(k){
+    return '<div class="kpi"><div class="n">'+k.n+'</div><div class="v">'+k.v+'</div><div class="d '+(k.cls||'')+'">'+k.d+'</div></div>';
+  }).join('');
+  document.getElementById('highlightList').innerHTML = D.highlights.map(function(h){
+    return '<div class="stat"><div class="l">'+h.label+'</div><div class="v">'+h.value+'</div></div>';
+  }).join('');
+
+  const builders={};
+
+  builders.overview=function(){
+    const t=D.three;
+    mk('threeChart',{
+      type:'line',
+      data:{labels:t.labels,datasets:[
+        {label:'总局·全行业广告业务收入',data:t.samr,borderColor:ORANGE,backgroundColor:'rgba(224,139,47,.10)',tension:.25,pointRadius:3,borderWidth:2,fill:true},
+        {label:'总局·互联网广告发布收入',data:t.samr_net,borderColor:GREEN,backgroundColor:'rgba(46,158,107,.08)',tension:.25,pointRadius:3,borderWidth:2,spanGaps:false},
+        {label:'艾瑞·网络广告市场（最宽）',data:t.ir,borderColor:PURPLE,backgroundColor:'rgba(123,94,167,.06)',tension:.25,pointRadius:3,borderWidth:2,spanGaps:false},
+        {label:'中关村·互联网广告（窄）',data:t.zg,borderColor:BLUE,backgroundColor:'rgba(47,111,181,.08)',tension:.25,pointRadius:3,borderWidth:2,fill:true}
+      ]},
+      options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},
+        plugins:{legend:{position:'top',labels:{boxWidth:12,usePointStyle:true}},
+          tooltip:{callbacks:{label:function(c){return c.dataset.label+': '+(c.raw===null?'—':fmt(c.raw,1)+' 亿元');}}}},
+        scales:{y:{beginAtZero:true,title:{display:true,text:'亿元'},ticks:{maxTicksLimit:8}},x:{ticks:{maxRotation:0,autoSkip:false}}}}
+    });
+
+    const a=D.samr_annual;
+    mk('samrAnnualChart',{
+      data:{labels:a.labels,datasets:[
+        {type:'bar',label:'广告业务收入（亿元）',data:a.revenue,backgroundColor:'rgba(224,139,47,.6)',borderColor:ORANGE,borderWidth:1,yAxisID:'y',order:3},
+        {type:'bar',label:'互联网广告业务收入（亿元）',data:a.net_business,backgroundColor:'rgba(47,111,181,.6)',borderColor:BLUE,borderWidth:1,yAxisID:'y',order:2},
+        {type:'line',label:'互联网广告业务收入占比（%）',data:a.net_business_share,borderColor:RED,backgroundColor:'rgba(214,69,69,.08)',yAxisID:'y1',tension:.25,pointRadius:3,borderWidth:2,fill:true,spanGaps:false,order:1}
+      ]},
+      options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},
+        plugins:{legend:{position:'top',labels:{boxWidth:12,usePointStyle:true}},
+          tooltip:{callbacks:{label:function(c){return c.dataset.label+': '+(c.dataset.yAxisID==='y1'?pc(c.raw,1):fmt(c.raw,1)+' 亿元');}}}},
+        scales:{y:{beginAtZero:true,title:{display:true,text:'亿元'},ticks:{maxTicksLimit:8}},
+          y1:{position:'right',beginAtZero:true,max:100,ticks:{callback:function(v){return v+'%';}},grid:{drawOnChartArea:false}},
+          x:{ticks:{maxRotation:0}}}}
+    });
+  };
+
+  builders.samr=function(){
+    const s=D.samr_index;
+    mk('idxChart',{
+      type:'line',
+      data:{labels:s.labels,datasets:[
+        {label:'广告业发展指数（总）',data:s.total,borderColor:BLUE,backgroundColor:'rgba(47,111,181,.10)',tension:.25,pointRadius:3.5,borderWidth:2.4,fill:true},
+        {label:'产业实力',data:s.strength,borderColor:RED,tension:.25,pointRadius:2.6,borderWidth:2,spanGaps:false},
+        {label:'产业环境',data:s.env,borderColor:GREEN,tension:.25,pointRadius:2.6,borderWidth:2,spanGaps:false},
+        {label:'社会效益',data:s.social,borderColor:ORANGE,tension:.25,pointRadius:2.6,borderWidth:2,spanGaps:false},
+        {label:'经济效益',data:s.econ,borderColor:PURPLE,tension:.25,pointRadius:2.6,borderWidth:2,spanGaps:false}
+      ]},
+      options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},
+        plugins:{legend:{position:'top',labels:{boxWidth:12,usePointStyle:true}},
+          tooltip:{callbacks:{label:function(c){return c.dataset.label+': '+(c.raw===null?'—':fmt(c.raw,1)+' 点');}}}},
+        scales:{y:{title:{display:true,text:'指数点（2018=100）'},ticks:{maxTicksLimit:8}},x:{ticks:{maxRotation:0}}}}
+    });
+
+    const r=D.samr_region;
+    mk('regionChart',{
+      type:'doughnut',
+      data:{labels:r.regions.map(function(x){return x.name;}),datasets:[{data:r.regions.map(function(x){return x.share;}),backgroundColor:[BLUE,'#e98a8a',GREEN,ORANGE],borderColor:'#fff',borderWidth:2}]},
+      options:{responsive:true,maintainAspectRatio:false,cutout:'58%',
+        plugins:{legend:{position:'right',labels:{boxWidth:12,usePointStyle:true}},
+          tooltip:{callbacks:{label:function(c){return c.label+'区: '+pc(c.raw,1);}}}}}
+    });
+
+    mk('provinceChart',{
+      type:'bar',
+      data:{labels:r.provinces.map(function(x){return x.name;}),datasets:[{label:'广告业务收入（亿元）',data:r.provinces.map(function(x){return x.revenue;}),backgroundColor:'rgba(47,111,181,.75)',borderWidth:0}]},
+      options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,
+        plugins:{legend:{display:false},tooltip:{callbacks:{label:function(c){return fmt(c.raw,1)+' 亿元';}}}},
+        scales:{x:{beginAtZero:true,title:{display:true,text:'亿元'}},y:{ticks:{autoSkip:false}}}}
+    });
+  };
+
+  builders.quarterly=function(){
+    const q=D.q;
+    mk('qChart',{
+      data:{labels:q.labels,datasets:[
+        {type:'bar',label:'头部企业总收入（亿元）',data:q.total,backgroundColor:'rgba(47,111,181,.6)',borderColor:BLUE,borderWidth:1,yAxisID:'y',order:3},
+        {type:'bar',label:'互联网广告收入（亿元）',data:q.net,backgroundColor:'rgba(42,157,143,.6)',borderColor:TEAL,borderWidth:1,yAxisID:'y',order:2},
+        {type:'line',label:'总收入同比（%）',data:q.total_yoy,borderColor:RED,backgroundColor:'rgba(214,69,69,.08)',yAxisID:'y1',tension:.25,pointRadius:3,borderWidth:2,order:1},
+        {type:'line',label:'互联网广告收入同比（%）',data:q.net_yoy,borderColor:ORANGE,backgroundColor:'rgba(224,139,47,.08)',yAxisID:'y1',tension:.25,pointRadius:3,borderWidth:2,borderDash:[5,3],spanGaps:false,order:0}
+      ]},
+      options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},
+        plugins:{legend:{position:'top',labels:{boxWidth:12,usePointStyle:true}},
+          tooltip:{callbacks:{label:function(c){return c.dataset.label+': '+(c.dataset.yAxisID==='y1'?pc(c.raw,1):fmt(c.raw,1)+' 亿元');}}}},
+        scales:{y:{beginAtZero:true,title:{display:true,text:'亿元'},ticks:{maxTicksLimit:8}},
+          y1:{position:'right',title:{display:true,text:'同比 %'},grid:{drawOnChartArea:false},ticks:{callback:function(v){return v+'%';}}},
+          x:{ticks:{maxRotation:0,autoSkip:false}}}}
+    });
+
+    const s=D.single;
+    mk('singleChart',{
+      type:'bar',
+      data:{labels:s.labels,datasets:[
+        {label:'单季总收入（亿元）',data:s.total,backgroundColor:'rgba(47,111,181,.65)',borderColor:BLUE,borderWidth:1},
+        {label:'单季互联网广告收入（亿元）',data:s.net,backgroundColor:'rgba(42,157,143,.6)',borderColor:TEAL,borderWidth:1}
+      ]},
+      options:{responsive:true,maintainAspectRatio:false,
+        plugins:{legend:{position:'top',labels:{boxWidth:12,usePointStyle:true}},
+          tooltip:{callbacks:{label:function(c){const arr=c.datasetIndex===0?s.total_qoq:s.net_qoq; const q=arr[c.dataIndex];
+            return c.dataset.label+': '+fmt(c.raw,1)+' 亿元'+(q===null||q===undefined?'':'（环比 '+(q>=0?'+':'')+fmt(q,1)+'%）');}}}},
+        scales:{y:{beginAtZero:true,title:{display:true,text:'亿元'}},x:{ticks:{maxRotation:0,autoSkip:false}}}}
+    });
+
+    mk('shareChart',{
+      type:'line',
+      data:{labels:q.labels,datasets:[
+        {label:'互联网广告收入占发布收入比重（%）',data:q.net_share,borderColor:TEAL,backgroundColor:'rgba(42,157,143,.10)',tension:.25,pointRadius:3,borderWidth:2,fill:true,spanGaps:false},
+        {label:'6 省市收入占全国比重（%）',data:q.six_share,borderColor:ORANGE,backgroundColor:'rgba(224,139,47,.06)',tension:.25,pointRadius:3,borderWidth:2,spanGaps:false}
+      ]},
+      options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},
+        plugins:{legend:{position:'top',labels:{boxWidth:12,usePointStyle:true}},
+          tooltip:{callbacks:{label:function(c){return c.dataset.label+': '+pc(c.raw,1);}}}},
+        scales:{y:{suggestedMin:60,suggestedMax:100,ticks:{callback:function(v){return v+'%';}}},x:{ticks:{maxRotation:0,autoSkip:false}}}}
+    });
+
+    const mi=q.labels.map(function(l){return l.replace('2025 ','').replace('2026 ','2026 ');});
+    mk('miscChart',{
+      type:'bar',
+      data:{labels:mi,datasets:[
+        {label:'移动互联网广告发布收入（亿元）',data:q.mobile,backgroundColor:'rgba(123,94,167,.7)',borderWidth:0},
+        {label:'电视/事业单位广告收入（亿元）',data:q.tv,backgroundColor:'rgba(224,139,47,.7)',borderWidth:0},
+        {label:'报纸媒体广告收入（亿元）',data:q.paper,backgroundColor:'rgba(155,107,67,.7)',borderWidth:0}
+      ]},
+      options:{responsive:true,maintainAspectRatio:false,
+        plugins:{legend:{position:'top',labels:{boxWidth:12,usePointStyle:true}},
+          tooltip:{callbacks:{label:function(c){return c.dataset.label+': '+(c.raw===null?'—':fmt(c.raw,1)+' 亿元');}}}},
+        scales:{y:{beginAtZero:true,title:{display:true,text:'亿元'}},x:{ticks:{maxRotation:0,autoSkip:false}}}}
+    });
+
+    const rows=[['总收入','总收入同比','互联网广告收入','互联网同比','互联网占发布%','6省市收入','6省市占比%','6省市同比','移动互联网发布','移动同比','电视/事业单位','电视同比','报纸','报纸同比']];
+    document.querySelector('#qTable thead').innerHTML='<tr>'+rows[0].map(function(h){return '<th>'+h+'</th>';}).join('')+'</tr>';
+    document.querySelector('#qTable tbody').innerHTML=q.labels.map(function(lab,i){
+      const vals=[q.total[i],q.total_yoy[i],q.net[i],q.net_yoy[i],q.net_share[i],q.six[i],q.six_share[i],q.six_yoy[i],q.mobile[i],q.mobile_yoy[i],q.tv[i],q.tv_yoy[i],q.paper[i],q.paper_yoy[i]];
+      const isPct=[1,3,6,7,9,11,13];
+      return '<tr><td>'+lab+'</td>'+vals.map(function(v,j){ return '<td>'+(v===null||v===undefined?'—':fmt(v,isPct.indexOf(j)>=0?1:1)+(isPct.indexOf(j)>=0?'%':''))+'</td>';}).join('')+'</tr>';
+    }).join('');
+  };
+
+  builders.zgc=function(){
+    const z=D.zgc;
+    mk('zgcMarketChart',{
+      type:'bar',
+      data:{labels:z.market.data.map(function(x){return x.name;}),datasets:[{label:'2025 规模（亿元）',data:z.market.data.map(function(x){return x.value;}),backgroundColor:['rgba(47,111,181,.75)','rgba(46,158,107,.75)','rgba(224,139,47,.75)'],borderWidth:0}]},
+      options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,
+        plugins:{legend:{display:false},tooltip:{callbacks:{label:function(c){const it=z.market.data[c.dataIndex];return fmt(it.value,0)+' 亿元 · 同比 +'+fmt(it.yoy,2)+'%';}}}},
+        scales:{x:{beginAtZero:true,title:{display:true,text:'亿元'}},y:{ticks:{autoSkip:false}}}}
+    });
+
+    mk('zgcCompanyChart',{
+      type:'bar',
+      data:{labels:z.market.company_growth.map(function(x){return x.name;}),datasets:[{label:'2025 广告收入同比（%）',data:z.market.company_growth.map(function(x){return x.growth;}),backgroundColor:z.market.company_growth.map(function(x){return x.growth>=0?'rgba(214,69,69,.75)':'rgba(46,158,107,.75)';}),borderWidth:0}]},
+      options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,
+        plugins:{legend:{display:false},tooltip:{callbacks:{label:function(c){const it=z.market.company_growth[c.dataIndex];return (c.raw>=0?'+':'')+fmt(c.raw,1)+'%'+(it.note?' · '+it.note:'');}}}},
+        scales:{x:{title:{display:true,text:'同比 %'},ticks:{callback:function(v){return v+'%';}}},y:{ticks:{autoSkip:false}}}}
+    });
+
+    const ind=z.industry;
+    const names=ind.cats.map(function(c){return c.category;});
+    const v2025=ind.cats.map(function(c){return c.values[5];});
+    mk('zgcIndRankChart',{
+      type:'bar',
+      data:{labels:names,datasets:[{label:'2025 占比（%）',data:v2025,backgroundColor:'rgba(47,111,181,.7)',borderWidth:0}]},
+      options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,
+        plugins:{legend:{display:false},tooltip:{callbacks:{label:function(c){return pc(c.raw,2);}}}},
+        scales:{x:{beginAtZero:true,ticks:{callback:function(v){return v+'%';}}},y:{ticks:{autoSkip:false,font:{size:10.5}}}}}
+    });
+
+    const sel=document.getElementById('indSelect');
+    ind.cats.forEach(function(c,i){const o=document.createElement('option');o.value=i;o.textContent=c.category;sel.appendChild(o);});
+    sel.value='0';
+    const trend=mk('zgcIndTrendChart',{
+      type:'line',
+      data:{labels:ind.years,datasets:[{label:ind.cats[0].category,data:ind.cats[0].values,borderColor:BLUE,backgroundColor:'rgba(47,111,181,.10)',tension:.25,pointRadius:3.5,borderWidth:2,fill:true,spanGaps:false}]},
+      options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},
+        plugins:{legend:{display:false},tooltip:{callbacks:{label:function(c){return c.dataset.label+': '+pc(c.raw,2);}}}},
+        scales:{y:{beginAtZero:true,ticks:{callback:function(v){return v+'%';}}},x:{ticks:{maxRotation:0}}}}
+    });
+    sel.onchange=function(){
+      const c=ind.cats[parseInt(sel.value,10)];
+      trend.data.datasets[0].label=c.category; trend.data.datasets[0].data=c.values; trend.update();
+    };
+
+    const mm=z.media_main;
+    const dsets=[];
+    Object.keys(mm.series).forEach(function(k,i){
+      dsets.push({label:k,data:mm.series[k],borderColor:PAL[i%PAL.length],backgroundColor:PAL[i%PAL.length]+'22',tension:.25,pointRadius:2.6,borderWidth:2,spanGaps:false});
+    });
+    mk('zgcMediaMainChart',{
+      type:'line',data:{labels:mm.labels,datasets:dsets},
+      options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},
+        plugins:{legend:{position:'top',labels:{boxWidth:12,usePointStyle:true,font:{size:10}}},
+          tooltip:{callbacks:{label:function(c){return c.dataset.label+': '+pc(c.raw,2);}}}},
+        scales:{y:{beginAtZero:true,ticks:{callback:function(v){return v+'%';}}},x:{ticks:{maxRotation:0}}}}
+    });
+
+    mk('zgcMedia12Chart',{
+      type:'bar',
+      data:{labels:z.media12.map(function(x){return x.name;}),datasets:[
+        {label:'2024（亿元）',data:z.media12.map(function(x){return x.v2024;}),backgroundColor:'rgba(47,111,181,.45)',borderColor:'#8fb3d9',borderWidth:1},
+        {label:'2025（亿元）',data:z.media12.map(function(x){return x.v2025;}),backgroundColor:'rgba(224,139,47,.75)',borderColor:ORANGE,borderWidth:1}
+      ]},
+      options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,
+        plugins:{legend:{position:'top',labels:{boxWidth:12,usePointStyle:true}},
+          tooltip:{callbacks:{label:function(c){const it=z.media12[c.dataIndex];return c.dataset.label+': '+fmt(c.raw,0)+' 亿元'+(c.datasetIndex===1&&it.yoy?' · '+it.yoy:'');}}}},
+        scales:{x:{beginAtZero:true,title:{display:true,text:'亿元'}},y:{ticks:{autoSkip:false,font:{size:10.5}}}}}
+    });
+
+    const fo=z.format_old;
+    mk('zgcFmtOldChart',{
+      type:'bar',
+      data:{labels:fo.labels,datasets:fo.rows.map(function(r,i){return {label:r.format,data:r.values,backgroundColor:PAL[i%PAL.length]+'cc',borderWidth:0};})},
+      options:{responsive:true,maintainAspectRatio:false,
+        plugins:{legend:{position:'top',labels:{boxWidth:12,usePointStyle:true,font:{size:10}}},
+          tooltip:{callbacks:{label:function(c){return c.dataset.label+': '+pc(c.raw,2);}}}},
+        scales:{x:{stacked:true,ticks:{maxRotation:0}},y:{stacked:true,max:100,ticks:{callback:function(v){return v+'%';}},title:{display:true,text:'占比 %'}}}}
+    });
+
+    const fn=z.format_new;
+    mk('zgcFmtNewChart',{
+      type:'bar',
+      data:{labels:fn.rows.map(function(r){return r.format;}),datasets:[
+        {label:'2024',data:fn.rows.map(function(r){return r.v2024;}),backgroundColor:'rgba(47,111,181,.6)',borderColor:BLUE,borderWidth:1},
+        {label:'2025',data:fn.rows.map(function(r){return r.v2025;}),backgroundColor:'rgba(224,139,47,.75)',borderColor:ORANGE,borderWidth:1}
+      ]},
+      options:{responsive:true,maintainAspectRatio:false,
+        plugins:{legend:{position:'top',labels:{boxWidth:12,usePointStyle:true}},
+          tooltip:{callbacks:{label:function(c){const it=fn.rows[c.dataIndex];return c.dataset.label+': '+(c.raw===null?'未披露':pc(c.raw,2))+(it.note?' · '+it.note:'');}}}},
+        scales:{y:{beginAtZero:true,ticks:{callback:function(v){return v+'%';}},title:{display:true,text:'占比 %'}},x:{ticks:{maxRotation:30,font:{size:10.5}}}}}
+    });
+
+    document.querySelector('#movesTable thead').innerHTML='<tr><th>品类</th><th>2025 变化</th></tr>';
+    document.querySelector('#movesTable tbody').innerHTML=z.moves.map(function(m){
+      return '<tr><td>'+m.name+'</td><td style="text-align:left;white-space:normal">'+m.text+'</td></tr>';
+    }).join('');
+  };
+
+  builders.iresearch=function(){
+    const ir=D.iresearch;
+    mk('irScaleChart',{
+      type:'line',
+      data:{labels:ir.years,datasets:[
+        {label:'艾瑞·网络广告市场规模（亿元）',data:ir.values,borderColor:PURPLE,backgroundColor:'rgba(123,94,167,.10)',tension:.25,pointRadius:3,borderWidth:2.4,fill:true,spanGaps:false},
+        {label:'2026E（券商整理引艾瑞）',data:ir.forecast,borderColor:ORANGE,backgroundColor:'rgba(224,139,47,.06)',borderDash:[5,3],pointRadius:4,borderWidth:2,spanGaps:false}
+      ]},
+      options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},
+        plugins:{legend:{position:'top',labels:{boxWidth:12,usePointStyle:true}},
+          tooltip:{callbacks:{label:function(c){return c.dataset.label+': '+(c.raw===null?'—':fmt(c.raw,0)+' 亿元');}}}},
+        scales:{y:{beginAtZero:true,title:{display:true,text:'亿元'}},x:{ticks:{maxRotation:0,autoSkip:false}}}}
+    });
+
+    const f=ir.fmt;
+    mk('irFmtChart',{
+      type:'bar',
+      data:{labels:f.years,datasets:f.rows.map(function(r,i){return {label:r.format,data:r.values,backgroundColor:PAL[i%PAL.length]+'cc',borderWidth:0};})},
+      options:{responsive:true,maintainAspectRatio:false,
+        plugins:{legend:{position:'top',labels:{boxWidth:12,usePointStyle:true,font:{size:10}}},
+          tooltip:{callbacks:{label:function(c){return c.dataset.label+': '+pc(c.raw,1);}}}},
+        scales:{x:{stacked:true,ticks:{maxRotation:0}},y:{stacked:true,max:100,ticks:{callback:function(v){return v+'%';}},title:{display:true,text:'结构占比 %'}}}}
+    });
+  };
+
+  builders.table=function(){
+    function fill(id,head,rows,alignLeftLast){
+      document.querySelector('#'+id+' thead').innerHTML='<tr>'+head.map(function(h){return '<th>'+h+'</th>';}).join('');
+      document.querySelector('#'+id+' tbody').innerHTML=rows.map(function(r){
+        return '<tr>'+r.map(function(c,j){return '<td'+(alignLeftLast&&j===r.length-1?' style="text-align:left;white-space:normal"':'')+'>'+(c===null||c===undefined?'—':c)+'</td>';}).join('')+'</tr>';
+      }).join('');
+    }
+    const N=function(v,d=1){return (v===null||v===undefined)?'—':fmt(v,d);};
+    const t=D.three;
+    fill('threeTable',['年份','中关村(亿元)','同比%','艾瑞(亿元)','同比%','总局全行业(亿元)','总局互联网发布(亿元)','互联网占发布%'],
+      t.labels.map(function(l,i){return [l,N(t.zg[i]),N(t.zg_yoy[i]),N(t.ir[i]),N(t.ir_yoy[i]),N(t.samr[i]),N(t.samr_net[i]),N(t.samr_share[i])];}));
+    const a=D.samr_annual;
+    fill('annTable',['年份','广告业务收入(亿元)','同比%','互联网广告业务收入(亿元)','互联网业务占比%','互联网广告发布收入(亿元)','占媒介发布%'],
+      a.labels.map(function(l,i){return [l,N(a.revenue[i]),N(a.revenue_yoy[i]),N(a.net_business[i]),N(a.net_business_share[i]),N(a.net_publish[i]),N(a.net_publish_share[i])];}));
+    fill('media12Table',['媒体平台','2024占比%','2024亿元','2025占比%','2025亿元','2025同比'],
+      D.zgc.media12.map(function(r){return [r.name,N(r.s2024,2),N(r.v2024,0),N(r.s2025,2),N(r.v2025,0),r.yoy||'—'];}),true);
+    const ind=D.zgc.industry;
+    fill('indTable',['行业品类'].concat(ind.years),
+      ind.cats.map(function(c){return [c.category].concat(c.values.map(function(v){return N(v,2);}));}));
+    const f=D.iresearch.fmt;
+    fill('irTable',['广告形式'].concat(f.years),
+      f.rows.map(function(r){return [r.format].concat(r.values.map(function(v){return N(v,1);}));}));
+  };
+
+  const built={};
+  function showTab(name,safe){
+    [].forEach.call(document.querySelectorAll('.tabbtn'),function(b){b.classList.toggle('active',b.dataset.tab===name);});
+    [].forEach.call(document.querySelectorAll('.tabpane'),function(p){p.style.display=(p.id==='tab-'+name)?'':'none';});
+    if(!built[name]){
+      try{ builders[name](); built[name]=true; }
+      catch(e){ if(!safe) throw e; console.error(e); return; }
+    }else{ charts.forEach(function(c){try{c.resize();}catch(e){}}); }
   }
-  const box=document.getElementById('charts');
-  D.charts.forEach((cfg,idx)=>{
-    const panel=document.createElement('div'); panel.className='panel';
-    panel.innerHTML='<h2>'+cfg.title+'</h2><div class="desc">'+(cfg.desc||'')+
-      '</div><div class="chartbox"><canvas id="chart'+idx+'"></canvas></div>';
-    box.appendChild(panel);
-    const config={type:cfg.type||'line',data:{labels:cfg.labels,datasets:cfg.datasets},
-      options:Object.assign({responsive:true,maintainAspectRatio:false,
-        interaction:{mode:'index',intersect:false},
-        plugins:{legend:{position:'top',labels:{boxWidth:12,font:{size:11}}},
-          tooltip:{callbacks:{label:c=>c.dataset.label+': '+(c.parsed.y===null?'—':fmt(c.parsed.y,2))+(cfg.unit||'')}}},
-        scales:{x:{grid:{display:false},ticks:{maxTicksLimit:14,font:{size:10}}},
-          y:{grid:{color:'#eef1f6'},ticks:{font:{size:10}},title:{display:!!cfg.unit,text:cfg.unit||''}}}
-      },cfg.options||{})};
-    new Chart(document.getElementById('chart'+idx).getContext('2d'),config);
-  });
-  document.getElementById('foot').textContent=D.meta.footnote||'';
-  document.getElementById('staticView').style.display='none';
-  document.getElementById('dynamicView').style.display='';
-} catch(e) {
-  console.error('interactive view failed; static view retained', e);
+  [].forEach.call(document.querySelectorAll('.tabbtn'),function(b){b.addEventListener('click',function(){showTab(b.dataset.tab,true);});});
+  document.getElementById('foot').textContent=D.meta.footnote;
+
+  const sv=document.getElementById('staticView'), dv=document.getElementById('dynamicView');
+  sv.style.display='none'; dv.style.display='';
+  try{ showTab('overview',false); }
+  catch(e){ sv.style.display=''; dv.style.display='none'; throw e; }
+} catch (err) {
+  console.error('ChinaAds init failed:', err);
+  var sv2=document.getElementById('staticView'), dv2=document.getElementById('dynamicView');
+  if(sv2) sv2.style.display='';
+  if(dv2) dv2.style.display='none';
 }
 </script>
 </body>
